@@ -30,15 +30,33 @@ Playwright projects are desktop Chromium, Firefox, and WebKit
 as an artifact for 30 days. Locally the dev server is reused if already
 running.
 
-| Spec                             | Asserts                                                                                 |
-| -------------------------------- | --------------------------------------------------------------------------------------- |
-| `tests/e2e.spec.ts`              | Title, visible `h1.title`, two social links by aria-label, H1 visible at 375px viewport |
-| `tests/seo.spec.ts`              | Exact OG/Twitter meta values; exact favicon/manifest link hrefs                         |
-| `tests/structured-data.spec.ts`  | JSON-LD parses; `@context`/`@type`/name/jobTitle/url; three `sameAs` URLs present       |
-| `tests/font-performance.spec.ts` | Loaded Cormorant Garamond face has `font-display: swap`                                 |
+| Spec                             | Asserts                                                                                                                                |
+| -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `tests/e2e.spec.ts`              | Title, visible `h1.title`, two social links by aria-label, heading/links fit at 8 viewport widths (320–1440px, no horizontal overflow) |
+| `tests/seo.spec.ts`              | Exact OG/Twitter meta values; exact favicon/manifest link hrefs                                                                        |
+| `tests/structured-data.spec.ts`  | JSON-LD parses; `@context`/`@type`/name/jobTitle/url; three `sameAs` URLs present                                                      |
+| `tests/font-performance.spec.ts` | Loaded Cormorant Garamond face has `font-display: swap`                                                                                |
 
 First local run needs browser binaries: `npx playwright install` (CI uses
 `--with-deps`).
+
+## Viewport checks (mandatory)
+
+Every layout/CSS/HTML change must be checked at all size classes, not just
+desktop: 320, 360, 375, 390 (phones), 768 (tablet portrait), 1024 (tablet
+landscape/small laptop), 1280, 1440 (desktops). This is encoded in
+`tests/e2e.spec.ts` — “heading and links fit every viewport width” asserts
+the H1 and both social links are visible and there is no horizontal
+overflow at each width. When layout changes, also capture and eyeball
+screenshots at representative widths (360, 768, 1440) against a dev or
+preview server, e.g.:
+
+```sh
+npx playwright screenshot --browser chromium \
+  --viewport-size=360,740 http://localhost:4173/ shot-360.png
+```
+
+This rule is also recorded in `AGENTS.md` so future agents pick it up.
 
 ## CI (`.github/workflows/ci.yml`)
 

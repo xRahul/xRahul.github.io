@@ -15,9 +15,11 @@ scheduled work; each item needs its own approval.
   Intentional or leftover is undecided in-repo.
 - **Stale remote branches** (`old-site`, `new-site`, `master-chalk`, many
   `snyk-fix-*`) still exist on the remote. They do not affect the site.
-- **Mobile coverage is presence-only.** A 375px viewport test asserts the
-  H1 is visible; there is still no mobile device/emulation project, so
-  layout quality at small widths is covered only to that depth.
+- **Mobile coverage is visibility/overflow-only.** The viewport matrix
+  (320–1440px in `e2e.spec.ts`) asserts heading/links visible and no
+  horizontal overflow, but there is no device emulation, OS text-scaling,
+  or screenshot-diff coverage; visual regressions beyond overflow rely on
+  the manual screenshot checks in the Runbook.
 - **Image floor not reached.** The OG image (51,342 bytes at 512×512 q72)
   could go smaller (400×400 q70 ≈ 33kB measured) at visible quality cost;
   deferred as a judgement call, not a defect.
@@ -25,8 +27,9 @@ scheduled work; each item needs its own approval.
 ## Fixed in the December 2026 pass
 
 - Assertion-less `benchmark.spec.ts` and presence-only
-  `animation-verification.spec.ts` deleted; descriptor and mobile-viewport
-  assertions folded into `e2e.spec.ts`. Leftover `console.log` removed
+  `animation-verification.spec.ts` deleted; a mobile-viewport assertion
+  was folded into `e2e.spec.ts` and later expanded to the 320–1440px
+  viewport matrix (see Runbook). Leftover `console.log` removed
   from `font-performance.spec.ts`.
 - `prefers-reduced-motion` support added in `src/style.css`.
 - H1 screen-reader name fixed (aria-label, aria-hidden spans).

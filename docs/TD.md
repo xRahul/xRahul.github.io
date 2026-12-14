@@ -69,7 +69,8 @@ the manual deploy workflow (see [Runbook](RUNBOOK.md)).
 Three desktop projects — Chromium, Firefox, WebKit — run against
 `npm run dev` at `http://localhost:5173` (auto-started by Playwright).
 CI raises retries to 2 and workers to 1. Four spec files cover title/
-heading/links/mobile viewport (`e2e.spec.ts`), OG/Twitter/
+heading/links/viewport matrix 320–1440px with no-horizontal-overflow
+assert (`e2e.spec.ts`; see Runbook “Viewport checks”), OG/Twitter/
 favicon tags (`seo.spec.ts`), JSON-LD (`structured-data.spec.ts`), and
 font-display (`font-performance.spec.ts`).
 
