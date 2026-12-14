@@ -17,3 +17,13 @@ test-results/
 playwright-report/
 coverage/
 .vscode/
+
+# Local tooling / secrets / OS metadata
+.codegraph/
+.vite/
+.env
+.env.*
+!.env.example
+*.log
+*:Zone.Identifier
+
