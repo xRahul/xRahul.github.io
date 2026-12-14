@@ -42,34 +42,26 @@ the manual deploy workflow (see [Runbook](RUNBOOK.md)).
 2. `<body>` — one centered column (`.innie`):
    - `h1.title.flip-animation`: letters `R A H U L  J A I N` as spans with
      inline `--i: 1..9`; CSS staggers `flip` by `calc(0.1s * var(--i))`.
-   - `h2.subtitle.swap-animation`: five descriptor spans, grid-stacked in
-     one cell, shown one at a time by `swap-1`…`swap-5` keyframes.
-   - `span.subnote`: the four icon links.
+   - `span.subnote`: the two icon links (LinkedIn, GitHub).
 
 ## Styling and animation (`src/style.css`)
 
 - `@font-face`: Cormorant Garamond 600, woff2 only, `font-display: swap`,
   Latin-oriented `unicode-range`. Title stack falls back to
-  Book Antiqua/Palatino/serif; subtitle and subnote use the serif stack.
+  Book Antiqua/Palatino/serif; subnote uses the serif stack.
 - Layout: `body` and `.innie` are flex columns centered on both axes;
   `body` is `min-height: 100vh`.
 - Flip: `animation: flip 6s infinite`, `transform: rotateY(360deg)` held
   to 95% — most of the cycle is static, the visible flip is brief.
   `will-change: transform` on the letter spans.
-- Swap: each span has `animation-duration: 6s`, staggered visibility
-  windows (span 1 from 0% with wrap-around, spans 2–5 in successive
-  10% windows). Hidden spans use `opacity: 0` + `visibility: hidden`.
-- Responsive: below 540px, title/subtitle/subnote use `vw` font sizes.
-- `@media (prefers-reduced-motion: reduce)` disables both animations and
-  pins the first descriptor visible.
+- Responsive: below 540px, title/subnote use `vw` font sizes.
+- `@media (prefers-reduced-motion: reduce)` disables the flip animation.
 
 ## Performance decisions visible in code
 
 - Font preloaded in `<head>` (`rel="preload"`, woff2, `crossorigin`).
 - The woff2 is subsetted to the 8 title glyphs + space (1,808 bytes);
   the full-size `.ttf` sources were removed in the December 2026 size pass.
-- Swap animation animates `opacity`/`visibility` only (compositor-friendly),
-  avoiding layout work per cycle.
 - Social preview image is referenced by URL only; no `<img>` on the page.
 
 ## Testing (`playwright.config.ts`, `tests/`)
@@ -77,7 +69,7 @@ the manual deploy workflow (see [Runbook](RUNBOOK.md)).
 Three desktop projects — Chromium, Firefox, WebKit — run against
 `npm run dev` at `http://localhost:5173` (auto-started by Playwright).
 CI raises retries to 2 and workers to 1. Four spec files cover title/
-heading/links/descriptors/mobile viewport (`e2e.spec.ts`), OG/Twitter/
+heading/links/mobile viewport (`e2e.spec.ts`), OG/Twitter/
 favicon tags (`seo.spec.ts`), JSON-LD (`structured-data.spec.ts`), and
 font-display (`font-performance.spec.ts`).
 

@@ -59,7 +59,7 @@ all 31 tracked `*:Zone.Identifier` sidecars (0 bytes each; the
 
 ## Inline icons (not files)
 
-The four social icons are inline SVG paths inside `index.html`
-(viewBoxes `0 0 384 512`, `0 0 448 512`, `0 0 496 512` ×2), with one
+The two social icons (LinkedIn, GitHub) are inline SVG paths inside
+`index.html` (viewBoxes `0 0 448 512`, `0 0 496 512`), with one
 consolidated Font Awesome Free 6.5.2 licence comment above the icon row.
 No icon font or JS library is loaded.

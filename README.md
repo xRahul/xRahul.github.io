@@ -1,8 +1,7 @@
 # rahulja.in — Rahul Jain's personal website
 
-A one-page static website: animated name heading, rotating descriptors
-(Software Engineer · Avid Reader · Tech Enthusiast · Gamer · Amateur
-Guitarist), and four social links. No JavaScript, no backend — one HTML
+A one-page static website: animated name heading and two social links
+(LinkedIn, GitHub). No JavaScript, no backend — one HTML
 file and one stylesheet, built with Vite and served from GitHub Pages at
 <https://rahulja.in>.
 

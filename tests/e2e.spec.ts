@@ -17,22 +17,8 @@ test('has main heading', async ({ page }) => {
 test('has social links', async ({ page }) => {
   // Check for social links
   await Promise.all([
-    expect(page.getByLabel('Stack Overflow')).toBeVisible(),
     expect(page.getByLabel('Linkedin')).toBeVisible(),
     expect(page.getByLabel('Github')).toBeVisible(),
-    expect(page.getByLabel('Twitter')).toBeVisible(),
-  ]);
-});
-
-test('subtitle has five descriptors', async ({ page }) => {
-  const items = page.locator('.swap-animation span');
-  await expect(items).toHaveCount(5);
-  await expect(items).toContainText([
-    'Software Engineer',
-    'Avid Reader',
-    'Tech Enthusiast',
-    'Gamer',
-    'Amateur Guitarist',
   ]);
 });
 

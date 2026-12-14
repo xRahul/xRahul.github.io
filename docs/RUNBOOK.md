@@ -30,12 +30,12 @@ Playwright projects are desktop Chromium, Firefox, and WebKit
 as an artifact for 30 days. Locally the dev server is reused if already
 running.
 
-| Spec                             | Asserts                                                                                                             |
-| -------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| `tests/e2e.spec.ts`              | Title, visible `h1.title`, four social links by aria-label, five subtitle descriptors, H1 visible at 375px viewport |
-| `tests/seo.spec.ts`              | Exact OG/Twitter meta values; exact favicon/manifest link hrefs                                                     |
-| `tests/structured-data.spec.ts`  | JSON-LD parses; `@context`/`@type`/name/jobTitle/url; five `sameAs` URLs present                                    |
-| `tests/font-performance.spec.ts` | Loaded Cormorant Garamond face has `font-display: swap`                                                             |
+| Spec                             | Asserts                                                                                 |
+| -------------------------------- | --------------------------------------------------------------------------------------- |
+| `tests/e2e.spec.ts`              | Title, visible `h1.title`, two social links by aria-label, H1 visible at 375px viewport |
+| `tests/seo.spec.ts`              | Exact OG/Twitter meta values; exact favicon/manifest link hrefs                         |
+| `tests/structured-data.spec.ts`  | JSON-LD parses; `@context`/`@type`/name/jobTitle/url; three `sameAs` URLs present       |
+| `tests/font-performance.spec.ts` | Loaded Cormorant Garamond face has `font-display: swap`                                 |
 
 First local run needs browser binaries: `npx playwright install` (CI uses
 `--with-deps`).

@@ -6,12 +6,6 @@ scheduled work; each item needs its own approval.
 
 ## Remaining
 
-- **Subtitle rotation and assistive tech.** The H1 is fixed (aria-label +
-  aria-hidden letter spans), but the five descriptor spans in
-  `h2.swap-animation` are all in the DOM, grid-stacked, shown/hidden by
-  CSS opacity/visibility. Screen-reader behaviour was not verified with
-  assistive technology. A robust fix (e.g. aria-hidden toggling) cannot be
-  pure CSS and was deliberately not improvised.
 - **Alumni URLs may be dead.** JSON-LD `alumniOf` uses
   `http://cecmohali.org` (logo, sameAs, email). An HTTPS probe on
   2026-12-14 returned no response (curl code 000), so the URLs were left
@@ -36,8 +30,9 @@ scheduled work; each item needs its own approval.
   from `font-performance.spec.ts`.
 - `prefers-reduced-motion` support added in `src/style.css`.
 - H1 screen-reader name fixed (aria-label, aria-hidden spans).
-- JSON-LD Stack Overflow `sameAs` aligned to the visible
-  `https://stackoverflow.com/users/1435626/xrahul` (test updated in sync).
+- Subtitle rotation line (`h2.subtitle.swap-animation` + swap CSS) and
+  the Stack Overflow and Twitter icon links removed entirely, including
+  their JSON-LD `sameAs` entries; tests and docs synced.
 - Unreferenced `.ttf` (685,732 B), 16 unreferenced favicons, duplicate
   root `favicon.ico`, and 31 tracked `Zone.Identifier` files removed;
   font subsetted to 1,808 B; OG image recompressed to 51,342 B.

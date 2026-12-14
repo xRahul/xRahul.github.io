@@ -31,17 +31,17 @@ several of them exactly (`tests/seo.spec.ts`, `tests/structured-data.spec.ts`).
 
 One `application/ld+json` block: `@context http://schema.org`, `@type Person`.
 
-| Field                             | Coded value                                                                                                                           |
-| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| `name`, `givenName`, `familyName` | Rahul Jain / Rahul / Jain                                                                                                             |
-| `jobTitle`                        | Senior Software Engineer                                                                                                              |
-| `worksFor`                        | Organization “Shopee” (legal name Sea Limited), `areaServed` Singapore, logo on Wikimedia, `sameAs` Shopee/Garena/Shopee.sg           |
-| `address`, `homeLocation`         | PostalAddress region+country Singapore, `sameAs` Wikipedia Singapore                                                                  |
-| `alumniOf`                        | Chandigarh Engineering College, Mohali, Punjab, India (140307, Landran); `sameAs`, logo, email on `cecmohali.org` over `http://`      |
-| `email`                           | `me@rahulja.in`                                                                                                                       |
-| `gender`, `nationality`           | `Male`, India (`sameAs` Wikipedia India)                                                                                              |
-| `image`, `url`                    | `https://rahulja.in/assets/images/rahul-jain.jpg`, `https://rahulja.in`                                                               |
-| `sameAs` (person)                 | LinkedIn, GitHub, Facebook, Twitter, Stack Overflow (`https://stackoverflow.com/users/1435626/xrahul`, same as the visible icon link) |
+| Field                             | Coded value                                                                                                                      |
+| --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `name`, `givenName`, `familyName` | Rahul Jain / Rahul / Jain                                                                                                        |
+| `jobTitle`                        | Senior Software Engineer                                                                                                         |
+| `worksFor`                        | Organization “Shopee” (legal name Sea Limited), `areaServed` Singapore, logo on Wikimedia, `sameAs` Shopee/Garena/Shopee.sg      |
+| `address`, `homeLocation`         | PostalAddress region+country Singapore, `sameAs` Wikipedia Singapore                                                             |
+| `alumniOf`                        | Chandigarh Engineering College, Mohali, Punjab, India (140307, Landran); `sameAs`, logo, email on `cecmohali.org` over `http://` |
+| `email`                           | `me@rahulja.in`                                                                                                                  |
+| `gender`, `nationality`           | `Male`, India (`sameAs` Wikipedia India)                                                                                         |
+| `image`, `url`                    | `https://rahulja.in/assets/images/rahul-jain.jpg`, `https://rahulja.in`                                                          |
+| `sameAs` (person)                 | LinkedIn, GitHub, Facebook (Stack Overflow and Twitter entries removed with their visible links in December 2026)                |
 
 `tests/structured-data.spec.ts` asserts `@context`, `@type`, name, jobTitle,
 url, and that all five `sameAs` URLs are present.

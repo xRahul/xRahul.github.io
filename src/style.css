@@ -18,14 +18,6 @@
   margin-bottom: auto;
 }
 
-.subtitle {
-  font-family: 'Book Antiqua', 'Palatino Linotype', Palatino, serif;
-  font-size: 150%;
-  font-weight: normal;
-  margin-top: auto;
-  margin-bottom: auto;
-}
-
 .subnote {
   margin-top: 2em;
   font-family: 'Palatino Linotype', Palatino, serif;
@@ -36,9 +28,6 @@
 @media screen and (max-width: 540px) {
   .title {
     font-size: 15vw;
-  }
-  .subtitle {
-    font-size: 7vw;
   }
   .subnote {
     font-size: 4vw;
@@ -92,140 +81,8 @@ body,
   }
 }
 
-.swap-animation {
-  display: grid;
-  place-items: center;
-}
-
-.swap-animation span {
-  grid-area: 1 / 1;
-  opacity: 0;
-  visibility: hidden;
-  animation-duration: 6s;
-  animation-iteration-count: infinite;
-  animation-timing-function: linear;
-}
-
-.swap-animation span:nth-child(1) {
-  animation-name: swap-1;
-}
-
-.swap-animation span:nth-child(2) {
-  animation-name: swap-2;
-}
-
-.swap-animation span:nth-child(3) {
-  animation-name: swap-3;
-}
-
-.swap-animation span:nth-child(4) {
-  animation-name: swap-4;
-}
-
-.swap-animation span:nth-child(5) {
-  animation-name: swap-5;
-}
-
-@keyframes swap-1 {
-  0%,
-  50% {
-    opacity: 1;
-    visibility: visible;
-  }
-  50.01%,
-  90% {
-    opacity: 0;
-    visibility: hidden;
-  }
-  90.01%,
-  100% {
-    opacity: 1;
-    visibility: visible;
-  }
-}
-
-@keyframes swap-2 {
-  0%,
-  50% {
-    opacity: 0;
-    visibility: hidden;
-  }
-  50.01%,
-  60% {
-    opacity: 1;
-    visibility: visible;
-  }
-  60.01%,
-  100% {
-    opacity: 0;
-    visibility: hidden;
-  }
-}
-
-@keyframes swap-3 {
-  0%,
-  60% {
-    opacity: 0;
-    visibility: hidden;
-  }
-  60.01%,
-  70% {
-    opacity: 1;
-    visibility: visible;
-  }
-  70.01%,
-  100% {
-    opacity: 0;
-    visibility: hidden;
-  }
-}
-
-@keyframes swap-4 {
-  0%,
-  70% {
-    opacity: 0;
-    visibility: hidden;
-  }
-  70.01%,
-  80% {
-    opacity: 1;
-    visibility: visible;
-  }
-  80.01%,
-  100% {
-    opacity: 0;
-    visibility: hidden;
-  }
-}
-
-@keyframes swap-5 {
-  0%,
-  80% {
-    opacity: 0;
-    visibility: hidden;
-  }
-  80.01%,
-  90% {
-    opacity: 1;
-    visibility: visible;
-  }
-  90.01%,
-  100% {
-    opacity: 0;
-    visibility: hidden;
-  }
-}
 @media (prefers-reduced-motion: reduce) {
-  .flip-animation span,
-  .swap-animation span {
+  .flip-animation span {
     animation: none;
-  }
-  .swap-animation span {
-    opacity: 0;
-    visibility: hidden;
-  }
-  .swap-animation span:first-child {
-    opacity: 1;
-    visibility: visible;
   }
 }
