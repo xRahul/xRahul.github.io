@@ -1,7 +1,8 @@
 # Agent instructions — rahulja.in
 
-One-page static site (Vite, no runtime JS libraries). Full detail:
-`docs/README.md`. Key rules for any future agent working here:
+One-page static site (Vite, no runtime JS libraries). Full detail lives
+in local `docs/` (gitignored — never commit or push it; see
+`docs/README.md` when present locally). Key rules for any future agent:
 
 ## Viewport checks are mandatory
 
@@ -46,8 +47,8 @@ npx playwright test --project=chromium
 - Ship nothing unreferenced: Vite copies `public/` verbatim to `dist/`.
   Check new assets are actually linked before adding them.
 - Keep runtime dependency-free; devDeps are build/test only.
-- Docs in `docs/` describe the site as built — update them in the same
-  commit as any code/asset change they describe.
+- `docs/` is local-only documentation (in `.gitignore`): keep it in sync
+  locally when code/assets change, but never commit or push it.
 - Work on a branch, commit per phase, do not push or merge without the
   owner's explicit word.
 - Node version is pinned by `.nvmrc` (20).

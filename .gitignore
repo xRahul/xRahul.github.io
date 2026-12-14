@@ -14,6 +14,9 @@ playwright-report/
 coverage/
 .vscode/
 
+# Local-only documentation (never commit or push)
+docs/
+
 # Local tooling / secrets / OS metadata
 .codegraph/
 .vite/

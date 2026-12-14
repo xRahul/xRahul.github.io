@@ -35,17 +35,14 @@ public/               Static files copied verbatim to dist/
   assets/cormorant-garamond/  Display font
 tests/                Playwright specs (e2e, seo, structured data, font)
 .github/workflows/    ci.yml (test on push/PR) · deploy.yml (manual deploy)
-docs/                 Full documentation set — start at docs/README.md
 ```
 
 ## Documentation
 
-- [PRD](docs/PRD.md) — product requirements as built
-- [Technical design](docs/TD.md) — stack, architecture, build, tests
-- [SEO and PWA](docs/SEO-PWA.md) — meta tags, structured data, manifest
-- [Assets](docs/ASSETS.md) — inventory of `public/`
-- [Runbook](docs/RUNBOOK.md) — install, test, CI, deploy steps
-- [Known issues](docs/KNOWN-ISSUES.md) — audit register (observations only)
+A full documentation set (PRD, technical design, SEO/PWA, asset
+inventory, runbook, known-issues register) is maintained locally under
+`docs/` and is gitignored — it is not committed or pushed to this
+repository. Agent rules live in `AGENTS.md`.
 
 ## Deploy
 

@@ -23,7 +23,7 @@ test('has social links', async ({ page }) => {
 });
 
 // Viewport matrix: check every size class before calling layout done.
-// See docs/RUNBOOK.md "Viewport checks" and AGENTS.md.
+// See AGENTS.md "Viewport checks are mandatory".
 const VIEWPORTS = [
   { width: 320, height: 568 }, // small phone
   { width: 360, height: 740 }, // Android phone
