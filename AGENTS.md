@@ -31,6 +31,25 @@ npx playwright screenshot --browser chromium \
   --viewport-size=360,740 http://localhost:4173/ shot-360.png
 ```
 
+## Lighthouse checks
+
+Live site: **https://rahulja.in**. Run Lighthouse
+(https://github.com/GoogleChrome/lighthouse) via `npx` on demand — do not
+add it as a dependency. Use the Playwright Chromium binary as
+`CHROME_PATH`:
+
+```sh
+CHROME_PATH=$HOME/.cache/ms-playwright/chromium-1259/chrome-linux64/chrome \
+npx lighthouse https://rahulja.in \
+  --only-categories=performance,accessibility,best-practices,seo \
+  --chrome-flags='--headless=new --no-sandbox'
+```
+
+Run it (a) against local preview (`npm run preview`) before merge and
+(b) against https://rahulja.in after deploy. Record scores in local
+`docs/RUNBOOK.md`; investigate any category that drops vs the recorded
+baseline instead of shipping it.
+
 ## Commands
 
 ```sh
