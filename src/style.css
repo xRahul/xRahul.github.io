@@ -18,6 +18,7 @@
   font-family:
     'Cormorant Garamond', 'Book Antiqua', 'Palatino Linotype', Palatino, serif;
   font-size: clamp(2rem, 15vw, 4rem);
+  white-space: nowrap;
   margin-top: auto;
   margin-bottom: auto;
 }
