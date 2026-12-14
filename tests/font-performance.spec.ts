@@ -12,7 +12,5 @@ test('verify font-display property', async ({ page }) => {
     return targetFont ? targetFont.display : 'font not found';
   });
 
-  console.log(`Current font-display: ${fontDisplay}`);
-
   expect(fontDisplay).toBe('swap');
 });

@@ -21,8 +21,6 @@ test('has valid structured data', async ({ page }) => {
     'https://www.linkedin.com/in/xrahuljain',
     'https://github.com/xRahul',
     'https://www.facebook.com/xRahulJain',
-    'https://twitter.com/xRahulJain',
-    'http://stackoverflow.com/users/1435626/rahul',
   ];
 
   expect(Array.isArray(data.sameAs)).toBe(true);

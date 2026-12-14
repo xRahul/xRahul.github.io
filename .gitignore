@@ -5,11 +5,7 @@ Thumbs.db
 
 # Project
 !.keep
-*.sass-cache
-/_site/
-/.jekyll-cache/
 /node_modules/
-yarn-error.log
 VisualStudio.code-workspace
 # Build
 dist/
@@ -17,3 +13,16 @@ test-results/
 playwright-report/
 coverage/
 .vscode/
+
+# Local-only documentation (never commit or push)
+docs/
+
+# Local tooling / secrets / OS metadata
+.codegraph/
+.vite/
+.env
+.env.*
+!.env.example
+*.log
+*:Zone.Identifier
+
