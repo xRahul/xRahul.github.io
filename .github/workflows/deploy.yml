@@ -2,12 +2,17 @@ name: Deploy
 
 on:
   workflow_dispatch:
+  workflow_run:
+    workflows: ['CI']
+    branches: [master]
+    types: [completed]
 
 permissions:
   contents: write
 
 jobs:
   deploy:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
