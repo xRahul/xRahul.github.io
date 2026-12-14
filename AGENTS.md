@@ -71,3 +71,7 @@ npx playwright test --project=chromium
 - Work on a branch, commit per phase, do not push or merge without the
   owner's explicit word.
 - Node version is pinned by `.nvmrc` (20).
+- Modern-web guidance, distilled (package intentionally not installed —
+  needs Node ≥22, site passes its legacy scan with 0 findings): prefer
+  `dvh` with `vh` fallback, style `:focus-visible`, keep interactive
+  targets ≥44px, fluid type via `clamp()` not bare `vw`.

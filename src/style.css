@@ -1,3 +1,7 @@
+:root {
+  color-scheme: light dark;
+}
+
 @font-face {
   font-family: Cormorant Garamond;
   font-style: normal;
@@ -13,7 +17,7 @@
 .title {
   font-family:
     'Cormorant Garamond', 'Book Antiqua', 'Palatino Linotype', Palatino, serif;
-  font-size: 400%;
+  font-size: clamp(2rem, 15vw, 4rem);
   margin-top: auto;
   margin-bottom: auto;
 }
@@ -26,9 +30,6 @@
 
 /* For Mobile */
 @media screen and (max-width: 540px) {
-  .title {
-    font-size: 15vw;
-  }
   .subnote {
     font-size: 4vw;
   }
@@ -43,16 +44,31 @@
 
 a {
   text-decoration: none;
+  color: inherit;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+  border-radius: 4px;
 }
 
 svg {
   height: 2em;
   margin: 1em;
+  fill: currentColor;
 }
 
 body {
   min-height: 100vh;
+  min-height: 100dvh;
   margin: 0;
+  color: #111111;
 }
 
 body,
@@ -84,5 +100,15 @@ body,
 @media (prefers-reduced-motion: reduce) {
   .flip-animation span {
     animation: none;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background-color: #111111;
+    color: #eeeeee;
+  }
+  .innie {
+    text-shadow: none;
   }
 }

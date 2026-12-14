@@ -48,3 +48,16 @@ test('heading and links fit every viewport width', async ({ page }) => {
     expect(overflow, `horizontal overflow at ${viewport.width}px`).toBe(false);
   }
 });
+
+test('dark mode color scheme applies', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.reload();
+  const scheme = await page.evaluate(
+    () => getComputedStyle(document.documentElement).colorScheme
+  );
+  expect(scheme).toContain('dark');
+  const bg = await page.evaluate(
+    () => getComputedStyle(document.body).backgroundColor
+  );
+  expect(bg).toBe('rgb(17, 17, 17)');
+});
