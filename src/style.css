@@ -215,3 +215,17 @@ body,
     visibility: hidden;
   }
 }
+@media (prefers-reduced-motion: reduce) {
+  .flip-animation span,
+  .swap-animation span {
+    animation: none;
+  }
+  .swap-animation span {
+    opacity: 0;
+    visibility: hidden;
+  }
+  .swap-animation span:first-child {
+    opacity: 1;
+    visibility: visible;
+  }
+}

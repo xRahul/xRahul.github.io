@@ -33,12 +33,11 @@ public/                     Copied verbatim to dist/ by Vite
   CNAME                     Custom domain for GitHub Pages
   manifest.json             Web app manifest
   robots.txt, sitemap.xml   Crawler files
-  favicon.ico               Root favicon (duplicate, see ASSETS.md)
   assets/
     cormorant-garamond/     Display font (woff2 used, ttf unreferenced)
     favicons/               Icon set incl. Zone.Identifier sidecars
     images/rahul-jain.jpg   Social-preview image (OG/Twitter)
-tests/                      Six Playwright spec files
+tests/                      Four Playwright spec files
 playwright.config.ts        Test projects and dev-server wiring
 .github/workflows/          ci.yml (test), deploy.yml (manual deploy)
 docs/                       This documentation set

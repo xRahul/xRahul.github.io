@@ -1,76 +1,46 @@
-# Known issues — audit register (no fixes in scope)
+# Known issues — audit register
 
-This page records observations from the documentation pass. Nothing here was
-fixed by that pass; each item states evidence and impact so a future,
-separately approved change can act on it.
+Remaining observations after the December 2026 size/fix pass. Items fixed
+in that pass are listed at the end for traceability. Nothing here is
+scheduled work; each item needs its own approval.
 
-## Tests that assert too little
+## Remaining
 
-- `tests/benchmark.spec.ts` computes FPS over 5 seconds, then discards the
-  result — no `expect` on the value. A rendering regression that tanks FPS
-  passes silently.
-- `tests/animation-verification.spec.ts` only checks that the
-  `.swap-animation` container is visible. It does not check that descriptors
-  rotate, that spans exist, or that timing windows are correct.
-- `tests/font-performance.spec.ts` logs `font-display` with `console.log`;
-  the assertion that follows is real, the log is leftover noise.
+- **Subtitle rotation and assistive tech.** The H1 is fixed (aria-label +
+  aria-hidden letter spans), but the five descriptor spans in
+  `h2.swap-animation` are all in the DOM, grid-stacked, shown/hidden by
+  CSS opacity/visibility. Screen-reader behaviour was not verified with
+  assistive technology. A robust fix (e.g. aria-hidden toggling) cannot be
+  pure CSS and was deliberately not improvised.
+- **Alumni URLs may be dead.** JSON-LD `alumniOf` uses
+  `http://cecmohali.org` (logo, sameAs, email). An HTTPS probe on
+  2026-12-14 returned no response (curl code 000), so the URLs were left
+  as coded rather than rewritten unverified. Needs a current canonical
+  alumni URL from the owner.
+- **JSON-LD `sameAs` includes Facebook**, which has no visible icon link.
+  Intentional or leftover is undecided in-repo.
+- **Stale remote branches** (`old-site`, `new-site`, `master-chalk`, many
+  `snyk-fix-*`) still exist on the remote. They do not affect the site.
+- **Mobile coverage is presence-only.** A 375px viewport test asserts the
+  H1 is visible; there is still no mobile device/emulation project, so
+  layout quality at small widths is covered only to that depth.
+- **Image floor not reached.** The OG image (51,342 bytes at 512×512 q72)
+  could go smaller (400×400 q70 ≈ 33kB measured) at visible quality cost;
+  deferred as a judgement call, not a defect.
 
-## Accessibility gaps
+## Fixed in the December 2026 pass
 
-- No `prefers-reduced-motion` media query in `src/style.css`: the 6s flip
-  and swap loops run for every visitor, including those who asked their OS
-  for reduced motion.
-- The five descriptor spans and the letter-spanned H1 are exposed to
-  assistive tech as constructed. Evaluators consistently flag
-  one-letter-at-a-time spans and grid-stacked simultaneous text as at-risk;
-  no test covers screen-reader output. (Documented risk, not verified with
-  assistive technology in this pass.)
-
-## Shipped but unreferenced assets
-
-- `public/assets/cormorant-garamond/CormorantGaramond-SemiBold.ttf`
-  (685,732 bytes) is referenced nowhere; Vite still copies it into `dist/`.
-- 16 of 43 favicon files are referenced by no HTML/manifest/browserconfig
-  path (full list in [ASSETS](ASSETS.md)), including all `-precomposed`
-  variants and `android-chrome-512x512.png`.
-- Two different `favicon.ico` files ship: `public/favicon.ico` (34,494 B,
-  implicit) and `public/assets/favicons/favicon.ico` (7,406 B, linked).
-- 31 tracked `*:Zone.Identifier` Windows sidecars live in
-  `public/assets/favicons/`, plus an orphan
-  `site.webmanifest:Zone.Identifier` with no matching manifest file.
-  `.gitignore` cannot untrack them; removal needs an explicit `git rm`.
-
-## Metadata drift
-
-- JSON-LD `sameAs` Stack Overflow URL
-  (`http://stackoverflow.com/users/1435626/rahul`) differs from the visible
-  icon link (`https://stackoverflow.com/users/1435626/xrahul`); the JSON-LD
-  copy uses `http://`.
-- JSON-LD `alumniOf` uses `http://cecmohali.org` URLs and a logo URL on the
-  same host; `tests/structured-data.spec.ts` pins the Stack Overflow variant,
-  so fixing the drift requires updating the test in the same change.
-- `sitemap.xml` lastmod is 2024-04-27 while `master` moved through
-  2026-04-27; crawlers may treat the date as stale.
-- `package.json` `homepage`/`repository` point at
-  `github.com/xRahul/xRahul.github.io` while the served domain is
-  `rahulja.in` (`public/CNAME`). Not wrong for GitHub Pages, but the two
-  identities are easy to confuse.
-- `"license": "ISC"` in `package.json` has no LICENSE file in the repo.
-  The Cormorant Garamond font licence is likewise not recorded in-repo.
-
-## Repository hygiene
-
-- `.gitignore` still carries Jekyll-era lines (`/_site/`,
-  `/.jekyll-cache/`, `*.sass-cache`, `yarn-error.log`) from the pre-Vite
-  site. Harmless if kept; dead weight either way.
-- No `engines` field or `.nvmrc`: Node 20 is known only from the two
-  workflow files. A contributor on Node 18+ gets no signal until CI.
-- Remote branches include long-stale names (`old-site`, `new-site`,
-  `master-chalk`, many `snyk-fix-*`). They do not affect the live site.
-
-## Test matrix limits
-
-- Playwright projects are desktop Chromium/Firefox/WebKit only. The CSS has
-  a 540px mobile breakpoint, but no mobile device project exercises it.
-- `playwright.config.ts` sets no `expect` timeout overrides and relies on
-  defaults; acceptable now, worth revisiting if specs grow timing asserts.
+- Assertion-less `benchmark.spec.ts` and presence-only
+  `animation-verification.spec.ts` deleted; descriptor and mobile-viewport
+  assertions folded into `e2e.spec.ts`. Leftover `console.log` removed
+  from `font-performance.spec.ts`.
+- `prefers-reduced-motion` support added in `src/style.css`.
+- H1 screen-reader name fixed (aria-label, aria-hidden spans).
+- JSON-LD Stack Overflow `sameAs` aligned to the visible
+  `https://stackoverflow.com/users/1435626/xrahul` (test updated in sync).
+- Unreferenced `.ttf` (685,732 B), 16 unreferenced favicons, duplicate
+  root `favicon.ico`, and 31 tracked `Zone.Identifier` files removed;
+  font subsetted to 1,808 B; OG image recompressed to 51,342 B.
+- LICENSE (ISC) and font OFL text added; `package.json` homepage set to
+  `https://rahulja.in`; `.nvmrc` pins Node 20 and both workflows use it;
+  `sitemap.xml` `lastmod` removed; Jekyll-era `.gitignore` lines removed.

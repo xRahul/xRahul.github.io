@@ -34,7 +34,7 @@ src/style.css         All styling and animation
 public/               Static files copied verbatim to dist/
   assets/favicons/    Icon set            assets/images/  Social image
   assets/cormorant-garamond/  Display font
-tests/                Playwright specs (e2e, seo, structured data, font, animation)
+tests/                Playwright specs (e2e, seo, structured data, font)
 .github/workflows/    ci.yml (test on push/PR) · deploy.yml (manual deploy)
 docs/                 Full documentation set — start at docs/README.md
 ```

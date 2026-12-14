@@ -31,28 +31,28 @@ several of them exactly (`tests/seo.spec.ts`, `tests/structured-data.spec.ts`).
 
 One `application/ld+json` block: `@context http://schema.org`, `@type Person`.
 
-| Field                             | Coded value                                                                                                                                                                                                                   |
-| --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `name`, `givenName`, `familyName` | Rahul Jain / Rahul / Jain                                                                                                                                                                                                     |
-| `jobTitle`                        | Senior Software Engineer                                                                                                                                                                                                      |
-| `worksFor`                        | Organization “Shopee” (legal name Sea Limited), `areaServed` Singapore, logo on Wikimedia, `sameAs` Shopee/Garena/Shopee.sg                                                                                                   |
-| `address`, `homeLocation`         | PostalAddress region+country Singapore, `sameAs` Wikipedia Singapore                                                                                                                                                          |
-| `alumniOf`                        | Chandigarh Engineering College, Mohali, Punjab, India (140307, Landran); `sameAs`, logo, email on `cecmohali.org` over `http://`                                                                                              |
-| `email`                           | `me@rahulja.in`                                                                                                                                                                                                               |
-| `gender`, `nationality`           | `Male`, India (`sameAs` Wikipedia India)                                                                                                                                                                                      |
-| `image`, `url`                    | `https://rahulja.in/assets/images/rahul-jain.jpg`, `https://rahulja.in`                                                                                                                                                       |
-| `sameAs` (person)                 | LinkedIn, GitHub, Facebook, Twitter, Stack Overflow — note the Stack Overflow URL here (`http://stackoverflow.com/users/1435626/rahul`) differs from the visible icon link (`https://stackoverflow.com/users/1435626/xrahul`) |
+| Field                             | Coded value                                                                                                                           |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `name`, `givenName`, `familyName` | Rahul Jain / Rahul / Jain                                                                                                             |
+| `jobTitle`                        | Senior Software Engineer                                                                                                              |
+| `worksFor`                        | Organization “Shopee” (legal name Sea Limited), `areaServed` Singapore, logo on Wikimedia, `sameAs` Shopee/Garena/Shopee.sg           |
+| `address`, `homeLocation`         | PostalAddress region+country Singapore, `sameAs` Wikipedia Singapore                                                                  |
+| `alumniOf`                        | Chandigarh Engineering College, Mohali, Punjab, India (140307, Landran); `sameAs`, logo, email on `cecmohali.org` over `http://`      |
+| `email`                           | `me@rahulja.in`                                                                                                                       |
+| `gender`, `nationality`           | `Male`, India (`sameAs` Wikipedia India)                                                                                              |
+| `image`, `url`                    | `https://rahulja.in/assets/images/rahul-jain.jpg`, `https://rahulja.in`                                                               |
+| `sameAs` (person)                 | LinkedIn, GitHub, Facebook, Twitter, Stack Overflow (`https://stackoverflow.com/users/1435626/xrahul`, same as the visible icon link) |
 
 `tests/structured-data.spec.ts` asserts `@context`, `@type`, name, jobTitle,
 url, and that all five `sameAs` URLs are present.
 
 ## Crawler and domain files (`public/`)
 
-| File          | Content                                                            |
-| ------------- | ------------------------------------------------------------------ |
-| `CNAME`       | `rahulja.in` — GitHub Pages custom domain, copied into `dist/`     |
-| `robots.txt`  | `User-agent: *` allow-all, no sitemap directive                    |
-| `sitemap.xml` | One URL `https://rahulja.in/`, `lastmod 2024-04-27T11:01:48+08:00` |
+| File          | Content                                                                                          |
+| ------------- | ------------------------------------------------------------------------------------------------ |
+| `CNAME`       | `rahulja.in` — GitHub Pages custom domain, copied into `dist/`                                   |
+| `robots.txt`  | `User-agent: *` allow-all, no sitemap directive                                                  |
+| `sitemap.xml` | One URL `https://rahulja.in/`; the stale `lastmod` element was removed in the December 2026 pass |
 
 ## Web app manifest (`public/manifest.json`)
 

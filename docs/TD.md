@@ -60,13 +60,14 @@ the manual deploy workflow (see [Runbook](RUNBOOK.md)).
   windows (span 1 from 0% with wrap-around, spans 2–5 in successive
   10% windows). Hidden spans use `opacity: 0` + `visibility: hidden`.
 - Responsive: below 540px, title/subtitle/subnote use `vw` font sizes.
-- No `prefers-reduced-motion` handling exists (see Known issues).
+- `@media (prefers-reduced-motion: reduce)` disables both animations and
+  pins the first descriptor visible.
 
 ## Performance decisions visible in code
 
 - Font preloaded in `<head>` (`rel="preload"`, woff2, `crossorigin`).
-- Only the woff2 font is referenced; a 685,732-byte `.ttf` sits unused in
-  the same folder and is still copied to `dist/` (see Known issues).
+- The woff2 is subsetted to the 8 title glyphs + space (1,808 bytes);
+  the full-size `.ttf` sources were removed in the December 2026 size pass.
 - Swap animation animates `opacity`/`visibility` only (compositor-friendly),
   avoiding layout work per cycle.
 - Social preview image is referenced by URL only; no `<img>` on the page.
@@ -75,13 +76,10 @@ the manual deploy workflow (see [Runbook](RUNBOOK.md)).
 
 Three desktop projects — Chromium, Firefox, WebKit — run against
 `npm run dev` at `http://localhost:5173` (auto-started by Playwright).
-CI raises retries to 2 and workers to 1. Six spec files cover title/
-heading/links (`e2e.spec.ts`), OG/Twitter/favicon tags (`seo.spec.ts`),
-JSON-LD (`structured-data.spec.ts`), font-display
-(`font-performance.spec.ts`), animation container presence
-(`animation-verification.spec.ts`), and an FPS measurement
-(`benchmark.spec.ts`). Two of these assert weakly — recorded, not fixed,
-in [Known issues](KNOWN-ISSUES.md).
+CI raises retries to 2 and workers to 1. Four spec files cover title/
+heading/links/descriptors/mobile viewport (`e2e.spec.ts`), OG/Twitter/
+favicon tags (`seo.spec.ts`), JSON-LD (`structured-data.spec.ts`), and
+font-display (`font-performance.spec.ts`).
 
 ## Configuration surface
 

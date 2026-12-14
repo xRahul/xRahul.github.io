@@ -23,3 +23,21 @@ test('has social links', async ({ page }) => {
     expect(page.getByLabel('Twitter')).toBeVisible(),
   ]);
 });
+
+test('subtitle has five descriptors', async ({ page }) => {
+  const items = page.locator('.swap-animation span');
+  await expect(items).toHaveCount(5);
+  await expect(items).toContainText([
+    'Software Engineer',
+    'Avid Reader',
+    'Tech Enthusiast',
+    'Gamer',
+    'Amateur Guitarist',
+  ]);
+});
+
+test('main heading visible at mobile viewport', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 667 });
+  await page.reload();
+  await expect(page.locator('h1.title')).toBeVisible();
+});
