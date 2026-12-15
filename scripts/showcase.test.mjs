@@ -35,7 +35,7 @@ test('selectShown respects SHOW order, ready, hide, exclusions', () => {
   };
   assert.deepEqual(
     selectShown(snap).map((e) => e.slug),
-    ['grouping-messages', 'material-hn']
+    ['material-hn', 'grouping-messages']
   );
 });
 

@@ -8,12 +8,12 @@ import { fileURLToPath } from 'node:url';
 
 export const OWNER = 'xRahul';
 export const SHOW = [
-  'NotifyAvailability',
-  'GroupingMessages',
   'vision202020',
   'materialisheep',
   'Pi-setup',
   'Programming-Quiz-System',
+  'GroupingMessages',
+  'NotifyAvailability',
 ];
 export const RESERVE = ['Pi-optimize'];
 export const EXCLUDE = new Set([
@@ -1197,7 +1197,10 @@ async function refresh() {
           entry.diagramHeight = dm.height;
         }
       }
-      if (sc.image?.src && sc.diagram?.src && sc.image.src === sc.diagram.src) {
+      if (
+        sc.hero === 'diagram' ||
+        (sc.image?.src && sc.diagram?.src && sc.image.src === sc.diagram.src)
+      ) {
         // Diagram-as-hero: suppress a duplicate hero figure; inline SVG serves the detail page.
         entry.heroIsDiagram = true;
       }
