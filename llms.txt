@@ -1,6 +1,6 @@
 # Rahul Jain
 
-> Software engineer building Android apps, backend systems, and a Raspberry Pi home lab.
+> Senior Software Engineer.
 
 ## Pages
 - [Home](https://rahulja.in/): About Rahul Jain.
