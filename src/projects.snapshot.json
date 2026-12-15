@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T12:32:43Z",
+  "generatedAt": "2026-12-15T13:58:58Z",
   "entries": [
     {
       "repo": "GroupingMessages",
@@ -9,7 +9,7 @@
       "title": "Grouping Messages",
       "shortTitle": "Grouping Messages",
       "tagline": "Categorize SMS on-device. No analytics, no cloud, no account.",
-      "summary": "Your inbox piles up with banks, deliveries, OTPs and spam. Grouping Messages sorts every SMS into categories you choose, entirely on your phone — move a message once, and similar ones follow automatically.",
+      "summary": "An Android app that sorts your SMS into categories you choose — fully on-device, with no cloud, account or analytics. Open the app and new messages are filed automatically; move one to the right category and similar messages follow.",
       "features": [
         "Sorts SMS into your own categories the moment you open the app",
         "Teach it once: move a message and similar ones follow",
@@ -17,37 +17,79 @@
         "Backup and restore your categories, optionally encrypted"
       ],
       "stack": [
-        "Kotlin",
+        "Java",
         "Android",
         "SQLite"
       ],
       "kind": "android-app",
       "kindLabel": "android app",
-      "imageAlt": "Grouping Messages category list with sorted SMS conversations",
+      "imageAlt": "Grouping Messages category tiles with SMS counts",
       "diagramAlt": "Flow from SMS inbox through on-device classifier to categories and correction training",
       "architecture": "SMS from the inbox are scored on-device by a hybrid classifier (word TF-IDF cosine plus character-trigram similarity). Messages above the threshold land in the user category, the rest in Unknown. Corrections retrain and can propagate to similar stored messages, all in a local SQLite database.",
-      "architectureLay": null,
-      "heroIsDiagram": false,
-      "decisions": [],
-      "links": {},
-      "stars": 20,
-      "pushedAt": "2026-12-15T07:09:02Z",
-      "commitDate": "2026-12-15T07:08:58Z",
-      "sha": "d9edee6afaf48f20052da5c74bccef1d524b3063",
-      "programmingLanguage": "Java",
-      "heroFile": "hero.webp",
-      "heroBytes": 17164,
-      "diagramFile": "diagram.webp",
-      "diagramBytes": 10816,
-      "readmeFile": "readme.html",
-      "readmeBytes": 10900,
-      "readmeImgBytes": [
-        11150
+      "architectureLay": "Every message is scored on the phone itself, then filed under the category you taught it. Your corrections retrain the model, so grouping gets sharper with use.",
+      "problem": "Inboxes fill with bank alerts, deliveries, OTPs and spam. Finding the message that matters means scrolling through hundreds of unrelated texts — and cloud sorting would mean handing your messages to a third party.",
+      "faqs": [
+        {
+          "q": "Is it free?",
+          "a": "Yes. It is open source under Apache-2.0 and free to install from GitHub releases."
+        },
+        {
+          "q": "Does it send my messages anywhere?",
+          "a": "No. Sorting happens entirely on your phone with no cloud account; the only network call is an optional update check against GitHub releases."
+        },
+        {
+          "q": "How does it learn my categories?",
+          "a": "Move a message into a category once. The app compares new messages with your examples on-device, and your corrections can update similar stored messages."
+        },
+        {
+          "q": "Does it replace my SMS app?",
+          "a": "No. It is not a default SMS handler: it reads your inbox to sort messages, and you can review, search and batch-manage them in the app."
+        },
+        {
+          "q": "Which Android versions are supported?",
+          "a": "Android 7.0 (API 24) and newer, targeting Android 16 (API 36)."
+        }
       ],
+      "license": "Apache-2.0",
+      "facts": [
+        "Android 7.0+",
+        "Apache-2.0"
+      ],
+      "seoTitle": "Grouping Messages — Offline SMS organizer for Android",
+      "seoDescription": "Grouping Messages sorts SMS into your own categories on your phone — no cloud, no account. Train it once, and similar messages follow.",
+      "programmingLanguageOverride": "Java",
+      "cardFile": "card.webp",
+      "cardBytes": 11770,
+      "heroIsDiagram": false,
+      "decisions": [
+        "An on-device hybrid classifier (word TF-IDF plus character trigrams) was chosen over embeddings or cloud ML for offline speed, tiny size and inspectability.",
+        "SQLite storage with integrity checks keeps the database portable and transparent.",
+        "The update check is opt-in, so a default install makes no network calls."
+      ],
+      "links": {
+        "releases": "https://github.com/xRahul/GroupingMessages/releases/latest"
+      },
+      "ogFile": "og.jpg",
+      "ogBytes": 27822,
+      "stars": 20,
+      "pushedAt": "2026-12-15T13:59:01Z",
+      "commitDate": "2026-12-15T13:58:58Z",
+      "sha": "ac6cab30affd100cbad2d54541858191904e4c5f",
+      "programmingLanguage": null,
+      "heroFile": "hero.webp",
+      "heroBytes": 14592,
+      "diagramFile": "diagram.svg",
+      "diagramBytes": 3525,
+      "readmeFile": null,
+      "readmeBytes": 0,
+      "readmeImgBytes": [],
       "heroWidth": 720,
-      "heroHeight": 1504,
-      "diagramWidth": 720,
-      "diagramHeight": 212
+      "heroHeight": 627,
+      "cardWidth": 720,
+      "cardHeight": 900,
+      "diagramSvg": true,
+      "diagramWidth": 800,
+      "diagramHeight": 450
     },
     {
       "repo": "materialisheep",
@@ -56,13 +98,13 @@
       "hide": false,
       "title": "Material HN",
       "shortTitle": "Material HN",
-      "tagline": "Hacker News reader with offline sync, reader mode and ad-blocking",
-      "summary": "A fast, Material-style Hacker News reader for Android. Browse stories, save them for offline, and read articles in a clean reader mode — no account needed, no ads, no trackers.",
+      "tagline": "Hacker News reader with offline sync, reader mode and ad-blocking.",
+      "summary": "A fast, Material-style Hacker News reader for Android. Browse and search stories, save them for offline reading, and open articles in a clean reader mode — no ads, no trackers, no account required.",
       "features": [
-        "Browse top, new and best stories with comments",
-        "Save stories and read offline, synced in background",
-        "Clean reader mode for articles, without the clutter",
-        "Accounts, widgets and customization themes"
+        "Browse top, new and best stories — vote, reply and submit",
+        "Save stories for offline reading; queued actions sync later",
+        "Clean reader mode strips clutter and blocks ad and tracker domains",
+        "Optional accounts, home-screen widgets and custom themes"
       ],
       "stack": [
         "Kotlin",
@@ -72,29 +114,69 @@
       ],
       "kind": "android-app",
       "kindLabel": "android app",
-      "imageAlt": "Material HN story list screen",
+      "imageAlt": "Material HN top stories list with points and comments",
       "diagramAlt": "Flow from tapping a story through reader-mode branch to rendered article",
       "architecture": "The UI talks to the Hacker News and Algolia APIs through Retrofit. Tapping a story branches: native HN text renders locally, web articles load with JavaScript off and are passed through a readability extractor; results are cached in Room for offline reading, with background sync keeping saved stories fresh.",
-      "architectureLay": null,
+      "architectureLay": "Stories come from the public Hacker News and Algolia APIs, then are cached on the phone so saved threads open offline. Article links are stripped down and rendered in a clean reader view.",
+      "problem": "Hacker News is fast but noisy. Reading it comfortably on a phone means fighting trackers, heavy web pages and flaky connections — and most clients either need accounts or push ads.",
+      "faqs": [
+        {
+          "q": "Is this the official Hacker News app?",
+          "a": "No. It is an unofficial client built on the public Hacker News and Algolia APIs. Material HN is a fork of Materialisheep by sheepdestroyer, itself a fork of hidroh's Materialistic."
+        },
+        {
+          "q": "Can I read without a connection?",
+          "a": "Yes. Saved stories and comments are cached on the phone for offline reading; voting, replying and other queued actions sync when you reconnect."
+        },
+        {
+          "q": "What does ad-blocking do?",
+          "a": "Article pages load with JavaScript off and pass through a readability extractor; known ad and tracker domains are blocked and tracking parameters are removed from links."
+        },
+        {
+          "q": "Do I need an account?",
+          "a": "No. Accounts are optional and only add voting, replying and submitting; browsing, offline reading and themes work without one."
+        }
+      ],
+      "license": "GPL-3.0",
+      "facts": [
+        "Android",
+        "GPL-3.0"
+      ],
+      "seoTitle": "Material HN — Hacker News reader for Android",
+      "seoDescription": "Material HN is a fast, Material-style Hacker News client for Android with offline reading, reader mode and no ads, trackers or required account.",
+      "programmingLanguageOverride": "Kotlin",
+      "cardFile": "card.webp",
+      "cardBytes": 36924,
       "heroIsDiagram": false,
-      "decisions": [],
-      "links": {},
+      "decisions": [
+        "MVVM with a Retrofit data layer and Room cache keeps UI state predictable and offline-first.",
+        "Articles load with JavaScript off and pass through a readability extractor — trading some dynamic page features for cleaner, faster reading.",
+        "Browsing needs no account; optional sessions encrypt secrets with Android Keystore AES-256-GCM."
+      ],
+      "links": {
+        "releases": "https://github.com/xRahul/materialisheep/releases/latest"
+      },
+      "ogFile": "og.jpg",
+      "ogBytes": 28216,
       "stars": 0,
-      "pushedAt": "2026-12-15T12:32:53Z",
-      "commitDate": "2026-12-15T12:32:43Z",
-      "sha": "793006ea9682c44f2cc01d0f2da9389a1f765384",
-      "programmingLanguage": "Fluent",
+      "pushedAt": "2026-12-15T13:50:56Z",
+      "commitDate": "2026-12-15T13:50:53Z",
+      "sha": "3eec4abac303302fbd1c295d55240f4f59efea01",
+      "programmingLanguage": null,
       "heroFile": "hero.webp",
-      "heroBytes": 39528,
-      "diagramFile": "diagram.webp",
-      "diagramBytes": 23864,
-      "readmeFile": "readme.html",
-      "readmeBytes": 12683,
+      "heroBytes": 45398,
+      "diagramFile": "diagram.svg",
+      "diagramBytes": 2978,
+      "readmeFile": null,
+      "readmeBytes": 0,
       "readmeImgBytes": [],
       "heroWidth": 600,
-      "heroHeight": 1067,
-      "diagramWidth": 720,
-      "diagramHeight": 1432
+      "heroHeight": 1247,
+      "cardWidth": 720,
+      "cardHeight": 900,
+      "diagramSvg": true,
+      "diagramWidth": 800,
+      "diagramHeight": 400
     },
     {
       "repo": "NotifyAvailability",
@@ -103,13 +185,13 @@
       "hide": false,
       "title": "NotifyAvailability",
       "shortTitle": "NotifyAvailability",
-      "tagline": "Get notified when a webpage changes — text found, or text gone.",
-      "summary": "Watch any webpage for specific text and get a local notification the moment it appears — or disappears. Built for moments like booking opening for your chosen date, without you refreshing by hand.",
+      "tagline": "Know when a webpage changes — text appears or disappears.",
+      "summary": "Watch any webpage for specific text and get a local notification the next time it checks — when the text appears, or when it disappears. Built for moments like booking pages opening for your chosen date, without refreshing by hand.",
       "features": [
-        "Background watch rechecks every ~15 minutes until you stop it",
+        "Background checks about every 15 minutes until you stop watching",
         "Alert when text appears — or when it disappears",
-        "Live preview shows exactly what the checker sees",
-        "Watch auto-resumes if the app closes mid-watch"
+        "Live preview opens the page so you can see what you are watching",
+        "Watch resumes automatically if the app closes mid-watch"
       ],
       "stack": [
         "React Native",
@@ -118,29 +200,73 @@
       ],
       "kind": "android-app",
       "kindLabel": "android app",
-      "imageAlt": "NotifyAvailability watching a movie booking page for availability",
+      "imageAlt": "NotifyAvailability settings screen with URL, search text and watch options",
       "diagramAlt": "Flow from configuring a watch through background scheduling to notification",
       "architecture": "The user configures a URL, search text and mode. A background fetch job (Android JobScheduler) rechecks on a ~15-minute cadence, compares presence of the text, and posts a local notification; configuration persists in AsyncStorage and the watch auto-resumes after relaunch.",
-      "architectureLay": null,
+      "architectureLay": "Tell it what page to watch and which words you care about. It checks quietly in the background and taps you on the shoulder with a local notification when the words appear — or vanish.",
+      "problem": "Tickets, appointments and restocks appear on arbitrary webpages at unpredictable times. Refreshing the page by hand all day does not scale, and most alert services want an account or a paid plan.",
+      "faqs": [
+        {
+          "q": "Is it free?",
+          "a": "Yes. It is open source under Apache-2.0; download the APK from GitHub releases."
+        },
+        {
+          "q": "Do I need an account?",
+          "a": "No. There is no sign-up, no server and no push service; checks and notifications stay on your phone."
+        },
+        {
+          "q": "How do I install it?",
+          "a": "Download the APK from GitHub releases and open it on your Android phone. You may need to allow your browser or file manager to install apps."
+        },
+        {
+          "q": "Does it work on iPhone?",
+          "a": "No. NotifyAvailability is an Android app built with React Native."
+        },
+        {
+          "q": "Why did a check arrive late?",
+          "a": "Android may delay background work to save battery. Checks are scheduled about every 15 minutes, but exact timing depends on the system."
+        }
+      ],
+      "license": "Apache-2.0",
+      "facts": [
+        "Android",
+        "Apache-2.0"
+      ],
+      "seoTitle": "NotifyAvailability — Webpage text alerts for Android",
+      "seoDescription": "NotifyAvailability watches any webpage for chosen text and sends a local Android notification when it appears or disappears. Free, no account.",
+      "programmingLanguageOverride": "TypeScript",
+      "cardFile": "card.webp",
+      "cardBytes": 19504,
       "heroIsDiagram": false,
-      "decisions": [],
-      "links": {},
+      "decisions": [
+        "React Native keeps the UI, storage and background wiring in one TypeScript codebase.",
+        "Background checks use Android JobScheduler instead of a persistent foreground service, to respect battery life.",
+        "Everything stays local: no server, no account and no push service."
+      ],
+      "links": {
+        "releases": "https://github.com/xRahul/NotifyAvailability/releases/latest"
+      },
+      "ogFile": "og.jpg",
+      "ogBytes": 20758,
       "stars": 4,
-      "pushedAt": "2026-12-15T07:09:12Z",
-      "commitDate": "2026-12-15T07:09:09Z",
-      "sha": "362654a5aa9cfba021eb943fa07597eebbdb0023",
-      "programmingLanguage": "TypeScript",
+      "pushedAt": "2026-12-15T13:50:42Z",
+      "commitDate": "2026-12-15T13:50:38Z",
+      "sha": "c92e1430f9f7eab5c3a6528fcbdecd1b063d5053",
+      "programmingLanguage": null,
       "heroFile": "hero.webp",
-      "heroBytes": 20144,
-      "diagramFile": "diagram.webp",
-      "diagramBytes": 24798,
-      "readmeFile": "readme.html",
-      "readmeBytes": 10846,
+      "heroBytes": 25378,
+      "diagramFile": "diagram.svg",
+      "diagramBytes": 3474,
+      "readmeFile": null,
+      "readmeBytes": 0,
       "readmeImgBytes": [],
       "heroWidth": 720,
-      "heroHeight": 614,
-      "diagramWidth": 560,
-      "diagramHeight": 1065
+      "heroHeight": 1496,
+      "cardWidth": 720,
+      "cardHeight": 900,
+      "diagramSvg": true,
+      "diagramWidth": 800,
+      "diagramHeight": 430
     },
     {
       "repo": "Pi-optimize",
@@ -156,7 +282,7 @@
       "title": "Raspberry Pi Home Lab",
       "shortTitle": "Pi Home Lab",
       "tagline": "57 self-hosted services on one Pi 5 — private, hardened, always-on.",
-      "summary": "A production-grade home lab on a Raspberry Pi 5: dozens of self-hosted services behind a single secure gateway, with idle services sleeping to save power and waking on request. Built for privacy — your data stays on your own hardware.",
+      "summary": "A production-grade home lab on a Raspberry Pi 5: 57 self-hosted services behind a single secure gateway, with idle services sleeping to save power and waking on request. Your data stays on your own hardware.",
       "features": [
         "One secure gateway for all self-hosted services",
         "Ad and tracker blocking at the DNS level",
@@ -173,27 +299,70 @@
       "kindLabel": "server",
       "imageAlt": "Pi home lab network diagram",
       "diagramAlt": "Network diagram from internet through secure gateway to services",
-      "architecture": "All traffic enters through one gateway container sharing a network namespace: the reverse proxy terminates TLS, DNS filtering blocks ads and trackers, and non-essential services sleep via a wake-on-request proxy. Every service runs with explicit memory ceilings and health checks on local storage.",
-      "architectureLay": null,
+      "architecture": "Tailscale remote access, Caddy reverse proxy, Pi-hole with DNSCrypt and RustDesk share one gateway network namespace. Caddy provisions a single wildcard TLS certificate through Cloudflare DNS-01, while a systemd hairpin route keeps container names working from the host. Sablier sleeps idle services and wakes them on request, and every container has a memory ceiling and health check.",
+      "architectureLay": "Everything enters through one gateway container: the reverse proxy handles HTTPS, DNS filtering blocks ads and trackers, and idle services sleep until a request wakes them.",
+      "problem": "Running many self-hosted services on one small computer usually means public ports, scattered certificates, constant idle power draw — and a host that falls over when memory runs out.",
+      "faqs": [
+        {
+          "q": "What runs on it?",
+          "a": "57 containerized services: media and dashboards, development tools, utilities and network services, all defined in Docker Compose."
+        },
+        {
+          "q": "How do I reach it from outside home?",
+          "a": "Through a private Tailscale VPN mesh; no router ports are opened to the public internet."
+        },
+        {
+          "q": "How do services fit in 8 GB of RAM?",
+          "a": "Only essential services stay awake. Sablier lets idle ones sleep and wakes them when a request arrives, and every container has a memory limit and health check."
+        },
+        {
+          "q": "How is HTTPS handled?",
+          "a": "Caddy obtains and renews one wildcard certificate through a Cloudflare DNS challenge, so every subdomain shares a single certificate."
+        },
+        {
+          "q": "Can I run it on another machine?",
+          "a": "It targets Raspberry Pi 5 with Debian Trixie, but the Compose files are a readable starting point for any Docker host."
+        }
+      ],
+      "license": "GPL-3.0",
+      "facts": [
+        "Raspberry Pi 5 · 8 GB",
+        "57 services",
+        "GPL-3.0"
+      ],
+      "seoTitle": "Raspberry Pi Home Lab — 57 self-hosted Docker services",
+      "seoDescription": "A Raspberry Pi 5 home lab running 57 Docker services behind one secure gateway: DNS filtering, wildcard TLS, scale-to-zero and privacy-first storage.",
+      "programmingLanguageOverride": null,
+      "cardFile": "card.webp",
+      "cardBytes": 8422,
       "heroIsDiagram": true,
-      "decisions": [],
+      "decisions": [
+        "A single wildcard TLS certificate via Cloudflare DNS-01 removes per-service certificate handling.",
+        "A systemd hairpin route makes container DNS names work from the host itself.",
+        "Sablier scales idle services to zero while memory ceilings and health checks protect the 8GB host."
+      ],
       "links": {},
+      "ogFile": "og.jpg",
+      "ogBytes": 19414,
       "stars": 2,
-      "pushedAt": "2026-12-15T06:04:00Z",
-      "commitDate": "2026-12-15T06:03:21Z",
-      "sha": "9085536906f83e64d5712f3035ca557d6de25651",
-      "programmingLanguage": "HTML",
+      "pushedAt": "2026-12-15T13:52:05Z",
+      "commitDate": "2026-12-15T13:52:03Z",
+      "sha": "6e6dcb94cd8185ea6cd881db95eb202676e06b84",
+      "programmingLanguage": null,
       "heroFile": "hero.webp",
-      "heroBytes": 7490,
-      "diagramFile": null,
-      "diagramBytes": 0,
-      "readmeFile": "readme.html",
-      "readmeBytes": 37963,
+      "heroBytes": 9798,
+      "diagramFile": "diagram.svg",
+      "diagramBytes": 2943,
+      "readmeFile": null,
+      "readmeBytes": 0,
       "readmeImgBytes": [],
       "heroWidth": 720,
-      "heroHeight": 224,
-      "diagramWidth": 720,
-      "diagramHeight": 224
+      "heroHeight": 360,
+      "cardWidth": 720,
+      "cardHeight": 900,
+      "diagramSvg": true,
+      "diagramWidth": 800,
+      "diagramHeight": 400
     },
     {
       "repo": "Programming-Quiz-System",
@@ -202,8 +371,8 @@
       "hide": false,
       "title": "Programming Quiz System",
       "shortTitle": "Programming Quiz System",
-      "tagline": "Timed programming quizzes in plain PHP — modernized, hardened, still small.",
-      "summary": "A small timed quiz app for programming questions, originally written in 2014 and now maintained on a modern PHP stack. Students race the clock with code questions inline; teachers manage question banks and export ranked results.",
+      "tagline": "Timed programming quizzes for classrooms — code editor, timer and ranked results.",
+      "summary": "A self-hosted timed quiz app for programming classes. Students answer true/false and multiple-choice questions with code snippets in an inline editor; teachers manage question banks, accounts and export ranked results.",
       "features": [
         "Timed quizzes that auto-submit at zero, no negative marking",
         "Programming questions with an inline code editor",
@@ -221,29 +390,66 @@
       "imageAlt": "Programming Quiz System quiz page with a code question",
       "diagramAlt": "Browser request flow through PHP pages and PDO into MariaDB",
       "architecture": "Plain PHP pages render server-side. CodeMirror collects code answers in the browser, Prism highlights code in questions, and PDO prepared statements handle all database access against MariaDB, with CSRF tokens and hardened sessions on every form.",
-      "architectureLay": null,
+      "architectureLay": "Plain PHP renders each page, the browser collects code answers in an inline editor, and prepared database queries keep scores, questions and accounts in MariaDB.",
+      "problem": "Classroom programming quizzes often end up as paper or shared forms. Teachers need a simple self-hosted way to time answers, render code clearly and rank results without a heavyweight learning platform.",
+      "faqs": [
+        {
+          "q": "Is it free?",
+          "a": "Yes. It is open source under GPL-3.0; download or clone the code and run it on your own PHP 8.3 and MariaDB server."
+        },
+        {
+          "q": "Is there a hosted demo?",
+          "a": "No — Programming Quiz System is self-hosted. The README has a two-minute quickstart using PHP's built-in server."
+        },
+        {
+          "q": "Can I import questions?",
+          "a": "Yes. Question banks import and export as JSON, and results export to CSV."
+        },
+        {
+          "q": "Does it need a big framework?",
+          "a": "No. It is plain PHP with server-rendered pages, PDO prepared statements and a little JavaScript for the editor and syntax highlighting."
+        }
+      ],
+      "license": "GPL-3.0",
+      "facts": [
+        "PHP 8.3 · MariaDB",
+        "GPL-3.0"
+      ],
+      "seoTitle": "Programming Quiz System — Self-hosted timed quizzes in PHP",
+      "seoDescription": "A self-hosted timed programming quiz app in plain PHP and MariaDB, with inline code questions, ranked results, CSV export and an admin panel.",
+      "programmingLanguageOverride": "PHP",
+      "cardFile": "card.webp",
+      "cardBytes": 6632,
       "heroIsDiagram": false,
-      "decisions": [],
-      "links": {},
+      "decisions": [
+        "Server-rendered PHP keeps hosting requirements to a normal LAMP/MariaDB stack.",
+        "All database access uses PDO prepared statements; forms carry CSRF tokens and sessions are hardened.",
+        "Schema migrations and a PHPUnit suite let a 2014 codebase evolve safely."
+      ],
+      "links": {
+        "releases": "https://github.com/xRahul/Programming-Quiz-System/releases/latest"
+      },
+      "ogFile": "og.jpg",
+      "ogBytes": 20369,
       "stars": 26,
-      "pushedAt": "2026-12-15T07:09:36Z",
-      "commitDate": "2026-12-15T07:09:19Z",
-      "sha": "adc278b8fdfc5f588afc854dd65a7253611b5eee",
-      "programmingLanguage": "PHP",
+      "pushedAt": "2026-12-15T13:53:15Z",
+      "commitDate": "2026-12-15T13:53:02Z",
+      "sha": "c00eeb66dce2cda8da2f3ff99f8e8bc578d9e855",
+      "programmingLanguage": null,
       "heroFile": "hero.webp",
       "heroBytes": 7964,
-      "diagramFile": "diagram.webp",
-      "diagramBytes": 26226,
-      "readmeFile": "readme.html",
-      "readmeBytes": 15487,
-      "readmeImgBytes": [
-        7752,
-        8894
-      ],
+      "diagramFile": "diagram.svg",
+      "diagramBytes": 2752,
+      "readmeFile": null,
+      "readmeBytes": 0,
+      "readmeImgBytes": [],
       "heroWidth": 720,
       "heroHeight": 440,
-      "diagramWidth": 720,
-      "diagramHeight": 1488
+      "cardWidth": 720,
+      "cardHeight": 900,
+      "diagramSvg": true,
+      "diagramWidth": 800,
+      "diagramHeight": 320
     },
     {
       "repo": "vision202020",
@@ -252,7 +458,7 @@
       "hide": false,
       "title": "Vision 20-20-20",
       "shortTitle": "Vision 20-20-20",
-      "tagline": "Prevent digital eye strain with the science-backed 20-20-20 rule. 100% offline.",
+      "tagline": "Look 20 feet away for 20 seconds, every 20 minutes. 100% offline.",
       "summary": "Staring at screens all day strains your eyes. Vision 20-20-20 counts 20 minutes of work, then prompts a 20-second break looking 20 feet away — with no floating clutter over your apps and no network permission at all.",
       "features": [
         "Nothing floats over your apps while you work",
@@ -268,32 +474,69 @@
       ],
       "kind": "android-app",
       "kindLabel": "android app",
-      "imageAlt": "Vision 20-20-20 working session screen showing the 20-minute timer",
+      "imageAlt": "Vision 20-20-20 working session screen with the 20-minute countdown ring",
       "diagramAlt": "State flow from idle through working session and break overlay and back",
       "architecture": "A monotonic-clock timer ticks only while the screen is on. On completion a full-screen-intent notification (or overlay if unlocked) starts the break state; snooze and strict-mode hold-to-skip are handled by the timer engine, settings persist in DataStore, and a Glance widget plus Quick Settings tile mirror the same state.",
-      "architectureLay": null,
-      "heroIsDiagram": false,
-      "decisions": [],
-      "links": {},
-      "stars": 1,
-      "pushedAt": "2026-12-15T07:14:55Z",
-      "commitDate": "2026-12-15T07:14:53Z",
-      "sha": "ee2384aa8b9263360870452de2e5bb2eae036a0e",
-      "programmingLanguage": "Kotlin",
-      "heroFile": "hero.webp",
-      "heroBytes": 21804,
-      "diagramFile": "diagram.webp",
-      "diagramBytes": 16034,
-      "readmeFile": "readme.html",
-      "readmeBytes": 14890,
-      "readmeImgBytes": [
-        10982,
-        11018
+      "architectureLay": "A single offline timer counts screen-on time and, at 20 minutes, guides a 20-second look-away break. The same state powers the app, home-screen widget and Quick Settings tile.",
+      "problem": "Long screen sessions cut blinking and strain the eyes. Many break reminders add floating bubbles or need network access, replacing one distraction with another.",
+      "faqs": [
+        {
+          "q": "Does it need internet permission?",
+          "a": "No. INTERNET is not declared in the manifest. The app works fully offline with no tracking and no ads."
+        },
+        {
+          "q": "Does the timer run when my screen is off?",
+          "a": "No. A screen-aware timer ticks only while the screen is on and resets after a long lock as a natural break."
+        },
+        {
+          "q": "Can I skip a break?",
+          "a": "Yes. Tap Rest Now normally; in Strict Mode, hold the skip button for two seconds to end a break early. Snooze still works."
+        },
+        {
+          "q": "Is it free?",
+          "a": "Yes. It is open source under GPL-3.0 and free to download from GitHub releases."
+        }
       ],
+      "license": "GPL-3.0",
+      "facts": [
+        "Android 8.0+",
+        "GPL-3.0"
+      ],
+      "seoTitle": "Vision 20-20-20 — Offline eye-rest timer for Android",
+      "seoDescription": "Vision 20-20-20 reminds you to look 20 feet away for 20 seconds every 20 minutes. Fully offline, no internet permission, no ads or tracking.",
+      "programmingLanguageOverride": "Kotlin",
+      "cardFile": "card.webp",
+      "cardBytes": 13372,
+      "heroIsDiagram": false,
+      "decisions": [
+        "A monotonic clock makes the timer immune to system clock changes.",
+        "Nothing floats over other apps during work; the break screen appears only when it is time to rest.",
+        "One TimerEngine drives the Compose UI, Glance widget and Quick Settings tile."
+      ],
+      "links": {
+        "releases": "https://github.com/xRahul/vision202020/releases/latest"
+      },
+      "ogFile": "og.jpg",
+      "ogBytes": 17440,
+      "stars": 1,
+      "pushedAt": "2026-12-15T13:50:49Z",
+      "commitDate": "2026-12-15T13:50:46Z",
+      "sha": "5d274e9136a3bd56b2a85357abc57a8231896552",
+      "programmingLanguage": null,
+      "heroFile": "hero.webp",
+      "heroBytes": 19120,
+      "diagramFile": "diagram.svg",
+      "diagramBytes": 3048,
+      "readmeFile": null,
+      "readmeBytes": 0,
+      "readmeImgBytes": [],
       "heroWidth": 720,
-      "heroHeight": 1600,
-      "diagramWidth": 720,
-      "diagramHeight": 700
+      "heroHeight": 1496,
+      "cardWidth": 720,
+      "cardHeight": 900,
+      "diagramSvg": true,
+      "diagramWidth": 800,
+      "diagramHeight": 420
     }
   ]
 }

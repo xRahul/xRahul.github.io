@@ -49,6 +49,23 @@ test('heading and links fit every viewport width', async ({ page }) => {
   }
 });
 
+test('homepage fits one viewport without scrolling', async ({ page }) => {
+  for (const viewport of [
+    { width: 360, height: 740 },
+    { width: 1440, height: 900 },
+  ]) {
+    await page.setViewportSize(viewport);
+    await page.reload();
+    const scrolls = await page.evaluate(
+      () => document.documentElement.scrollHeight > window.innerHeight + 1
+    );
+    expect(
+      scrolls,
+      `home scrolls at ${viewport.width}x${viewport.height}`
+    ).toBe(false);
+  }
+});
+
 test('home links to projects page', async ({ page }) => {
   await expect(page.locator('.projects-cta a')).toHaveAttribute(
     'href',
@@ -114,5 +131,5 @@ test('dark mode color scheme applies', async ({ page }) => {
   const bg = await page.evaluate(
     () => getComputedStyle(document.body).backgroundColor
   );
-  expect(bg).toBe('rgb(17, 17, 17)');
+  expect(bg).toBe('rgb(15, 15, 14)');
 });

@@ -33,3 +33,11 @@ jobs:
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./dist
+
+      - name: Notify IndexNow (Bing, Yandex, Seznam)
+        run: |
+          URLS=$(grep -o '<loc>[^<]*' dist/sitemap.xml | sed 's/<loc>//' | python3 -c "import sys,json; print(json.dumps([l.strip() for l in sys.stdin if l.strip()]))")
+          curl -sS -X POST https://api.indexnow.org/indexnow \
+            -H 'Content-Type: application/json' \
+            -d "{\"host\":\"rahulja.in\",\"key\":\"8f3a2c6e9b4d4f7a8c1e2b3d4f5a6b7c\",\"keyLocation\":\"https://rahulja.in/8f3a2c6e9b4d4f7a8c1e2b3d4f5a6b7c.txt\",\"urlList\":$URLS}" \
+            -o /dev/null -w 'IndexNow HTTP %{http_code}\n'

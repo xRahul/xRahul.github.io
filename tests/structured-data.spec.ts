@@ -52,9 +52,15 @@ test('project detail has SoftwareSourceCode structured data', async ({
   const scriptTag = page.locator('script[type="application/ld+json"]').first();
   const data = JSON.parse((await scriptTag.textContent()) as string);
   expect(data['@context']).toBe('https://schema.org');
-  expect(data['@type']).toBe('SoftwareSourceCode');
-  expect(data.codeRepository).toMatch(/^https:\/\/github\.com\/xRahul\//);
-  expect(data.author?.['@id']).toBe('https://rahulja.in/#person');
+  expect(Array.isArray(data['@graph'])).toBe(true);
+  const graph = data['@graph'] as Array<Record<string, any>>;
+  const code = graph.find((n) => n['@type'] === 'SoftwareSourceCode');
+  expect(code).toBeTruthy();
+  expect(code?.codeRepository).toMatch(/^https:\/\/github\.com\/xRahul\//);
+  expect(code?.author?.['@id']).toBe('https://rahulja.in/#person');
+  const crumb = graph.find((n) => n['@type'] === 'BreadcrumbList');
+  expect(crumb).toBeTruthy();
+  expect(Array.isArray(crumb?.itemListElement)).toBe(true);
 });
 
 test('projects page has ItemList structured data', async ({ page }) => {
@@ -62,12 +68,16 @@ test('projects page has ItemList structured data', async ({ page }) => {
   const scriptTag = page.locator('script[type="application/ld+json"]').first();
   const data = JSON.parse((await scriptTag.textContent()) as string);
   expect(data['@context']).toBe('https://schema.org');
-  expect(data['@type']).toBe('ItemList');
-  expect(data['@id']).toBe('https://rahulja.in/projects/#projects');
-  expect(Array.isArray(data.itemListElement)).toBe(true);
-  expect(data.itemListElement.length).toBeGreaterThanOrEqual(1);
-  for (const item of data.itemListElement) {
+  const graph = data['@graph'] as Array<Record<string, any>>;
+  const list = graph.find((n) => n['@type'] === 'ItemList');
+  expect(list).toBeTruthy();
+  expect(list?.['@id']).toBe('https://rahulja.in/projects/#list');
+  expect(Array.isArray(list?.itemListElement)).toBe(true);
+  expect(list?.itemListElement.length).toBeGreaterThanOrEqual(1);
+  for (const item of list?.itemListElement ?? []) {
     expect(item['@type']).toBe('ListItem');
     expect(item.url).toMatch(/^https:\/\/rahulja\.in\/projects\/[a-z0-9-]+\/$/);
   }
+  expect(graph.find((n) => n['@type'] === 'CollectionPage')).toBeTruthy();
+  expect(graph.find((n) => n['@type'] === 'BreadcrumbList')).toBeTruthy();
 });

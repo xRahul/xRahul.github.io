@@ -117,6 +117,43 @@ export function validateShowcase(sc, kind) {
     errors.push('diagramAlt required with diagram');
   if (sc.diagram && !sc.architecture)
     errors.push('architecture text required with diagram');
+  if (
+    sc.decisions !== undefined &&
+    (!Array.isArray(sc.decisions) ||
+      sc.decisions.some((d) => typeof d !== 'string'))
+  )
+    errors.push('decisions must be string[]');
+  if (
+    sc.faqs !== undefined &&
+    (!Array.isArray(sc.faqs) ||
+      sc.faqs.some(
+        (f) =>
+          !f ||
+          typeof f.q !== 'string' ||
+          typeof f.a !== 'string' ||
+          !f.q.trim() ||
+          !f.a.trim()
+      ))
+  )
+    errors.push('faqs must be {q,a}[]');
+  if (sc.license !== undefined && typeof sc.license !== 'string')
+    errors.push('license must be string');
+  if (sc.facts !== undefined) {
+    if (!Array.isArray(sc.facts) || sc.facts.some((f) => typeof f !== 'string'))
+      errors.push('facts must be string[]');
+    else if (sc.facts.length > 4) errors.push('facts max 4 entries');
+  }
+  if (sc.seoTitle !== undefined && String(sc.seoTitle).length > 70)
+    errors.push('seoTitle >70ch');
+  if (sc.seoDescription !== undefined && String(sc.seoDescription).length > 160)
+    errors.push('seoDescription >160ch');
+  if (sc.faqs !== undefined && sc.faqs.length > 5)
+    errors.push('faqs max 5 entries');
+  if (
+    sc.programmingLanguage !== undefined &&
+    typeof sc.programmingLanguage !== 'string'
+  )
+    errors.push('programmingLanguage must be string');
   return errors;
 }
 
@@ -417,7 +454,10 @@ export function metaDescription(summary) {
   const s = String(summary ?? '')
     .replace(/\s+/g, ' ')
     .trim();
-  return s.length <= 155 ? s : `${s.slice(0, 152).trimEnd()}…`;
+  if (s.length <= 155) return s;
+  const cut = s.slice(0, 154);
+  const idx = cut.lastIndexOf(' ');
+  return `${cut.slice(0, idx > 80 ? idx : 154).replace(/[\s,;:.–—-]+$/, '')}…`;
 }
 
 export function ledgerOk(entry) {
@@ -449,30 +489,58 @@ function buildCardsHtml(shown) {
         i === 0 ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"';
       const heroRatio =
         e.heroWidth && e.heroHeight ? e.heroWidth / e.heroHeight : 1;
-      const media =
-        e.heroFile && heroRatio < 0.8
-          ? `<div class="card-media card-media--portrait"><img src="/showcase-assets/${e.slug}/hero.webp" alt="" width="${e.heroWidth}" height="${e.heroHeight}" ${eager} decoding="async"></div>`
-          : e.heroFile
-            ? `<div class="card-media card-media--contain"><img src="/showcase-assets/${e.slug}/${e.heroFile}" alt="" width="${e.heroWidth ?? 720}" height="${e.heroHeight ?? 480}" ${eager} decoding="async"></div>`
-            : `<div class="card-media card-media--tile" aria-hidden="true"><span>${escapeHtml(e.title.slice(0, 2))}</span></div>`;
-      return `<article class="card">${media}<h2><a class="card-link" aria-label="View ${escapeHtml(e.title)} project details" href="/projects/${e.slug}/">${escapeHtml(e.title)}</a></h2><p class="card-tagline">${escapeHtml(e.tagline)}</p><p class="card-meta">${escapeHtml(meta)}</p></article>`;
+      const cardSrc = e.cardFile ?? e.heroFile;
+      const media = cardSrc
+        ? `<div class="card-media"><img src="/showcase-assets/${e.slug}/${cardSrc}" alt="${escapeHtml(e.imageAlt ?? e.title)}" width="${e.cardWidth ?? e.heroWidth ?? 720}" height="${e.cardHeight ?? e.heroHeight ?? 900}" ${eager} decoding="async"></div>`
+        : `<div class="card-media card-media--tile" aria-hidden="true"><span>${escapeHtml(e.title.slice(0, 2))}</span></div>`;
+      return `<article class="card">${media}<div class="card-body"><h2><a class="card-link" aria-label="View ${escapeHtml(e.title)} project details" href="/projects/${e.slug}/">${escapeHtml(e.title)}</a></h2><p class="card-tagline">${escapeHtml(e.tagline)}</p><p class="card-meta">${escapeHtml(meta)}</p></div></article>`;
     })
     .join('\n');
   return `<div class="cards">${cards}</div>`;
 }
 
 export function itemListJsonLd(shown) {
-  if (shown.length === 0) return '';
-  const data = {
-    '@context': 'https://schema.org',
-    '@type': 'ItemList',
-    '@id': `${SITE}/projects/#projects`,
-    itemListElement: shown.map((e, i) => ({
-      '@type': 'ListItem',
-      position: i + 1,
-      url: `${SITE}/projects/${e.slug}/`,
-    })),
-  };
+  const graph = [
+    {
+      '@type': 'CollectionPage',
+      '@id': `${SITE}/projects/`,
+      url: `${SITE}/projects/`,
+      inLanguage: 'en',
+      breadcrumb: { '@id': `${SITE}/projects/#breadcrumb` },
+      name: 'Projects — Rahul Jain',
+      description:
+        'Open-source Android apps, web tools, and a Raspberry Pi home lab by Rahul Jain.',
+      isPartOf: { '@id': `${SITE}/#website` },
+      author: { '@id': `${SITE}/#person` },
+      mainEntity: { '@id': `${SITE}/projects/#list` },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${SITE}/projects/#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: 'Projects',
+          item: `${SITE}/projects/`,
+        },
+      ],
+    },
+    {
+      '@type': 'ItemList',
+      '@id': `${SITE}/projects/#list`,
+      numberOfItems: shown.length,
+      itemListOrder: 'https://schema.org/ItemListUnordered',
+      itemListElement: shown.map((e, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        url: `${SITE}/projects/${e.slug}/`,
+        name: e.title,
+      })),
+    },
+  ];
+  const data = { '@context': 'https://schema.org', '@graph': graph };
   return `<script type="application/ld+json">${JSON.stringify(data).replaceAll('<', '\\u003c')}</script>`;
 }
 
@@ -481,31 +549,36 @@ export function detailHtml(e, shown) {
     path.join(ROOT, 'src/project-template.html'),
     'utf8'
   );
-  const metaDesc = metaDescription(e.summary);
-  const updated = new Date(e.pushedAt).toLocaleDateString('en-US', {
-    month: 'short',
-    year: 'numeric',
-    timeZone: 'UTC',
-  });
-  const meta = [
-    e.kindLabel,
-    e.stars > 0 ? `\u2605 ${e.stars}` : null,
-    `Updated ${updated}`,
-  ]
-    .filter(Boolean)
-    .join(' \u00b7 ');
+  const metaDesc = e.seoDescription ?? metaDescription(e.summary);
+  const metaParts = [...(e.facts ?? [])];
+  if (!metaParts.length) {
+    if (e.license) metaParts.push(e.license);
+    if (e.stars > 0) metaParts.push(`\u2605 ${e.stars}`);
+  }
+  const meta = metaParts.join(' \u00b7 ');
   const features = (e.features ?? [])
     .map((f) => `<li>${escapeHtml(f)}</li>`)
     .join('');
+  const primary =
+    (e.links?.store && {
+      href: e.links.store,
+      label: 'Get the app',
+    }) ||
+    (e.links?.releases && {
+      href: e.links.releases,
+      label:
+        e.kind === 'android-app'
+          ? 'Download APK'
+          : e.kind === 'web-app'
+            ? 'Releases'
+            : 'Releases',
+    }) ||
+    (e.links?.site && { href: e.links.site, label: 'Live site' }) ||
+    null;
   const links = [
-    ...(e.links?.store
+    ...(primary
       ? [
-          `<a href="${escapeHtml(e.links.store)}" target="_blank" rel="noopener">Get the app</a>`,
-        ]
-      : []),
-    ...(e.links?.site
-      ? [
-          `<a href="${escapeHtml(e.links.site)}" target="_blank" rel="noopener">Live site</a>`,
+          `<a class="chip-primary" href="${escapeHtml(primary.href)}" target="_blank" rel="noopener">${escapeHtml(primary.label)}</a>`,
         ]
       : []),
     ...(e.links?.demo
@@ -513,7 +586,7 @@ export function detailHtml(e, shown) {
           `<a href="${escapeHtml(e.links.demo)}" target="_blank" rel="noopener">Demo</a>`,
         ]
       : []),
-    `<a href="https://github.com/${OWNER}/${e.repo}" target="_blank" rel="noopener">GitHub</a>`,
+    `<a href="https://github.com/${OWNER}/${e.repo}" target="_blank" rel="noopener">Source on GitHub</a>`,
     `<a class="chip-text" href="#architecture">How it works <span aria-hidden="true">\u2193</span></a>`,
   ].join('');
   const archLay =
@@ -539,21 +612,24 @@ export function detailHtml(e, shown) {
   const diagramRatio =
     e.diagramWidth && e.diagramHeight ? e.diagramWidth / e.diagramHeight : 1;
   const diagramSrc = e.diagramFile ?? (e.heroIsDiagram ? e.heroFile : null);
-  const diagramBlock = diagramSrc
-    ? diagramRatio > 2
-      ? `<div class="diagram-scroll"><figure class="diagram"><img src="/showcase-assets/${e.slug}/${diagramSrc}" alt="" width="${e.diagramWidth ?? e.heroWidth ?? 720}" height="${e.diagramHeight ?? e.heroHeight ?? 480}" loading="lazy" decoding="async"><figcaption>${escapeHtml(e.diagramAlt ?? '')}</figcaption></figure></div>`
-      : `<figure class="diagram${diagramRatio > 1.6 ? ' diagram--wide' : ''}"><img src="/showcase-assets/${e.slug}/${diagramSrc}" alt="" width="${e.diagramWidth ?? e.heroWidth ?? 720}" height="${e.diagramHeight ?? e.heroHeight ?? 480}" loading="lazy" decoding="async"><figcaption>${escapeHtml(e.diagramAlt ?? '')}</figcaption></figure>`
-    : '';
-  const readmePath = e.readmeFile
-    ? path.join(ASSETS_SRC, e.slug, e.readmeFile)
-    : null;
-  const readmeBlock =
-    e.readmeFile &&
-    readmePath &&
-    fs.existsSync(readmePath) &&
-    fs.statSync(readmePath).size <= 20_000
-      ? `<details class="readme-wrap"><summary>Full README</summary><div class="readme">${fs.readFileSync(readmePath, 'utf8')}</div></details>`
-      : `<p><a href="https://github.com/${OWNER}/${e.repo}#readme" target="_blank" rel="noopener">Read the full README on GitHub \u2197</a></p>`;
+  let diagramBlock = '';
+  if (diagramSrc && diagramSrc.toLowerCase().endsWith('.svg')) {
+    const svgPath = path.join(ASSETS_SRC, e.slug, diagramSrc);
+    if (fs.existsSync(svgPath)) {
+      const svgMarkup = fs
+        .readFileSync(svgPath, 'utf8')
+        .replace(/^<\?xml[^>]*\?>\s*/i, '');
+      diagramBlock = `<figure class="diagram">${svgMarkup}<figcaption>${escapeHtml(e.diagramAlt ?? '')}</figcaption></figure>`;
+    }
+  } else if (diagramSrc) {
+    const diagramRatio =
+      e.diagramWidth && e.diagramHeight ? e.diagramWidth / e.diagramHeight : 1;
+    diagramBlock =
+      diagramRatio > 2
+        ? `<div class="diagram-scroll"><figure class="diagram"><img src="/showcase-assets/${e.slug}/${diagramSrc}" alt="" width="${e.diagramWidth ?? e.heroWidth ?? 720}" height="${e.diagramHeight ?? e.heroHeight ?? 480}" loading="lazy" decoding="async"><figcaption>${escapeHtml(e.diagramAlt ?? '')}</figcaption></figure></div>`
+        : `<figure class="diagram${diagramRatio > 1.6 ? ' diagram--wide' : ''}"><img src="/showcase-assets/${e.slug}/${diagramSrc}" alt="" width="${e.diagramWidth ?? e.heroWidth ?? 720}" height="${e.diagramHeight ?? e.heroHeight ?? 480}" loading="lazy" decoding="async"><figcaption>${escapeHtml(e.diagramAlt ?? '')}</figcaption></figure>`;
+  }
+  const readmeBlock = `<p class="readme-link"><a href="${escapeHtml(e.links?.readme ?? `https://github.com/${OWNER}/${e.repo}#readme`)}" target="_blank" rel="noopener">Read the full README on GitHub \u2197</a></p>`;
   const decisions = e.decisions?.length
     ? `<h3>Decisions &amp; trade-offs</h3><ul>${e.decisions.map((d) => `<li>${escapeHtml(d)}</li>`).join('')}</ul>`
     : '';
@@ -564,21 +640,112 @@ export function detailHtml(e, shown) {
         `<li><a href="/projects/${o.slug}/">${escapeHtml(o.title)}</a><span>${escapeHtml(o.tagline ?? '')}</span></li>`
     )
     .join('');
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'SoftwareSourceCode',
-    '@id': `${SITE}/projects/${e.slug}/#code`,
-    name: e.title,
-    description: e.summary,
-    codeRepository: `https://github.com/${OWNER}/${e.repo}`,
-    author: { '@id': `${SITE}/#person` },
-    ...(e.programmingLanguage
-      ? { programmingLanguage: e.programmingLanguage }
-      : {}),
-    ...(e.stack?.length ? { about: e.stack } : {}),
-  };
-  const hero =
-    e.heroFile && !e.heroIsDiagram
+  const canonical = `${SITE}/projects/${e.slug}/`;
+  const ogImage = e.ogFile
+    ? `${SITE}/showcase-assets/${e.slug}/${e.ogFile}`
+    : `${SITE}/assets/images/rahul-jain.jpg`;
+  const graph = [
+    {
+      '@type': 'WebPage',
+      '@id': canonical,
+      url: canonical,
+      name: e.seoTitle ?? `${e.shortTitle ?? e.title} — Rahul Jain`,
+      description: metaDesc,
+      isPartOf: { '@id': `${SITE}/#website` },
+      author: { '@id': `${SITE}/#person` },
+      primaryImageOfPage: { '@type': 'ImageObject', url: ogImage },
+      dateModified: e.commitDate ?? undefined,
+    },
+    {
+      '@type': 'SoftwareSourceCode',
+      '@id': `${canonical}#code`,
+      name: e.title,
+      description: e.summary,
+      codeRepository: `https://github.com/${OWNER}/${e.repo}`,
+      author: { '@id': `${SITE}/#person` },
+      ...(e.license ? { license: e.license } : {}),
+      ...((e.programmingLanguageOverride ?? e.programmingLanguage)
+        ? {
+            programmingLanguage:
+              e.programmingLanguageOverride ?? e.programmingLanguage,
+          }
+        : {}),
+      ...(e.stack?.length ? { about: e.stack } : {}),
+    },
+    ...(e.kind === 'android-app' || e.kind === 'web-app'
+      ? [
+          {
+            '@type':
+              e.kind === 'android-app' ? 'MobileApplication' : 'WebApplication',
+            '@id': `${canonical}#app`,
+            name: e.title,
+            description: e.summary,
+            applicationCategory: 'UtilitiesApplication',
+            ...(e.kind === 'android-app' ? { operatingSystem: 'Android' } : {}),
+            offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
+            author: { '@id': `${SITE}/#person` },
+            ...(primary
+              ? { installUrl: primary.href, downloadUrl: primary.href }
+              : {}),
+          },
+        ]
+      : []),
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${canonical}#breadcrumb`,
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: 'Home',
+          item: `${SITE}/`,
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: 'Projects',
+          item: `${SITE}/projects/`,
+        },
+        {
+          '@type': 'ListItem',
+          position: 3,
+          name: e.title,
+          item: canonical,
+        },
+      ],
+    },
+    ...(e.faqs?.length
+      ? [
+          {
+            '@type': 'FAQPage',
+            '@id': `${canonical}#faq`,
+            mainEntity: e.faqs.map((f) => ({
+              '@type': 'Question',
+              name: f.q,
+              acceptedAnswer: { '@type': 'Answer', text: f.a },
+            })),
+          },
+        ]
+      : []),
+  ];
+  const jsonLd = { '@context': 'https://schema.org', '@graph': graph };
+  const problemBlock = e.problem
+    ? `<p class="problem">${escapeHtml(e.problem)}</p>`
+    : '';
+  const faqBlock = e.faqs?.length
+    ? `<section class="faq" aria-labelledby="faq-heading"><h2 id="faq-heading">Common questions</h2>${e.faqs
+        .map(
+          (f) =>
+            `<div class="faq-item"><h3>${escapeHtml(f.q)}</h3><p>${escapeHtml(f.a)}</p></div>`
+        )
+        .join('')}</section>`
+    : '';
+  const hasInlineDiagram = diagramBlock.startsWith('<figure class="diagram">');
+  const hero = e.heroIsDiagram
+    ? hasInlineDiagram
+      ? diagramBlock
+      : diagramBlock
+    : e.heroFile
       ? `<figure class="${heroClass}"><img src="/showcase-assets/${e.slug}/${e.heroFile}" alt="${escapeHtml(e.imageAlt ?? '')}" width="${e.heroWidth ?? 720}" height="${e.heroHeight ?? 480}" fetchpriority="high"></figure>`
       : '';
   const titleHtml =
@@ -588,6 +755,20 @@ export function detailHtml(e, shown) {
   const replacements = {
     '{{TITLE}}': escapeHtml(e.title),
     '{{TITLE_HTML}}': titleHtml,
+    '{{SEO_TITLE}}': escapeHtml(
+      e.seoTitle ?? `${e.shortTitle ?? e.title} — Rahul Jain`
+    ),
+    '{{EYEBROW}}': escapeHtml(e.kindLabel ?? 'Project'),
+    '{{PROBLEM_BLOCK}}': problemBlock,
+    '{{FAQ_BLOCK}}': faqBlock,
+    '{{OG_IMAGE}}': ogImage,
+    '{{OG_IMAGE_ALT}}': escapeHtml(
+      e.imageAlt
+        ? e.imageAlt.startsWith(e.title)
+          ? e.imageAlt
+          : `${e.title} — ${e.imageAlt}`
+        : `${e.title} preview`
+    ),
     '{{SHORT_TITLE}}': escapeHtml(e.shortTitle ?? e.title),
     '{{TAGLINE}}': escapeHtml(e.tagline),
     '{{SUMMARY}}': escapeHtml(e.summary),
@@ -597,14 +778,14 @@ export function detailHtml(e, shown) {
     '{{HERO}}': hero,
     '{{ARCHITECTURE}}': escapeHtml(archTech),
     '{{ARCH_LAY}}': escapeHtml(archLay),
-    '{{DIAGRAM_BLOCK}}': diagramBlock,
+    '{{DIAGRAM_BLOCK}}': e.heroIsDiagram ? '' : diagramBlock,
     '{{STACK_LINE}}': escapeHtml((e.stack ?? []).join(' \u00b7 ')),
     '{{DECISIONS_BLOCK}}': decisions,
     '{{README_BLOCK}}': readmeBlock,
     '{{MORE_PROJECTS}}': more,
     '{{CANONICAL}}': `${SITE}/projects/${e.slug}/`,
     '{{DESCRIPTION}}': escapeHtml(metaDesc),
-    '{{JSONLD}}': JSON.stringify(jsonLd).replaceAll('<', '\\u003c'),
+    '{{JSONLD}}': `<script type="application/ld+json">${JSON.stringify(jsonLd).replaceAll('<', '\\u003c')}</script>`,
     '{{SLUG}}': e.slug,
   };
   let html = tpl;
@@ -653,9 +834,21 @@ export function generateFromSnapshot() {
     ...shown.map((e) => ({
       loc: `${SITE}/projects/${e.slug}/`,
       lastmod: e.commitDate?.slice(0, 10),
+      image: e.ogFile
+        ? `${SITE}/showcase-assets/${e.slug}/${e.ogFile}`
+        : e.heroFile
+          ? `${SITE}/showcase-assets/${e.slug}/${e.heroFile}`
+          : null,
     })),
   ];
-  const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u.loc}</loc>${u.lastmod ? `<lastmod>${u.lastmod}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`;
+  const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${urls
+    .map((u) => {
+      const img = u.image
+        ? `<image:image><image:loc>${u.image}</image:loc></image:image>`
+        : '';
+      return `  <url><loc>${u.loc}</loc>${u.lastmod ? `<lastmod>${u.lastmod}</lastmod>` : ''}${img}</url>`;
+    })
+    .join('\n')}\n</urlset>\n`;
   fs.writeFileSync(path.join(ROOT, 'public/sitemap.xml'), sitemap);
   const redirects = [
     '/projects /projects/ 301',
@@ -763,18 +956,25 @@ async function refresh() {
         diagramAlt: sc.diagramAlt ?? null,
         architecture: sc.architecture ?? null,
         architectureLay: sc.architectureLay ?? null,
+        problem: sc.problem ?? null,
+        faqs: sc.faqs ?? [],
+        license: sc.license ?? null,
+        facts: sc.facts ?? [],
+        seoTitle: sc.seoTitle ?? null,
+        seoDescription: sc.seoDescription ?? null,
+        programmingLanguageOverride: sc.programmingLanguage ?? null,
+        cardFile: null,
+        cardBytes: 0,
         heroIsDiagram: false,
         decisions: sc.decisions ?? [],
         links: sc.links ?? {},
+        ogFile: null,
+        ogBytes: 0,
         stars: repoJson.stargazers_count ?? 0,
         pushedAt: repoJson.pushed_at,
         commitDate,
         sha,
-        programmingLanguage: /^[A-Za-z][A-Za-z0-9+#.\- ]{0,29}$/.test(
-          repoJson.language ?? ''
-        )
-          ? repoJson.language
-          : null,
+        programmingLanguage: null,
         heroFile: null,
         heroBytes: 0,
         diagramFile: null,
@@ -838,6 +1038,7 @@ async function refresh() {
         for (const [w, q2] of ladder) {
           const out = await sharp(heroBuf)
             .resize({ width: w })
+            .flatten({ background: { r: 255, g: 255, b: 255 } })
             .webp({ quality: q2 })
             .toBuffer();
           derived = out;
@@ -861,6 +1062,50 @@ async function refresh() {
         entry.heroBytes = derived.length;
         entry.heroWidth = m.width;
         entry.heroHeight = m.height;
+        // Card artwork: 720x900 (4:5). Portrait shots crop to the top; landscape art is centered on transparency.
+        try {
+          const heroPath = path.join(slugDir, 'hero.webp');
+          let cardBuf;
+          if (m.width / m.height < 0.8) {
+            cardBuf = await sharp(heroPath)
+              .resize({
+                width: 720,
+                height: 900,
+                fit: 'cover',
+                position: 'top',
+              })
+              .webp({ quality: 72 })
+              .toBuffer();
+          } else {
+            const fitted = await sharp(heroPath)
+              .resize({
+                width: 680,
+                height: 780,
+                fit: 'contain',
+                background: { r: 0, g: 0, b: 0, alpha: 0 },
+              })
+              .png()
+              .toBuffer();
+            cardBuf = await sharp({
+              create: {
+                width: 720,
+                height: 900,
+                channels: 4,
+                background: { r: 0, g: 0, b: 0, alpha: 0 },
+              },
+            })
+              .composite([{ input: fitted, left: 20, top: 60 }])
+              .webp({ quality: 75, alphaQuality: 80 })
+              .toBuffer();
+          }
+          fs.writeFileSync(path.join(slugDir, 'card.webp'), cardBuf);
+          entry.cardFile = 'card.webp';
+          entry.cardBytes = cardBuf.length;
+          entry.cardWidth = 720;
+          entry.cardHeight = 900;
+        } catch (e) {
+          report.push(`${name}: card art skipped (${e.message})`);
+        }
       }
       if (sc.diagram?.src) {
         const dMetaRes = await ghFetch(
@@ -902,140 +1147,125 @@ async function refresh() {
           entries.push(entry);
           continue;
         }
-        // Rasterize/derive diagram to <=30kB WebP (mermaid SVGs are ~200kB raw).
-        let dDerived = null;
-        for (const [w, q] of [
-          [720, 80],
-          [720, 65],
-          [560, 70],
-        ]) {
-          const out = await sharp(svgBuf)
-            .resize({ width: w })
-            .webp({ quality: q })
-            .toBuffer();
-          dDerived = out;
-          if (out.length <= 30_000) break;
-        }
-        if (!dDerived || dDerived.length > 30_000) {
-          report.push(`${name}: diagram derivative over 30kB cap — held`);
-          entry.ready = false;
-          entries.push(entry);
-          continue;
-        }
-        fs.writeFileSync(path.join(slugDir, 'diagram.webp'), dDerived);
-        entry.diagramFile = 'diagram.webp';
-        entry.diagramBytes = dDerived.length;
-        const dm = await sharp(dDerived).metadata();
-        entry.diagramWidth = dm.width;
-        entry.diagramHeight = dm.height;
-        const dRatio = dm.width / dm.height;
-        if (dRatio > 4) {
-          report.push(
-            `${name}: diagram ratio ${dRatio.toFixed(1)}:1 too wide — held (re-author vertical)`
+        if (isSvg) {
+          fs.writeFileSync(path.join(slugDir, 'diagram.svg'), svgBuf);
+          entry.diagramFile = 'diagram.svg';
+          entry.diagramSvg = true;
+          entry.diagramBytes = svgBuf.length;
+          const vb = svgText.match(
+            /viewBox\s*=\s*["']\s*[\d.-]+\s+[\d.-]+\s+([\d.]+)\s+([\d.]+)/i
           );
-          entry.ready = false;
-          entries.push(entry);
-          continue;
+          const dw = vb ? Number(vb[1]) : 800;
+          const dh = vb ? Number(vb[2]) : 440;
+          entry.diagramWidth = dw;
+          entry.diagramHeight = dh;
+          const dRatio = dw / dh;
+          if (dRatio > 4) {
+            report.push(
+              `${name}: diagram ratio ${dRatio.toFixed(1)}:1 too wide — held (re-author vertical)`
+            );
+            entry.ready = false;
+            entries.push(entry);
+            continue;
+          }
+        } else {
+          let dDerived = null;
+          for (const [w, q] of [
+            [720, 80],
+            [720, 65],
+            [560, 70],
+          ]) {
+            const out = await sharp(svgBuf)
+              .resize({ width: w })
+              .flatten({ background: { r: 255, g: 255, b: 255 } })
+              .webp({ quality: q })
+              .toBuffer();
+            dDerived = out;
+            if (out.length <= 30_000) break;
+          }
+          if (!dDerived || dDerived.length > 30_000) {
+            report.push(`${name}: diagram derivative over 30kB cap — held`);
+            entry.ready = false;
+            entries.push(entry);
+            continue;
+          }
+          fs.writeFileSync(path.join(slugDir, 'diagram.webp'), dDerived);
+          entry.diagramFile = 'diagram.webp';
+          entry.diagramBytes = dDerived.length;
+          const dm = await sharp(dDerived).metadata();
+          entry.diagramWidth = dm.width;
+          entry.diagramHeight = dm.height;
         }
-        if (dRatio > 2.5)
-          report.push(
-            `${name}: diagram ratio ${dRatio.toFixed(1)}:1 wide — pan/breakout treatment`
-          );
       }
       if (sc.image?.src && sc.diagram?.src && sc.image.src === sc.diagram.src) {
-        // Diagram-as-image: single derivative serves card + detail hero.
-        entry.diagramFile = null;
-        entry.diagramBytes = 0;
+        // Diagram-as-hero: suppress a duplicate hero figure; inline SVG serves the detail page.
         entry.heroIsDiagram = true;
-        try {
-          fs.unlinkSync(path.join(slugDir, 'diagram.webp'));
-        } catch {}
       }
-      // README render via GitHub Markdown API
-      const readmeRes = await ghFetch(
-        token,
-        `/repos/${OWNER}/${name}/readme?ref=${sha}`,
-        'application/vnd.github.raw+json'
-      );
-      if (readmeRes.ok) {
-        const mdText = await readmeRes.text();
-        const mdRes = await fetch('https://api.github.com/markdown', {
-          signal: AbortSignal.timeout(15_000),
-          method: 'POST',
-          headers: {
-            Authorization: `Bearer ${token}`,
-            Accept: 'application/vnd.github+json',
-            'User-Agent': 'rahulja-showcase-refresh',
-          },
-          body: JSON.stringify({ text: mdText, mode: 'gfm' }),
-        });
-        if (mdRes.ok) {
-          const html = await mdRes.text();
-          let rewritten = rewriteReadme(html, sha, null).replaceAll(
-            '/REPO/',
-            `/${name}/`
-          );
-          // Localize first 2 raw@sha imgs into ≤12kB derivatives (async pass).
-          const imgSrcs = [
-            ...rewritten.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/gi),
-          ].map((m) => m[1]);
-          let imgCount = 0;
-          for (const src of imgSrcs) {
-            if (imgCount >= 2) break;
-            if (
-              !src.startsWith(
-                `https://raw.githubusercontent.com/${OWNER}/${name}/${sha}/`
-              )
-            )
-              continue;
-            try {
-              const ires = await fetch(src, {
-                signal: AbortSignal.timeout(15_000),
-              });
-              if (!ires.ok) continue;
-              const ibuf = Buffer.from(await ires.arrayBuffer());
-              let derived = null;
-              for (const [w, q] of [
-                [720, 75],
-                [560, 65],
-                [480, 60],
-              ]) {
-                const out = await sharp(ibuf)
-                  .resize({ width: w })
-                  .webp({ quality: q })
-                  .toBuffer();
-                derived = out;
-                if (out.length <= 12_000) break;
+      // Social share image (1200x630) composed from hero/diagram derivative.
+      try {
+        const ogSrc = fs.existsSync(path.join(slugDir, 'hero.webp'))
+          ? 'hero.webp'
+          : fs.existsSync(path.join(slugDir, 'diagram.webp'))
+            ? 'diagram.webp'
+            : null;
+        if (ogSrc) {
+          const xmlEsc = (s) =>
+            String(s)
+              .replaceAll('&', '&amp;')
+              .replaceAll('<', '&lt;')
+              .replaceAll('>', '&gt;');
+          const wrap = (text, maxChars, maxLines) => {
+            const words = String(text).split(/\s+/);
+            const lines = [];
+            let cur = '';
+            for (const w of words) {
+              if (!cur) cur = w;
+              else if ((cur + ' ' + w).length <= maxChars) cur += ' ' + w;
+              else {
+                lines.push(cur);
+                cur = w;
               }
-              if (derived && derived.length <= 12_000) {
-                const fname = `readme-img${imgCount}.webp`;
-                fs.writeFileSync(path.join(slugDir, fname), derived);
-                entry.readmeImgBytes.push(derived.length);
-                rewritten = rewritten
-                  .split(src)
-                  .join(`/showcase-assets/${slug}/${fname}`);
-                imgCount++;
-              }
-            } catch {
-              /* keep raw src on failure */
+              if (lines.length === maxLines) break;
             }
-          }
-          fs.writeFileSync(path.join(slugDir, 'readme.html'), rewritten);
-          entry.readmeFile = 'readme.html';
-          entry.readmeBytes = Buffer.byteLength(rewritten);
-          if (entry.readmeBytes > 40_000) {
-            report.push(
-              `${name}: readme.html ${entry.readmeBytes}B over 40kB cap - section dropped`
-            );
-            fs.unlinkSync(path.join(slugDir, 'readme.html'));
-            for (const f of fs.readdirSync(slugDir))
-              if (/^readme-img\d+\.webp$/.test(f))
-                fs.unlinkSync(path.join(slugDir, f));
-            entry.readmeImgBytes = [];
-            entry.readmeFile = null;
-            entry.readmeBytes = 0;
-          }
+            if (cur && lines.length < maxLines) lines.push(cur);
+            return lines.slice(0, maxLines);
+          };
+          const titleLines = wrap(sc.title, 22, 2);
+          const tagLines = wrap(sc.tagline, 46, 2);
+          const titleSvg = titleLines
+            .map(
+              (line, i) =>
+                `<text x="68" y="${titleLines.length > 1 ? 235 + i * 50 : 270}" fill="#f1ede6" font-family="Georgia, 'Times New Roman', serif" font-size="44" font-weight="600">${xmlEsc(line)}</text>`
+            )
+            .join('');
+          const tagSvg = tagLines
+            .map(
+              (line, i) =>
+                `<text x="68" y="${titleLines.length > 1 ? 345 + i * 28 : 335 + i * 28}" fill="#c9c4ba" font-family="Arial, Helvetica, sans-serif" font-size="18">${xmlEsc(line)}</text>`
+            )
+            .join('');
+          const shot = await sharp(path.join(slugDir, ogSrc))
+            .resize({
+              width: 470,
+              height: 500,
+              fit: 'contain',
+              background: { r: 0, g: 0, b: 0, alpha: 0 },
+            })
+            .png()
+            .toBuffer();
+          const bg = `<svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="g" cx="80%" cy="15%" r="75%"><stop offset="0%" stop-color="#1d6b55"/><stop offset="100%" stop-color="#0f0f0e"/></radialGradient></defs><rect width="1200" height="630" fill="url(#g)"/>${titleSvg}${tagSvg}<text x="68" y="560" fill="#7fd1b9" font-family="Arial, Helvetica, sans-serif" font-size="22" letter-spacing="1">rahulja.in</text></svg>`;
+          const ogBuf = await sharp(Buffer.from(bg))
+            .composite([{ input: shot, left: 690, top: 65 }])
+            .jpeg({ quality: 68, mozjpeg: true })
+            .toBuffer();
+          fs.writeFileSync(path.join(slugDir, 'og.jpg'), ogBuf);
+          entry.ogFile = 'og.jpg';
+          entry.ogBytes = ogBuf.length;
+          if (ogBuf.length > 60_000)
+            report.push(`${name}: og.jpg ${ogBuf.length}B large`);
         }
+      } catch (e) {
+        report.push(`${name}: og image skipped (${e.message})`);
       }
       if (!ledgerOk(entry)) {
         report.push(
