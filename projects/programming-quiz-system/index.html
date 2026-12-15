@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="theme-color"
+      media="(prefers-color-scheme: light)"
+      content="#ffffff"
+    />
+    <meta
+      name="theme-color"
+      media="(prefers-color-scheme: dark)"
+      content="#111111"
+    />
+    <title>Programming Quiz System — Rahul Jain</title>
+    <meta name="description" content="A small timed quiz app for programming questions, originally written in 2014 and now maintained on a modern PHP stack. Students race the clock with code…" />
+    <link rel="canonical" href="https://rahulja.in/projects/programming-quiz-system/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Programming Quiz System — Rahul Jain" />
+    <meta property="og:description" content="A small timed quiz app for programming questions, originally written in 2014 and now maintained on a modern PHP stack. Students race the clock with code…" />
+    <meta property="og:url" content="https://rahulja.in/projects/programming-quiz-system/" />
+    <meta
+      property="og:image"
+      content="https://rahulja.in/assets/images/rahul-jain.jpg"
+    />
+    <meta property="og:image:alt" content="Rahul Jain" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Programming Quiz System — Rahul Jain" />
+    <meta name="twitter:description" content="A small timed quiz app for programming questions, originally written in 2014 and now maintained on a modern PHP stack. Students race the clock with code…" />
+    <meta
+      name="twitter:image"
+      content="https://rahulja.in/assets/images/rahul-jain.jpg"
+    />
+    <link rel="icon" type="image/svg+xml" href="/assets/favicons/favicon.svg" />
+    <link rel="shortcut icon" href="/assets/favicons/favicon.ico" />
+    <link rel="apple-touch-icon" href="/assets/favicons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <link
+      rel="preload"
+      href="/assets/cormorant-garamond/CormorantGaramond-SemiBold.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <script type="application/ld+json">
+      {"@context":"https://schema.org","@type":"SoftwareSourceCode","@id":"https://rahulja.in/projects/programming-quiz-system/#code","name":"Programming Quiz System","description":"A small timed quiz app for programming questions, originally written in 2014 and now maintained on a modern PHP stack. Students race the clock with code questions inline; teachers manage question banks and export ranked results.","codeRepository":"https://github.com/xRahul/Programming-Quiz-System","author":{"@id":"https://rahulja.in/#person"},"programmingLanguage":"PHP","about":["PHP 8.3","MariaDB","PDO","CodeMirror"]}
+    </script>
+    <link rel="stylesheet" crossorigin href="/assets/style-DNHdx8ym.css">
+  </head>
+  <body>
+    <header class="site-head">
+      <a class="site-name" href="/">Rahul Jain</a>
+      <a class="back-link" href="/#projects">← All projects</a>
+    </header>
+    <main class="project-page">
+      <h1>Programming Quiz System</h1>
+      <p class="project-links"><a href="https://github.com/xRahul/Programming-Quiz-System" target="_blank" rel="noopener">Source code on GitHub</a><a href="#architecture">Architecture <span aria-hidden="true">↓</span></a></p>
+      <p class="lede">Timed programming quizzes in plain PHP — modernized, hardened, still small.</p>
+      <p class="project-meta">web app · PHP 8.3 · MariaDB · PDO · CodeMirror · ★ 26 · Updated Dec 2026</p>
+      <h2>What it does</h2>
+      <p>A small timed quiz app for programming questions, originally written in 2014 and now maintained on a modern PHP stack. Students race the clock with code questions inline; teachers manage question banks and export ranked results.</p>
+      <ul class="features">
+        <li>Timed quizzes that auto-submit at zero, no negative marking</li><li>Programming questions with an inline code editor</li><li>Ranked results with Top-20 and CSV export</li><li>Admin panel for questions, quizzes and accounts</li>
+      </ul>
+      <figure class="hero"><img src="/showcase-assets/programming-quiz-system/hero.webp" alt="Programming Quiz System quiz page with a code question" width="720" height="506" fetchpriority="high"></figure>
+      <h2 id="architecture">Architecture</h2>
+      <p>Plain PHP pages render server-side. CodeMirror collects code answers in the browser, Prism highlights code in questions, and PDO prepared statements handle all database access against MariaDB, with CSRF tokens and hardened sessions on every form.</p>
+      <figure class="diagram"><img src="/showcase-assets/programming-quiz-system/diagram.webp" alt="Browser request flow through PHP pages and PDO into MariaDB" width="720" height="80" loading="lazy" decoding="async"></figure>
+      <h3>Stack</h3>
+      <table class="stack-table">
+        <caption>
+          Programming Quiz System stack
+        </caption>
+        <tbody>
+          <tr><th scope="row">Stack</th><td>PHP 8.3 · MariaDB · PDO · CodeMirror</td></tr>
+        </tbody>
+      </table>
+       <details class="readme-wrap"><summary>Full README</summary><div class="readme"><h3>Programming Quiz System</h3>
+<p><a href="https://github.com/xRahul/Programming-Quiz-System/actions/workflows/ci.yml"><img src="https://github.com/xRahul/Programming-Quiz-System/actions/workflows/ci.yml/badge.svg" alt="CI" style="max-width: 100%;"></a><br>
+<a href="https://github.com/xRahul/Programming-Quiz-System/blob/4742bbd5c6af8d6ba6ee656c1dbd79a59fafe2b4/LICENSE"><img src="https://camo.githubusercontent.com/0da8e64382f51f8ef270d7b28321ef934ea8f642e18e0370920945d33368646e/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f4c6963656e73652d47504c76332d626c75652e737667" alt="License: GPL v3" data-canonical-src="https://img.shields.io/badge/License-GPLv3-blue.svg" style="max-width: 100%;"></a></p>
+<p>A small timed programming-quiz app in plain PHP, originally written in 2014 and<br>
+now maintained on a modernized stack: PHPUnit test suite, prepared statements<br>
+everywhere, CSRF tokens, schema migrations, and a hardened session layer.<br>
+The legacy XAMPP-era codebase is preserved under <code class="notranslate">docs/history/v0-readme.md</code>.</p>
+<pre class="notranslate"><code class="notranslate">Short Programming Quiz Framework
+Copyright (C) 2014  Rahul Jain
+</code></pre>
+<h4>Quickstart (2 minutes)</h4>
+<p>Prereqs: PHP 8.3 CLI (+ <code class="notranslate">pdo_mysql</code>, <code class="notranslate">mbstring</code>, <code class="notranslate">xml</code>, <code class="notranslate">curl</code>), MariaDB/MySQL,<br>
+Composer.</p>
+<div class="highlight highlight-source-shell"><pre class="notranslate">git clone https://github.com/xRahul/Programming-Quiz-System.git
+<span class="pl-c1">cd</span> Programming-Quiz-System/quiz_system_git
+composer install
+
+<span class="pl-c"><span class="pl-c">#</span> database: create + import the seed dataset</span>
+mysql -e <span class="pl-s"><span class="pl-pds">"</span>CREATE DATABASE IF NOT EXISTS debug CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci<span class="pl-pds">"</span></span>
+mysql debug <span class="pl-k">&lt;</span> database/debug-v2.sql
+
+<span class="pl-c"><span class="pl-c">#</span> credentials come from the environment only -- nothing is baked into the repo</span>
+<span class="pl-k">export</span> DB_HOST=localhost DB_NAME=debug DB_USER=quiz DB_PASS=<span class="pl-s"><span class="pl-pds">'</span>your-password<span class="pl-pds">'</span></span> APP_ENV=production
+
+php -S localhost:8080
+<span class="pl-c"><span class="pl-c">#</span> open http://localhost:8080/index.php  (admin login: http://localhost:8080/login.php)</span></pre></div>
+<p>See <code class="notranslate">.env.example</code> for the full variable list and <code class="notranslate">setup-remove.md</code> for a<br>
+complete native-Ubuntu toolchain install (including creating the <code class="notranslate">quiz</code> MySQL<br>
+user). The default admin after <em>Reset All Tables</em> is <code class="notranslate">admin</code> / <code class="notranslate">12345</code> — change<br>
+it immediately outside throwaway environments.</p>
+<h4>Features</h4>
+<p>All legacy behavior is preserved (bug-for-bug repairs included); the v1 column<br>
+lists what this revitalization added.</p>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>Area</th>
+<th>Legacy (preserved)</th>
+<th>Added in v1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Taking quizzes</td>
+<td>Timed quiz, auto-submit at zero, no negative marking, once-per-quiz guard, back-button resubmit block</td>
+<td>Quiz progress counter wired to the boot island (#30)</td>
+</tr>
+<tr>
+<td>Questions</td>
+<td>True/False + Multiple Choice with inline program code (CodeMirror editor)</td>
+<td>JSON question-bank import/export (#31)</td>
+</tr>
+<tr>
+<td>Results</td>
+<td>Ranked by marks, then duration; Top-20 and All views</td>
+<td>CSV results export (top/all scopes, percentage, filename contract) (#29)</td>
+</tr>
+<tr>
+<td>Admin</td>
+<td>Create/edit/delete questions &amp; quizzes, metadata updates, set-default quiz, register/change-password/delete-account, Reset All Tables</td>
+<td>Admin-assisted password reset (#34), audit viewer panel (#33)</td>
+</tr>
+<tr>
+<td>Look &amp; feel</td>
+<td>Video overlay on instructions/quiz pages, favicon set, right-click disable</td>
+<td>Responsive/a11y pass — labels, focus outlines, overflow containment (#35)</td>
+</tr>
+<tr>
+<td>Branding</td>
+<td>—</td>
+<td><code class="notranslate">SITE_NAME</code> / <code class="notranslate">SITE_LOGO</code> / <code class="notranslate">FOOTER_HTML</code> constants in <code class="notranslate">lib/config.php</code> (#32)</td>
+</tr>
+<tr>
+<td>Operations</td>
+<td>—</td>
+<td>Audit log for destructive actions (#33)</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p>Code display uses <a href="https://codemirror.net/" rel="nofollow">CodeMirror 5.65</a> for input and<br>
+<a href="https://prismjs.com/" rel="nofollow">Prism 1.29</a> for syntax-highlighted output<br>
+(pinned copies under <code class="notranslate">assets/vendor/</code>, replacing the original<br>
+SyntaxHighlighter setup).</p>
+<h4>Security model</h4>
+<ul>
+<li><strong>Authentication</strong> — every privileged page calls <code class="notranslate">require_admin()</code>; every<br>
+state-changing POST verifies a CSRF token (<code class="notranslate">csrf_verify()</code>), with one<br>
+deliberate exemption: the login endpoint, where a pre-auth user holds no<br>
+token yet. All other state-changing POSTs are token-verified.</li>
+<li><strong>Sessions</strong> — hardened cookies (HttpOnly/SameSite), ID rotation on login,<br>
+single active-session semantics, logout destroys session + cookie.</li>
+<li><strong>Headers</strong> — security headers (CSP, frame/media/referrer policies) set<br>
+centrally and asserted by <code class="notranslate">SecurityHeadersTest</code>.</li>
+<li><strong>Escape on output</strong> — stored values stay raw in the database; all rendering<br>
+escapes at output time (<code class="notranslate">EscapingTest</code>, hostile-fixture coverage).</li>
+<li><strong>SQL</strong> — PDO prepared statements throughout; strict-mode-safe inserts;<br>
+schema evolution via ordered migrations in <code class="notranslate">database/migrations/</code><br>
+(charset, constraints, indexes, FKs, defaults) applied idempotently with<br>
+<code class="notranslate">database/migrate.sh</code>.</li>
+<li><strong>Audit</strong> — destructive admin actions append actor/action/detail rows to<br>
+<code class="notranslate">audit_log</code>; a viewer panel renders them escaped.</li>
+</ul>
+<p>Vulnerability reports: see <a href="https://github.com/xRahul/Programming-Quiz-System/blob/4742bbd5c6af8d6ba6ee656c1dbd79a59fafe2b4/SECURITY.md">SECURITY.md</a>.</p>
+<h4>Configuration</h4>
+<p>All runtime configuration is read from the environment (<code class="notranslate">getenv()</code>); there are<br>
+no credential defaults committed to this repository. Copy<br>
+<code class="notranslate">.env.example</code> and export the values before running the server or tests.</p>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>Variable</th>
+<th>Purpose</th>
+<th>Default when unset</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="notranslate">DB_HOST</code></td>
+<td>Database host</td>
+<td><code class="notranslate">localhost</code></td>
+</tr>
+<tr>
+<td><code class="notranslate">DB_NAME</code></td>
+<td>Database name</td>
+<td><code class="notranslate">debug</code></td>
+</tr>
+<tr>
+<td><code class="notranslate">DB_USER</code></td>
+<td>Database user</td>
+<td><em>(empty)</em></td>
+</tr>
+<tr>
+<td><code class="notranslate">DB_PASS</code></td>
+<td>Database password</td>
+<td><em>(empty)</em></td>
+</tr>
+<tr>
+<td><code class="notranslate">APP_ENV</code></td>
+<td><code class="notranslate">production</code> hides error details on failure</td>
+<td><code class="notranslate">production</code></td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p>Tests that need a live database skip gracefully when <code class="notranslate">DB_PASS</code> is empty, so a<br>
+fresh clone runs <code class="notranslate">vendor/bin/phpunit</code> green before you configure anything.</p>
+<p>Branding strings (<code class="notranslate">SITE_NAME</code>, <code class="notranslate">SITE_LOGO</code>, <code class="notranslate">FOOTER_HTML</code>) are PHP constants<br>
+in <code class="notranslate">quiz_system_git/lib/config.php</code> — edit the file to rebrand; they are not<br>
+environment-driven.</p>
+<h4>Running the tests</h4>
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c1">cd</span> quiz_system_git
+composer install
+<span class="pl-k">export</span> DB_USER=quiz DB_PASS=<span class="pl-s"><span class="pl-pds">'</span>your-password<span class="pl-pds">'</span></span>   <span class="pl-c"><span class="pl-c">#</span> or let live-DB tests skip</span>
+vendor/bin/phpunit                            <span class="pl-c"><span class="pl-c">#</span> ~1-2 min typical (longer on first run: scratch DBs are provisioned fresh); needs local MariaDB</span></pre></div>
+<h4>Upgrading from the legacy dataset</h4>
+<p>If your installation still runs the original <code class="notranslate">database/debug.sql</code> dump:</p>
+<blockquote>
+<p><code class="notranslate">migrate.sh</code> reads the same <code class="notranslate">DB_HOST</code> / <code class="notranslate">DB_NAME</code> / <code class="notranslate">DB_USER</code> / <code class="notranslate">DB_PASS</code><br>
+environment variables as the app (see Configuration above); its mysql client<br>
+steps fall back to socket auth when they are unset, but the PDO decode step<br>
+always needs real credentials.</p>
+</blockquote>
+<ol>
+<li>Import it as before (<code class="notranslate">mysql debug &lt; database/debug.sql</code>) — legacy data is<br>
+preserved untouched.</li>
+<li>Apply the migration chain: <code class="notranslate">bash database/migrate.sh</code> (idempotent; records<br>
+applied steps in <code class="notranslate">schema_migrations</code>; converts charset, adds constraints/<br>
+indexes/FKs, decodes stored entities, drops denormalized columns).</li>
+<li>Load the matching seed baseline if you want demo content:<br>
+<code class="notranslate">mysql debug &lt; database/debug-v2.sql</code>.</li>
+</ol>
+<h4>Question-bank JSON format</h4>
+<p>Admin-only round-trip format used by <em>Export questions</em> (<code class="notranslate">export_questions.php</code>)<br>
+and <em>Import questions</em> (<code class="notranslate">import_questions.php</code>, multipart field <code class="notranslate">jsonfile</code>,<br>
+≤2 MB):</p>
+<div class="highlight highlight-source-json"><pre class="notranslate">{
+  <span class="pl-ent">"quiz"</span>: {
+    <span class="pl-ent">"name"</span>: <span class="pl-s"><span class="pl-pds">"</span>Midterm A<span class="pl-pds">"</span></span>,
+    <span class="pl-ent">"time_allotted"</span>: <span class="pl-c1">45</span>,
+    <span class="pl-ent">"display_questions"</span>: <span class="pl-c1">10</span>
+  },
+  <span class="pl-ent">"questions"</span>: [
+    {
+      <span class="pl-ent">"question"</span>: <span class="pl-s"><span class="pl-pds">"</span>What does this C program print?<span class="pl-pds">"</span></span>,
+      <span class="pl-ent">"type"</span>: <span class="pl-s"><span class="pl-pds">"</span>mc<span class="pl-pds">"</span></span>,
+      <span class="pl-ent">"code"</span>: <span class="pl-s"><span class="pl-pds">"</span>#include &lt;stdio.h&gt;<span class="pl-cce">\n</span>int main(){return 0;}<span class="pl-pds">"</span></span>,
+      <span class="pl-ent">"code_type"</span>: <span class="pl-s"><span class="pl-pds">"</span>cpp<span class="pl-pds">"</span></span>,
+      <span class="pl-ent">"answers"</span>: [
+        { <span class="pl-ent">"text"</span>: <span class="pl-s"><span class="pl-pds">"</span>nothing<span class="pl-pds">"</span></span>, <span class="pl-ent">"correct"</span>: <span class="pl-c1">true</span> },
+        { <span class="pl-ent">"text"</span>: <span class="pl-s"><span class="pl-pds">"</span>0<span class="pl-pds">"</span></span>,       <span class="pl-ent">"correct"</span>: <span class="pl-c1">false</span> }
+      ]
+    }
+  ]
+}</pre></div>
+<p>Validation contract:</p>
+<ul>
+<li><code class="notranslate">quiz.name</code> — non-empty string; on collision the import creates<br>
+<code class="notranslate">&lt;name&gt;-imported</code>, <code class="notranslate">&lt;name&gt;-imported2</code>, … instead of failing.</li>
+<li><code class="notranslate">quiz.time_allotted</code>, <code class="notranslate">quiz.display_questions</code> — integers.</li>
+<li><code class="notranslate">question.type</code> — <code class="notranslate">"tf"</code> (exactly 2 answers) or <code class="notranslate">"mc"</code> (2–4 answers).</li>
+<li><code class="notranslate">question.code</code>, <code class="notranslate">question.code_type</code> — optional strings.</li>
+<li>Every answer needs non-empty <code class="notranslate">text</code> and boolean <code class="notranslate">correct</code>; exactly one<br>
+answer per question may be <code class="notranslate">correct: true</code>.</li>
+<li>Imports are transactional: any validation failure answers HTTP 422 with a<br>
+JSON error body and writes zero rows; successful imports are audit-logged.</li>
+</ul>
+<h4>Screenshots</h4>
+<p>QA captures from the parity/security passes live in <code class="notranslate">docs/qa/</code>:</p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://github.com/xRahul/Programming-Quiz-System/blob/4742bbd5c6af8d6ba6ee656c1dbd79a59fafe2b4/docs/qa/phase6a-admin-editor-after-swap.png"><img src="/showcase-assets/programming-quiz-system/readme-img0.webp" alt="Admin question list before/after Prism swap" style="max-width: 100%;"></a><br>
+<a target="_blank" rel="noopener noreferrer" href="https://github.com/xRahul/Programming-Quiz-System/blob/4742bbd5c6af8d6ba6ee656c1dbd79a59fafe2b4/docs/qa/phase6a-quiz-after-swap.png"><img src="/showcase-assets/programming-quiz-system/readme-img1.webp" alt="Quiz page after Prism swap" style="max-width: 100%;"></a></p>
+<h4>Project docs</h4>
+<ul>
+<li><a href="https://github.com/xRahul/Programming-Quiz-System/blob/4742bbd5c6af8d6ba6ee656c1dbd79a59fafe2b4/SECURITY.md">SECURITY.md</a> — supported versions, private reporting</li>
+<li><a href="https://github.com/xRahul/Programming-Quiz-System/blob/4742bbd5c6af8d6ba6ee656c1dbd79a59fafe2b4/CONTRIBUTING.md">CONTRIBUTING.md</a> — dev setup, branch flow, releases</li>
+<li><a href="https://github.com/xRahul/Programming-Quiz-System/blob/4742bbd5c6af8d6ba6ee656c1dbd79a59fafe2b4/CHANGELOG.md">CHANGELOG.md</a> — notable changes (Keep a Changelog)</li>
+<li><a href="https://github.com/xRahul/Programming-Quiz-System/blob/4742bbd5c6af8d6ba6ee656c1dbd79a59fafe2b4/setup-remove.md">setup-remove.md</a> — native Ubuntu toolchain setup/teardown</li>
+<li><a href="https://github.com/xRahul/Programming-Quiz-System/blob/4742bbd5c6af8d6ba6ee656c1dbd79a59fafe2b4/docs/history/v0-readme.md">docs/history/v0-readme.md</a> — the original 2014<br>
+readme (historical reference)</li>
+</ul>
+<h4>License</h4>
+<p>This program is free software: you can redistribute it and/or modify it under<br>
+the terms of the GNU General Public License as published by the Free Software<br>
+Foundation, either version 3 of the License, or (at your option) any later<br>
+version. See <a href="https://github.com/xRahul/Programming-Quiz-System/blob/4742bbd5c6af8d6ba6ee656c1dbd79a59fafe2b4/quiz_system_git/gnu_gpl.txt">gnu_gpl.txt</a>.</p>
+<p>Coded &amp; tested since 2014 by Rahul Jain.</p></div></details>
+      <nav class="more-projects" aria-label="More projects">
+        <h2>More projects</h2>
+        <ul>
+          <li><a href="/projects/grouping-messages/">Grouping Messages</a></li><li><a href="/projects/vision202020/">Vision 20-20-20</a></li><li><a href="/projects/pi-setup/">Raspberry Pi Home Lab</a></li>
+        </ul>
+      </nav>
+    </main>
+  </body>
+</html>

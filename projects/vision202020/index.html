@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="theme-color"
+      media="(prefers-color-scheme: light)"
+      content="#ffffff"
+    />
+    <meta
+      name="theme-color"
+      media="(prefers-color-scheme: dark)"
+      content="#111111"
+    />
+    <title>Vision 20-20-20 — Rahul Jain</title>
+    <meta name="description" content="Staring at screens all day strains your eyes. Vision 20-20-20 counts 20 minutes of work, then prompts a 20-second break looking 20 feet away — with no f…" />
+    <link rel="canonical" href="https://rahulja.in/projects/vision202020/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Vision 20-20-20 — Rahul Jain" />
+    <meta property="og:description" content="Staring at screens all day strains your eyes. Vision 20-20-20 counts 20 minutes of work, then prompts a 20-second break looking 20 feet away — with no f…" />
+    <meta property="og:url" content="https://rahulja.in/projects/vision202020/" />
+    <meta
+      property="og:image"
+      content="https://rahulja.in/assets/images/rahul-jain.jpg"
+    />
+    <meta property="og:image:alt" content="Rahul Jain" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Vision 20-20-20 — Rahul Jain" />
+    <meta name="twitter:description" content="Staring at screens all day strains your eyes. Vision 20-20-20 counts 20 minutes of work, then prompts a 20-second break looking 20 feet away — with no f…" />
+    <meta
+      name="twitter:image"
+      content="https://rahulja.in/assets/images/rahul-jain.jpg"
+    />
+    <link rel="icon" type="image/svg+xml" href="/assets/favicons/favicon.svg" />
+    <link rel="shortcut icon" href="/assets/favicons/favicon.ico" />
+    <link rel="apple-touch-icon" href="/assets/favicons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <link
+      rel="preload"
+      href="/assets/cormorant-garamond/CormorantGaramond-SemiBold.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <script type="application/ld+json">
+      {"@context":"https://schema.org","@type":"SoftwareSourceCode","@id":"https://rahulja.in/projects/vision202020/#code","name":"Vision 20-20-20","description":"Staring at screens all day strains your eyes. Vision 20-20-20 counts 20 minutes of work, then prompts a 20-second break looking 20 feet away — with no floating clutter over your apps and no network permission at all.","codeRepository":"https://github.com/xRahul/vision202020","author":{"@id":"https://rahulja.in/#person"},"programmingLanguage":"Kotlin","about":["Kotlin","Jetpack Compose","Glance","WorkManager"]}
+    </script>
+    <link rel="stylesheet" crossorigin href="/assets/style-DNHdx8ym.css">
+  </head>
+  <body>
+    <header class="site-head">
+      <a class="site-name" href="/">Rahul Jain</a>
+      <a class="back-link" href="/#projects">← All projects</a>
+    </header>
+    <main class="project-page">
+      <h1>Vision 20-20-20</h1>
+      <p class="project-links"><a href="https://github.com/xRahul/vision202020" target="_blank" rel="noopener">Source code on GitHub</a><a href="#architecture">Architecture <span aria-hidden="true">↓</span></a></p>
+      <p class="lede">Prevent digital eye strain with the science-backed 20-20-20 rule. 100% offline.</p>
+      <p class="project-meta">android app · Kotlin · Jetpack Compose · Glance · WorkManager · ★ 1 · Updated Dec 2026</p>
+      <h2>What it does</h2>
+      <p>Staring at screens all day strains your eyes. Vision 20-20-20 counts 20 minutes of work, then prompts a 20-second break looking 20 feet away — with no floating clutter over your apps and no network permission at all.</p>
+      <ul class="features">
+        <li>Nothing floats over your apps while you work</li><li>20-second guided break overlay with breathing cue</li><li>Timer pauses when the screen turns off</li><li>100% offline: no internet permission, no tracking, no ads</li>
+      </ul>
+      <figure class="hero"><img src="/showcase-assets/vision202020/hero.webp" alt="Vision 20-20-20 working session screen showing the 20-minute timer" width="720" height="1600" fetchpriority="high"></figure>
+      <h2 id="architecture">Architecture</h2>
+      <p>A monotonic-clock timer ticks only while the screen is on. On completion a full-screen-intent notification (or overlay if unlocked) starts the break state; snooze and strict-mode hold-to-skip are handled by the timer engine, settings persist in DataStore, and a Glance widget plus Quick Settings tile mirror the same state.</p>
+      <figure class="diagram"><img src="/showcase-assets/vision202020/diagram.webp" alt="State flow from idle through working session and break overlay and back" width="720" height="700" loading="lazy" decoding="async"></figure>
+      <h3>Stack</h3>
+      <table class="stack-table">
+        <caption>
+          Vision 20-20-20 stack
+        </caption>
+        <tbody>
+          <tr><th scope="row">Stack</th><td>Kotlin · Jetpack Compose · Glance · WorkManager</td></tr>
+        </tbody>
+      </table>
+       <details class="readme-wrap"><summary>Full README</summary><div class="readme"><h3>Vision 20-20-20 👁️</h3>
+<p><a href="https://github.com/xRahul/vision202020/actions/workflows/ci.yml"><img src="https://github.com/xRahul/vision202020/actions/workflows/ci.yml/badge.svg" alt="CI" style="max-width: 100%;"></a><br>
+<a href="https://github.com/xRahul/vision202020/actions/workflows/codeql.yml"><img src="https://github.com/xRahul/vision202020/actions/workflows/codeql.yml/badge.svg" alt="CodeQL" style="max-width: 100%;"></a><br>
+<a href="https://scorecard.dev/viewer/?uri=github.com/xRahul/vision202020" rel="nofollow"><img src="https://camo.githubusercontent.com/92c9661952773135aa5514eb294250fae03deb9ecf1275c7dd015138f7d9f614/68747470733a2f2f6170692e73636f7265636172642e6465762f70726f6a656374732f6769746875622e636f6d2f78526168756c2f766973696f6e3230323032302f6261646765" alt="OpenSSF Scorecard" data-canonical-src="https://api.scorecard.dev/projects/github.com/xRahul/vision202020/badge" style="max-width: 100%;"></a><br>
+<a href="https://github.com/xRahul/vision202020/releases/latest"><img src="https://camo.githubusercontent.com/74a5758eba4b0170a0b08024266a87440fd46e3a960a0fa05c1adae4d41d4c3c/68747470733a2f2f696d672e736869656c64732e696f2f6769746875622f762f72656c656173652f78526168756c2f766973696f6e3230323032303f6c6162656c3d72656c6561736526636f6c6f723d626c7565" alt="Latest release" data-canonical-src="https://img.shields.io/github/v/release/xRahul/vision202020?label=release&amp;color=blue" style="max-width: 100%;"></a><br>
+<a href="https://github.com/xRahul/vision202020/blob/21f5b8e324642ce979410ec1f54e7993e562b61d/LICENSE"><img src="https://camo.githubusercontent.com/8ef707357e6bdb36603ec6bb1ffe4d016934d7a9f4b63afa93ed6abd92c8f694/68747470733a2f2f696d672e736869656c64732e696f2f6769746875622f6c6963656e73652f78526168756c2f766973696f6e3230323032303f636f6c6f723d6f72616e6765" alt="License: GPL-3.0" data-canonical-src="https://img.shields.io/github/license/xRahul/vision202020?color=orange" style="max-width: 100%;"></a><br>
+<a href="https://f-droid.org/packages/in.rahulja.vision202020/" rel="nofollow"><img src="https://camo.githubusercontent.com/223a1b1c0ef19829fcb7d8d6ac0c1eb21cac541e2109cba9a6ad5c40ee5427bb/68747470733a2f2f696d672e736869656c64732e696f2f662d64726f69642f762f696e2e726168756c6a612e766973696f6e323032303230" alt="F-Droid" data-canonical-src="https://img.shields.io/f-droid/v/in.rahulja.vision202020" style="max-width: 100%;"></a></p>
+<p>An open-source, offline, privacy-first native Android eye wellness companion implementing the <strong>20-20-20 Rule</strong>:<br>
+<em>Every <strong>20 minutes</strong> of screen time, gaze at an object <strong>20 feet</strong> away for at least <strong>20 seconds</strong>.</em></p>
+<hr>
+<h4>Screenshots</h4>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th align="center">Idle</th>
+<th align="center">Working session</th>
+<th align="center">Eye-rest break</th>
+<th align="center">Settings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="center"><a target="_blank" rel="noopener noreferrer" href="https://github.com/xRahul/vision202020/blob/21f5b8e324642ce979410ec1f54e7993e562b61d/fastlane/metadata/android/en-US/images/phoneScreenshots/01-idle.png"><img src="/showcase-assets/vision202020/readme-img0.webp" width="200" alt="Idle screen" style="max-width: 100%;"></a></td>
+<td align="center"><a target="_blank" rel="noopener noreferrer" href="https://github.com/xRahul/vision202020/blob/21f5b8e324642ce979410ec1f54e7993e562b61d/fastlane/metadata/android/en-US/images/phoneScreenshots/02-working-session.png"><img src="/showcase-assets/vision202020/readme-img1.webp" width="200" alt="Working session" style="max-width: 100%;"></a></td>
+<td align="center"><a target="_blank" rel="noopener noreferrer" href="https://github.com/xRahul/vision202020/blob/21f5b8e324642ce979410ec1f54e7993e562b61d/fastlane/metadata/android/en-US/images/phoneScreenshots/03-break-screen.png"><img src="https://raw.githubusercontent.com/xRahul/vision202020/21f5b8e324642ce979410ec1f54e7993e562b61d/fastlane/metadata/android/en-US/images/phoneScreenshots/03-break-screen.png" width="200" alt="Eye rest break" style="max-width: 100%;"></a></td>
+<td align="center"><a target="_blank" rel="noopener noreferrer" href="https://github.com/xRahul/vision202020/blob/21f5b8e324642ce979410ec1f54e7993e562b61d/fastlane/metadata/android/en-US/images/phoneScreenshots/04-settings.png"><img src="https://raw.githubusercontent.com/xRahul/vision202020/21f5b8e324642ce979410ec1f54e7993e562b61d/fastlane/metadata/android/en-US/images/phoneScreenshots/04-settings.png" width="200" alt="Settings" style="max-width: 100%;"></a></td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p>Captured from the minified release build on a Pixel 7a (Android 17).</p>
+<hr>
+<h4>Why Vision 20-20-20?</h4>
+<p>Extended screen time on phones and laptops drastically decreases natural blinking rates from ~18 blinks/min down to ~5 blinks/min, inducing tear film dry spots and chronic ciliary muscle accommodation spasms (<strong>Computer Vision Syndrome / Digital Asthenopia</strong>).</p>
+<h5>Key Features</h5>
+<ul>
+<li><strong>Zero Screen Clutter During Work:</strong> While your 20-minute timer counts down, <strong>nothing floats over your apps</strong>. No badges, no floating bubbles, no reading distractions.</li>
+<li><strong>20-Second Guided Relaxation:</strong> When the work timer completes, a soothing 20-second breathing overlay prompts you to look 20 feet away, blink gently, and relax your ciliary muscles before automatically dismissing itself.</li>
+<li><strong>Screen-Aware Timer:</strong> Ticks only while your screen is on. Uses a monotonic clock, so changing the system clock has no effect. Pauses immediately when the screen turns off and auto-resets if your phone stays locked for ≥ 5 minutes (Natural Break).</li>
+<li><strong>Lock-Screen Alert Delivery:</strong> While the device is locked, the break arrives as a full-screen-intent notification, Google Clock-alarm style. If you unlock mid-break, the overlay takes over. On Android 14+ you may need to allow full-screen notifications; the app shows a permission card when that is off.</li>
+<li><strong>Strict Mode:</strong> Hold the skip button for 2 seconds on the break screen or overlay to end a break early. The break notification and the timer notification offer only Snooze. Tapping the tile or widget during a strict break opens the break screen. Snooze stays available. TalkBack users get a custom action that asks for confirmation.</li>
+<li><strong>Quick Settings Tile:</strong> One-tap toggle directly in your notification shade.</li>
+<li><strong>Home Screen Widget:</strong> Interactive Jetpack Glance widget that updates live with the remaining time with start/pause/resume controls.</li>
+<li><strong>Notification-Only Mode:</strong> Optional sound/vibration reminder for users who prefer zero visual blockers.</li>
+<li><strong>100% Offline &amp; Private:</strong> Zero network permissions (<code class="notranslate">android.permission.INTERNET</code> is not included in the manifest). No tracking, no ads.</li>
+</ul>
+<hr>
+<h4>Downloads &amp; Installation</h4>
+<ul>
+<li><strong>GitHub Releases (recommended):</strong> Download the latest signed release APK from <a href="https://github.com/xRahul/vision202020/releases/latest">Releases</a>.</li>
+<li><strong>RSS feed:</strong> <a href="https://github.com/xRahul/vision202020/releases.atom">releases.atom</a></li>
+<li><strong>Obtainium:</strong> add this repository to receive updates directly from GitHub Releases.</li>
+</ul>
+<p>F-Droid and IzzyOnDroid listings are not advertised yet. Their badges appear only after the package pages return HTTP 200.</p>
+<h5>Verify the APK</h5>
+<p>Each release from v1.1.8 onward includes a <code class="notranslate">.sha256</code> checksum, a CycloneDX <code class="notranslate">bom.json</code> SBOM, and a GitHub build-provenance attestation.</p>
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 1. Check the file digest</span>
+sha256sum -c in.rahulja.vision202020-vX.Y.Z-release.apk.sha256
+
+<span class="pl-c"><span class="pl-c">#</span> 2. Verify GitHub built this APK from this repository</span>
+gh attestation verify in.rahulja.vision202020-vX.Y.Z-release.apk -R xRahul/vision202020
+
+<span class="pl-c"><span class="pl-c">#</span> 3. Check the signing certificate</span>
+apksigner verify --print-certs in.rahulja.vision202020-vX.Y.Z-release.apk</pre></div>
+<p>Expected signing certificate SHA-256:</p>
+<pre lang="text" class="notranslate"><code class="notranslate">9ec14141874c3a8f2e3843f52582c311880fe5417eb6f097fdf8515db92f2511
+</code></pre>
+<p>Releases before v1.1.8 predate the checksum and attestation files. Their APKs are still signed with the same release key.</p>
+<p>The <code class="notranslate">.sha256.sigstore.json</code> bundle signs the checksum file, not the APK. Verify it with <code class="notranslate">cosign verify-blob</code> using the checksum as the input and the release workflow identity as the certificate identity.</p>
+<hr>
+<h4>Privacy</h4>
+<ul>
+<li>No <code class="notranslate">android.permission.INTERNET</code> permission.</li>
+<li>No <code class="notranslate">android.permission.ACCESS_NETWORK_STATE</code> permission.</li>
+<li>No ads, analytics, telemetry, or crash-reporting SDK.</li>
+<li>A local crash log stays in app-private storage and is never uploaded.</li>
+<li>All timer state, preferences, and session data stay on the device.</li>
+</ul>
+<p>Android Auto Backup is enabled (<code class="notranslate">android:allowBackup="true"</code>). Android may include app preferences in the device's encrypted cloud backup. The app itself never uploads anything. Disable device backup for this app in Android settings if you do not want that.</p>
+<p>The saved timer session lives in its own DataStore file and is excluded from cloud backup and device transfer, as is the crash log. A session does not survive a reboot (it is tied to the boot count), and sessions saved by older app versions are discarded after an update.</p>
+<h5>Permissions</h5>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>Permission</th>
+<th>Why it is used</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="notranslate">FOREGROUND_SERVICE</code></td>
+<td>Keeps the interval timer running while you use other apps.</td>
+</tr>
+<tr>
+<td><code class="notranslate">FOREGROUND_SERVICE_SPECIAL_USE</code></td>
+<td>Declares the timer's special-use foreground service type on Android 14+.</td>
+</tr>
+<tr>
+<td><code class="notranslate">SYSTEM_ALERT_WINDOW</code></td>
+<td>Draws the 20-second eye-rest overlay above other apps.</td>
+</tr>
+<tr>
+<td><code class="notranslate">POST_NOTIFICATIONS</code></td>
+<td>Shows the timer notification and break prompts on Android 13+.</td>
+</tr>
+<tr>
+<td><code class="notranslate">USE_FULL_SCREEN_INTENT</code></td>
+<td>Delivers the lock-screen break alert like an alarm.</td>
+</tr>
+<tr>
+<td><code class="notranslate">RECEIVE_BOOT_COMPLETED</code></td>
+<td>Restarts the timer service after a device reboot only if "Start automatically after reboot" is on. The previous session is not restored. Package replaced (app update): starts fresh only if 'Start automatically after reboot' is on; the previous session is NOT restored.</td>
+</tr>
+<tr>
+<td><code class="notranslate">VIBRATE</code></td>
+<td>Optional vibration reminder.</td>
+</tr>
+<tr>
+<td><code class="notranslate">WAKE_LOCK</code></td>
+<td>Added by Glance's WorkManager dependency so home-screen widget updates can finish. The app does not acquire wake locks directly.</td>
+</tr>
+<tr>
+<td><code class="notranslate">in.rahulja.vision202020.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</code></td>
+<td>App-internal permission for non-exported dynamic receivers.</td>
+</tr>
+<tr>
+<td><code class="notranslate">REORDER_TASKS</code></td>
+<td>Present in the merged manifest via a dependency; not declared in the app manifest and not used directly by app code.</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<hr>
+<h4>Building from Source</h4>
+<h5>Prerequisites</h5>
+<ul>
+<li>JDK 21+</li>
+<li>Android SDK Platform 36 (compileSdk/targetSdk 36, minSdk 26)</li>
+</ul>
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> Clone the repository</span>
+git clone git@github.com:xRahul/vision202020.git
+<span class="pl-c1">cd</span> vision202020
+
+<span class="pl-c"><span class="pl-c">#</span> Run unit tests (no device needed)</span>
+./gradlew testDebugUnitTest
+
+<span class="pl-c"><span class="pl-c">#</span> Check formatting and lint (lint warnings fail the build)</span>
+./gradlew spotlessCheck lintDebug
+
+<span class="pl-c"><span class="pl-c">#</span> Check the coverage floor (Kover, 50% line minimum)</span>
+./gradlew koverVerifyDebug
+
+<span class="pl-c"><span class="pl-c">#</span> Build debug APK</span>
+./gradlew assembleDebug
+
+<span class="pl-c"><span class="pl-c">#</span> Build minified release APK</span>
+./gradlew assembleRelease</pre></div>
+<p>Version code and name are read from <code class="notranslate">version.properties</code> (overridable with<br>
+<code class="notranslate">-PversionCode=</code> / <code class="notranslate">-PversionName=</code>), so a shallow clone or source tarball still<br>
+builds the correct identity. A release APK is only signed when a keystore is<br>
+provided via <code class="notranslate">KEYSTORE_FILE</code>/<code class="notranslate">KEYSTORE_PASSWORD</code>/<code class="notranslate">KEY_ALIAS</code>/<code class="notranslate">KEY_PASSWORD</code>;<br>
+otherwise Gradle emits an unsigned APK instead of silently using the debug key.</p>
+<p>Release builds disable <code class="notranslate">vcsInfo</code>, so APKs are reproducible from the first release after this change. The F-Droid recipe for v1.1.8 predates it and will not match.</p>
+<p>The APKs will be located in:<br>
+<code class="notranslate">app/build/outputs/apk/debug/</code> and <code class="notranslate">app/build/outputs/apk/release/</code>.</p>
+<hr>
+<h4>License</h4>
+<p>Vision 20-20-20 is free and open-source software licensed under the <strong>GNU General Public License v3.0</strong> (<code class="notranslate">GPL-3.0-or-later</code>). See <a href="https://github.com/xRahul/vision202020/blob/21f5b8e324642ce979410ec1f54e7993e562b61d/LICENSE">LICENSE</a> for details.</p>
+<h4>Security</h4>
+<p>Report vulnerabilities privately through <a href="https://github.com/xRahul/vision202020/security/advisories/new">GitHub Security Advisories</a>. See <a href="https://github.com/xRahul/vision202020/blob/21f5b8e324642ce979410ec1f54e7993e562b61d/SECURITY.md">SECURITY.md</a>.</p>
+<p>Project health is tracked by <a href="https://securityscorecards.dev/viewer/?uri=github.com/xRahul/vision202020" rel="nofollow">OpenSSF Scorecard</a>. Dependencies are updated by Renovate, code is scanned by CodeQL, and every GitHub Action is pinned to a full commit SHA.</p></div></details>
+      <nav class="more-projects" aria-label="More projects">
+        <h2>More projects</h2>
+        <ul>
+          <li><a href="/projects/grouping-messages/">Grouping Messages</a></li><li><a href="/projects/pi-setup/">Raspberry Pi Home Lab</a></li><li><a href="/projects/programming-quiz-system/">Programming Quiz System</a></li>
+        </ul>
+      </nav>
+    </main>
+  </body>
+</html>

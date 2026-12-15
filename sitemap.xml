@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url>
-<loc>https://rahulja.in/</loc>
-</url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://rahulja.in/</loc></url>
+  <url><loc>https://rahulja.in/projects/grouping-messages/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://rahulja.in/projects/vision202020/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://rahulja.in/projects/pi-setup/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://rahulja.in/projects/programming-quiz-system/</loc><lastmod>2026-12-15</lastmod></url>
 </urlset>

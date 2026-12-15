@@ -20,6 +20,7 @@
       type="font/woff2"
       crossorigin
     />
+    <link rel="canonical" href="https://rahulja.in/" />
     <meta name="msvalidate.01" content="C02D47D34B2CA730AA994096C315F5FE" />
 
     <link rel="manifest" href="/manifest.json" />
@@ -39,70 +40,28 @@
 
     <script type="application/ld+json">
       {
-        "@context": "http://schema.org",
-        "@type": "Person",
-        "address": {
-          "@type": "PostalAddress",
-          "addressRegion": "Singapore",
-          "addressCountry": "Singapore",
-          "sameAs": ["https://en.wikipedia.org/wiki/Singapore"]
-        },
-        "homeLocation": {
-          "@type": "Place",
-          "address": {
-            "@type": "PostalAddress",
-            "addressRegion": "Singapore",
-            "addressCountry": "Singapore",
-            "sameAs": ["https://en.wikipedia.org/wiki/Singapore"]
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "ProfilePage",
+            "@id": "https://rahulja.in/#profilepage",
+            "url": "https://rahulja.in/",
+            "mainEntity": { "@id": "https://rahulja.in/#person" }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://rahulja.in/#person",
+            "name": "Rahul Jain",
+            "alternateName": "xRahul",
+            "url": "https://rahulja.in/",
+            "image": "https://rahulja.in/assets/images/rahul-jain.jpg",
+            "identifier": "rahulja.in-person",
+            "description": "Software engineer building Android apps, backend systems, and a Raspberry Pi home lab.",
+            "sameAs": [
+              "https://www.linkedin.com/in/xrahuljain",
+              "https://github.com/xRahul"
+            ]
           }
-        },
-        "alumniOf": {
-          "@type": "EducationalOrganization",
-          "name": "Chandigarh Engineering College",
-          "sameAs": [
-            "https://en.wikipedia.org/wiki/Chandigarh_Engineering_College",
-            "https://www.cecmohali.org"
-          ],
-          "logo": "https://www.cecmohali.org/public/images/cec-logo%20naac.jpg",
-          "email": "contact@cecmohali.org",
-          "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "Mohali",
-            "addressRegion": "Punjab",
-            "addressCountry": "India",
-            "postalCode": "140307",
-            "streetAddress": "Landran"
-          }
-        },
-        "email": "me@rahulja.in",
-        "name": "Rahul Jain",
-        "familyName": "Jain",
-        "givenName": "Rahul",
-        "gender": "Male",
-        "jobTitle": "Senior Software Engineer",
-        "worksFor": {
-          "@type": "Organization",
-          "name": "Shopee",
-          "sameAs": [
-            "https://en.wikipedia.org/wiki/Shopee",
-            "https://en.wikipedia.org/wiki/Garena",
-            "https://shopee.sg/"
-          ],
-          "areaServed": "Singapore",
-          "logo": "https://upload.wikimedia.org/wikipedia/en/thumb/0/0e/Shopee_logo.svg/721px-Shopee_logo.svg.png",
-          "legalName": "Sea Limited"
-        },
-        "nationality": {
-          "@type": "Country",
-          "name": "India",
-          "sameAs": "https://en.wikipedia.org/wiki/India"
-        },
-        "image": "https://rahulja.in/assets/images/rahul-jain.jpg",
-        "url": "https://rahulja.in",
-        "sameAs": [
-          "https://www.linkedin.com/in/xrahuljain",
-          "https://github.com/xRahul",
-          "https://www.facebook.com/xRahulJain"
         ]
       }
     </script>
@@ -114,7 +73,7 @@
     <meta property="og:url" content="https://rahulja.in" />
     <meta
       property="og:description"
-      content="Rahul Jain is a senior software engineer and tech enthusiast living in Singapore"
+      content="Rahul Jain — software engineer. Android apps, backend systems, and a Raspberry Pi home lab."
     />
     <meta property="profile:first_name" content="Rahul" />
     <meta property="profile:last_name" content="Jain" />
@@ -122,11 +81,10 @@
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:url" content="https://rahulja.in" />
-    <meta name="twitter:creator" content="@xRahulJain" />
     <meta name="twitter:title" content="Rahul Jain" />
     <meta
       name="twitter:description"
-      content="Rahul Jain is a senior software engineer and tech enthusiast living in Singapore"
+      content="Rahul Jain — software engineer. Android apps, backend systems, and a Raspberry Pi home lab."
     />
     <meta
       name="twitter:image"
@@ -136,10 +94,11 @@
     <title>Rahul Jain</title>
     <meta
       name="description"
-      content="Rahul Jain is a senior software engineer and tech enthusiast living in Singapore"
+      content="Rahul Jain — software engineer. Android apps, backend systems, and a Raspberry Pi home lab."
     />
 
-    <link rel="stylesheet" crossorigin href="/assets/index-DbbvkJl8.css">
+    <link rel="stylesheet" crossorigin href="/assets/style-DNHdx8ym.css">
+  <script type="application/ld+json">{"@type":"ItemList","@id":"https://rahulja.in/#projects","itemListElement":[{"@type":"ListItem","position":1,"url":"https://rahulja.in/projects/grouping-messages/"},{"@type":"ListItem","position":2,"url":"https://rahulja.in/projects/vision202020/"},{"@type":"ListItem","position":3,"url":"https://rahulja.in/projects/pi-setup/"},{"@type":"ListItem","position":4,"url":"https://rahulja.in/projects/programming-quiz-system/"}]}</script>
   </head>
 
   <body>
@@ -173,6 +132,14 @@
           </svg>
         </a>
       </span>
+      <p class="byline">
+        Software engineer building Android apps, backend systems, and a
+        Raspberry Pi home lab.
+      </p>
+      <p class="projects-cta"><a href="#projects">Projects ↓</a></p><section id="projects" class="projects" aria-labelledby="projects-heading"><h2 id="projects-heading">Projects</h2><div class="cards"><article class="card"><div class="card-media card-media--portrait"><img src="/showcase-assets/grouping-messages/hero.webp" alt="" width="720" height="1600" loading="lazy" decoding="async"></div><h3><a class="card-link" aria-label="View Grouping Messages project details" href="/projects/grouping-messages/">Grouping Messages</a></h3><p class="card-tagline">Categorize SMS on-device. No analytics, no cloud, no account.</p><p class="card-meta">Kotlin · ★ 20 · Updated Dec 2026</p></article>
+<article class="card"><div class="card-media card-media--portrait"><img src="/showcase-assets/vision202020/hero.webp" alt="" width="720" height="1600" loading="lazy" decoding="async"></div><h3><a class="card-link" aria-label="View Vision 20-20-20 project details" href="/projects/vision202020/">Vision 20-20-20</a></h3><p class="card-tagline">Prevent digital eye strain with the science-backed 20-20-20 rule. 100% offline.</p><p class="card-meta">Kotlin · ★ 1 · Updated Dec 2026</p></article>
+<article class="card"><div class="card-media card-media--contain"><img src="/showcase-assets/pi-setup/hero.webp" alt="" width="720" height="224" loading="lazy" decoding="async"></div><h3><a class="card-link" aria-label="View Raspberry Pi Home Lab project details" href="/projects/pi-setup/">Raspberry Pi Home Lab</a></h3><p class="card-tagline">57 self-hosted services on one Pi 5 — private, hardened, always-on.</p><p class="card-meta">Docker Compose · ★ 2 · Updated Dec 2026</p></article>
+<article class="card"><div class="card-media card-media--contain"><img src="/showcase-assets/programming-quiz-system/hero.webp" alt="" width="720" height="506" loading="lazy" decoding="async"></div><h3><a class="card-link" aria-label="View Programming Quiz System project details" href="/projects/programming-quiz-system/">Programming Quiz System</a></h3><p class="card-tagline">Timed programming quizzes in plain PHP — modernized, hardened, still small.</p><p class="card-meta">PHP 8.3 · ★ 26 · Updated Dec 2026</p></article></div></section>
     </main>
   </body>
 </html>
