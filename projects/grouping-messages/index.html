@@ -46,37 +46,34 @@
     <script type="application/ld+json">
       {"@context":"https://schema.org","@type":"SoftwareSourceCode","@id":"https://rahulja.in/projects/grouping-messages/#code","name":"Grouping Messages","description":"Your inbox piles up with banks, deliveries, OTPs and spam. Grouping Messages sorts every SMS into categories you choose, entirely on your phone — move a message once, and similar ones follow automatically.","codeRepository":"https://github.com/xRahul/GroupingMessages","author":{"@id":"https://rahulja.in/#person"},"programmingLanguage":"Java","about":["Kotlin","Android","SQLite"]}
     </script>
-    <link rel="stylesheet" crossorigin href="/assets/style-DNHdx8ym.css">
+    <link rel="stylesheet" crossorigin href="/assets/style-VRdJwQIv.css">
   </head>
   <body>
     <header class="site-head">
       <a class="site-name" href="/">Rahul Jain</a>
-      <a class="back-link" href="/#projects">← All projects</a>
+      <a class="back-link" href="/projects/">← All projects</a>
     </header>
     <main class="project-page">
       <h1>Grouping Messages</h1>
-      <p class="project-links"><a href="https://github.com/xRahul/GroupingMessages" target="_blank" rel="noopener">Source code on GitHub</a><a href="#architecture">Architecture <span aria-hidden="true">↓</span></a></p>
       <p class="lede">Categorize SMS on-device. No analytics, no cloud, no account.</p>
-      <p class="project-meta">android app · Kotlin · Android · SQLite · ★ 20 · Updated Dec 2026</p>
+      <p class="project-meta">android app · ★ 20 · Updated Dec 2026</p>
+      <p class="project-links"><a href="https://github.com/xRahul/GroupingMessages" target="_blank" rel="noopener">GitHub</a><a class="chip-text" href="#architecture">How it works <span aria-hidden="true">↓</span></a></p>
+      <figure class="project-hero project-hero--portrait"><img src="/showcase-assets/grouping-messages/hero.webp" alt="Grouping Messages category list with sorted SMS conversations" width="720" height="1504" fetchpriority="high"></figure>
       <h2>What it does</h2>
       <p>Your inbox piles up with banks, deliveries, OTPs and spam. Grouping Messages sorts every SMS into categories you choose, entirely on your phone — move a message once, and similar ones follow automatically.</p>
       <ul class="features">
         <li>Sorts SMS into your own categories the moment you open the app</li><li>Teach it once: move a message and similar ones follow</li><li>Search across categories by text, sender or contact</li><li>Backup and restore your categories, optionally encrypted</li>
       </ul>
-      <figure class="hero"><img src="/showcase-assets/grouping-messages/hero.webp" alt="Grouping Messages category list with sorted SMS conversations" width="720" height="1600" fetchpriority="high"></figure>
-      <h2 id="architecture">Architecture</h2>
-      <p>SMS from the inbox are scored on-device by a hybrid classifier (word TF-IDF cosine plus character-trigram similarity). Messages above the threshold land in the user category, the rest in Unknown. Corrections retrain and can propagate to similar stored messages, all in a local SQLite database.</p>
-      <figure class="diagram"><img src="/showcase-assets/grouping-messages/diagram.webp" alt="Flow from SMS inbox through on-device classifier to categories and correction training" width="720" height="173" loading="lazy" decoding="async"></figure>
-      <h3>Stack</h3>
-      <table class="stack-table">
-        <caption>
-          Grouping Messages stack
-        </caption>
-        <tbody>
-          <tr><th scope="row">Stack</th><td>Kotlin · Android · SQLite</td></tr>
-        </tbody>
-      </table>
-       <details class="readme-wrap"><summary>Full README</summary><div class="readme"><h3>Grouping Messages</h3>
+      <h2 id="architecture">How it works</h2>
+      <p>SMS from the inbox are scored on-device by a hybrid classifier (word TF-IDF cosine plus character-trigram similarity)</p>
+      <div class="diagram-scroll"><figure class="diagram"><img src="/showcase-assets/grouping-messages/diagram.webp" alt="" width="720" height="212" loading="lazy" decoding="async"><figcaption>Flow from SMS inbox through on-device classifier to categories and correction training</figcaption></figure></div>
+      <details class="tech-details">
+        <summary>Technical details</summary>
+        <p>Messages above the threshold land in the user category, the rest in Unknown. Corrections retrain and can propagate to similar stored messages, all in a local SQLite database.</p>
+        <p class="stack-line"><strong>Stack:</strong> Kotlin · Android · SQLite</p>
+        
+      </details>
+      <details class="readme-wrap"><summary>Full README</summary><div class="readme">
 <p><a href="https://github.com/xRahul/GroupingMessages/actions/workflows/ci.yml"><img src="https://github.com/xRahul/GroupingMessages/actions/workflows/ci.yml/badge.svg" alt="CI" style="max-width: 100%;"></a><br>
 <a href="https://github.com/xRahul/GroupingMessages/actions/workflows/instrumented.yml"><img src="https://github.com/xRahul/GroupingMessages/actions/workflows/instrumented.yml/badge.svg" alt="Instrumented Tests" style="max-width: 100%;"></a><br>
 <a href="https://github.com/xRahul/GroupingMessages/blob/master/LICENSE"><img src="https://camo.githubusercontent.com/dd984e8e7403748835fd423d55a65ac586278f354b5b19b9086b88718e475bb1/68747470733a2f2f696d672e736869656c64732e696f2f6769746875622f6c6963656e73652f78526168756c2f47726f7570696e674d657373616765732e737667" alt="GitHub license" data-canonical-src="https://img.shields.io/github/license/xRahul/GroupingMessages.svg" style="max-width: 100%;"></a><br>
@@ -94,11 +91,11 @@ categories, so each user's categorization fits their own inbox. It needs some tr
 the beginning, and it keeps learning every time you correct a message's category.</p>
 <p>All SMS processing happens <strong>on-device</strong> — there are no external APIs involved in reading,<br>
 training, or categorizing messages (see <a href="#privacy">Privacy</a>).</p>
-<h4>Features</h4>
+<h5>Features</h5>
 <ul>
 <li>Categorizes SMS from your inbox when you open the app, using a hybrid on-device<br>
 classifier (word TF-IDF cosine + character-trigram similarity, see<br>
-<a href="https://github.com/xRahul/GroupingMessages/blob/81204f8639c9414d068644fd5a97c91c193cfc32/docs/ARCHITECTURE.md">docs/ARCHITECTURE.md</a>)</li>
+<a href="https://github.com/xRahul/GroupingMessages/blob/d9edee6afaf48f20052da5c74bccef1d524b3063/docs/ARCHITECTURE.md">docs/ARCHITECTURE.md</a>)</li>
 <li>User-defined categories with colors; Unknown fallback for unclassified messages</li>
 <li>Training: move a message to the right category and similar future messages follow;<br>
 re-training can propagate a correction to already-stored similar messages</li>
@@ -114,37 +111,39 @@ Levenshtein) and threshold in Settings</li>
 passphrase encryption</li>
 <li>Opt-in update check against GitHub releases (the app's only network call)</li>
 </ul>
-<h4>Screenshots</h4>
-<p><a target="_blank" rel="noopener noreferrer" href="https://github.com/xRahul/GroupingMessages/blob/81204f8639c9414d068644fd5a97c91c193cfc32/fastlane/metadata/android/en-US/phoneScreenshots/1.png"><img src="/showcase-assets/grouping-messages/readme-img0.webp" alt="Categories" style="max-width: 100%;"></a></p>
-<p><a target="_blank" rel="noopener noreferrer" href="https://github.com/xRahul/GroupingMessages/blob/81204f8639c9414d068644fd5a97c91c193cfc32/fastlane/metadata/android/en-US/phoneScreenshots/2.png"><img src="https://raw.githubusercontent.com/xRahul/GroupingMessages/81204f8639c9414d068644fd5a97c91c193cfc32/fastlane/metadata/android/en-US/phoneScreenshots/2.png" alt="Messages" style="max-width: 100%;"></a></p>
-<p><a target="_blank" rel="noopener noreferrer" href="https://github.com/xRahul/GroupingMessages/blob/81204f8639c9414d068644fd5a97c91c193cfc32/fastlane/metadata/android/en-US/phoneScreenshots/3.png"><img src="https://raw.githubusercontent.com/xRahul/GroupingMessages/81204f8639c9414d068644fd5a97c91c193cfc32/fastlane/metadata/android/en-US/phoneScreenshots/3.png" alt="Settings" style="max-width: 100%;"></a></p>
-<h4>Building</h4>
+<h5>Screenshots</h5>
+<p><a target="_blank" rel="noopener noreferrer" href="https://github.com/xRahul/GroupingMessages/blob/d9edee6afaf48f20052da5c74bccef1d524b3063/fastlane/metadata/android/en-US/phoneScreenshots/1.png"><img src="/showcase-assets/grouping-messages/readme-img0.webp" alt="Categories" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://github.com/xRahul/GroupingMessages/blob/d9edee6afaf48f20052da5c74bccef1d524b3063/fastlane/metadata/android/en-US/phoneScreenshots/2.png"><img src="https://raw.githubusercontent.com/xRahul/GroupingMessages/d9edee6afaf48f20052da5c74bccef1d524b3063/fastlane/metadata/android/en-US/phoneScreenshots/2.png" alt="Messages" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://github.com/xRahul/GroupingMessages/blob/d9edee6afaf48f20052da5c74bccef1d524b3063/fastlane/metadata/android/en-US/phoneScreenshots/3.png"><img src="https://raw.githubusercontent.com/xRahul/GroupingMessages/d9edee6afaf48f20052da5c74bccef1d524b3063/fastlane/metadata/android/en-US/phoneScreenshots/3.png" alt="Settings" style="max-width: 100%;"></a></p>
+<h5>Building</h5>
 <p>This section is the sole build-command owner; other docs link here.</p>
 <p>Requirements:</p>
 <ul>
 <li>JDK 21 (Temurin recommended)</li>
 <li>Android SDK with platform 36 (Gradle downloads the rest via the wrapper)</li>
 </ul>
-<div class="highlight highlight-source-shell"><pre class="notranslate">./gradlew assembleDebug        <span class="pl-c"><span class="pl-c">#</span> debug APK</span>
-./gradlew lintDebug            <span class="pl-c"><span class="pl-c">#</span> Android lint</span>
-./gradlew testDebugUnitTest    <span class="pl-c"><span class="pl-c">#</span> JVM unit tests (Robolectric)</span>
-./gradlew connectedDebugAndroidTest  <span class="pl-c"><span class="pl-c">#</span> instrumented tests (device/emulator required)</span></pre></div>
-<h4>Releasing</h4>
+<pre lang="bash" class="notranslate"><code class="notranslate">./gradlew assembleDebug        # debug APK
+./gradlew lintDebug            # Android lint
+./gradlew testDebugUnitTest    # JVM unit tests (Robolectric)
+./gradlew connectedDebugAndroidTest  # instrumented tests (device/emulator required)
+</code></pre>
+<h5>Releasing</h5>
 <p>A release is built from an existing annotated tag <code class="notranslate">vX.Y.Z</code>. The tag is the only source<br>
-of truth; the version formula is owned by <a href="https://github.com/xRahul/GroupingMessages/blob/81204f8639c9414d068644fd5a97c91c193cfc32/docs/TD.md#td7-versioning">TD7</a><br>
+of truth; the version formula is owned by <a href="https://github.com/xRahul/GroupingMessages/blob/d9edee6afaf48f20052da5c74bccef1d524b3063/docs/TD.md#td7-versioning">TD7</a><br>
 and is not restated here.</p>
-<div class="highlight highlight-source-shell"><pre class="notranslate">git tag -a v1.7.0 -m <span class="pl-s"><span class="pl-pds">"</span>Grouping Messages 1.7.0<span class="pl-pds">"</span></span>
-git push origin v1.7.0</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate">git tag -a v1.7.0 -m "Grouping Messages 1.7.0"
+git push origin v1.7.0
+</code></pre>
 <p>You can also run <strong>Release -&gt; Run workflow</strong> and pick <code class="notranslate">patch</code>, <code class="notranslate">minor</code>, or <code class="notranslate">major</code>.<br>
 That bumps the version, updates the F-Droid recipe, commits, tags, and builds.</p>
 <p>The release workflow runs unit tests and lint, builds the unsigned APK twice to confirm<br>
 the output is reproducible, signs it from the repository secrets, verifies the<br>
 signature and manifest, and uploads the signed release APK and its checksum to the<br>
 GitHub release. No debug APK is attached to a release. See<br>
-<a href="https://github.com/xRahul/GroupingMessages/blob/81204f8639c9414d068644fd5a97c91c193cfc32/docs/RELEASING.md">docs/RELEASING.md</a> and <a href="https://github.com/xRahul/GroupingMessages/blob/81204f8639c9414d068644fd5a97c91c193cfc32/docs/TD.md#td6-cicd-and-workflows">TD6</a>.</p>
-<h4>Store distribution</h4>
+<a href="https://github.com/xRahul/GroupingMessages/blob/d9edee6afaf48f20052da5c74bccef1d524b3063/docs/RELEASING.md">docs/RELEASING.md</a> and <a href="https://github.com/xRahul/GroupingMessages/blob/d9edee6afaf48f20052da5c74bccef1d524b3063/docs/TD.md#td6-cicd-and-workflows">TD6</a>.</p>
+<h5>Store distribution</h5>
 <ul>
-<li><strong>F-Droid:</strong> metadata is in <a href="https://github.com/xRahul/GroupingMessages/blob/81204f8639c9414d068644fd5a97c91c193cfc32/metadata/in.rahulja.groupingmessages.yml"><code class="notranslate">metadata/in.rahulja.groupingmessages.yml</code></a>.<br>
+<li><strong>F-Droid:</strong> metadata is in <a href="https://github.com/xRahul/GroupingMessages/blob/d9edee6afaf48f20052da5c74bccef1d524b3063/metadata/in.rahulja.groupingmessages.yml"><code class="notranslate">metadata/in.rahulja.groupingmessages.yml</code></a>.<br>
 F-Droid builds from the same tagged source.</li>
 <li><strong>IzzyOnDroid:</strong> uses the signed APK attached to the GitHub release.</li>
 <li><strong>Google Play:</strong> not targeted. Play restricts SMS permissions to default handlers or<br>
@@ -152,7 +151,7 @@ approved exceptions; this app is read-only and is not a default SMS handler.</li
 </ul>
 <p>Fastlane metadata lives in <code class="notranslate">fastlane/metadata/android/en-US/</code> and is validated by the<br>
 store workflow.</p>
-<h4>Permissions rationale</h4>
+<h5>Permissions rationale</h5>
 <markdown-accessiblity-table><table role="table">
 <thead>
 <tr>
@@ -175,7 +174,7 @@ store workflow.</p>
 </tr>
 </tbody>
 </table></markdown-accessiblity-table>
-<h4>Privacy</h4>
+<h5>Privacy</h5>
 <ul>
 <li>All SMS reading, cleaning, training, and categorization runs entirely on-device.</li>
 <li>Message content never leaves your phone. There is no analytics, no crash reporting,<br>
@@ -186,7 +185,7 @@ when enabled, it fetches the GitHub release redirect and sends no message data.<
 exclude cloud backup and device transfer).</li>
 <li>SMS content is never written to logcat.</li>
 </ul>
-<h4>Backup &amp; export</h4>
+<h5>Backup &amp; export</h5>
 <p>Settings exports a consistent copy of the SQLite database to a destination you choose in<br>
 the system file picker. A plaintext backup contains every stored SMS, sender address and<br>
 category; set a passphrase on the export screen to write the encrypted container<br>
@@ -194,14 +193,14 @@ instead, and expect an explicit confirmation before importing a plaintext backup
 Contact names are resolved at runtime and are not stored in the<br>
 database. Import validates the candidate on a scratch copy before replacing the live<br>
 database; an encrypted backup prompts for its passphrase. See<br>
-<a href="https://github.com/xRahul/GroupingMessages/blob/81204f8639c9414d068644fd5a97c91c193cfc32/docs/ARCHITECTURE.md#backup-format">docs/ARCHITECTURE.md</a> for the format and<br>
-<a href="https://github.com/xRahul/GroupingMessages/blob/81204f8639c9414d068644fd5a97c91c193cfc32/docs/TD.md#td5-backup-and-restore">TD5</a> for the import sequence.</p>
-<h4>License</h4>
-<p><a href="https://github.com/xRahul/GroupingMessages/blob/81204f8639c9414d068644fd5a97c91c193cfc32/LICENSE">Apache License 2.0</a></p></div></details>
+<a href="https://github.com/xRahul/GroupingMessages/blob/d9edee6afaf48f20052da5c74bccef1d524b3063/docs/ARCHITECTURE.md#backup-format">docs/ARCHITECTURE.md</a> for the format and<br>
+<a href="https://github.com/xRahul/GroupingMessages/blob/d9edee6afaf48f20052da5c74bccef1d524b3063/docs/TD.md#td5-backup-and-restore">TD5</a> for the import sequence.</p>
+<h5>License</h5>
+<p><a href="https://github.com/xRahul/GroupingMessages/blob/d9edee6afaf48f20052da5c74bccef1d524b3063/LICENSE">Apache License 2.0</a></p></div></details>
       <nav class="more-projects" aria-label="More projects">
         <h2>More projects</h2>
         <ul>
-          <li><a href="/projects/vision202020/">Vision 20-20-20</a></li><li><a href="/projects/pi-setup/">Raspberry Pi Home Lab</a></li><li><a href="/projects/programming-quiz-system/">Programming Quiz System</a></li>
+          <li><a href="/projects/notify-availability/">NotifyAvailability</a><span>Get notified when a webpage changes — text found, or text gone.</span></li><li><a href="/projects/vision202020/">Vision 20-20-20</a><span>Prevent digital eye strain with the science-backed 20-20-20 rule. 100% offline.</span></li><li><a href="/projects/material-hn/">Material HN</a><span>Hacker News reader with offline sync, reader mode and ad-blocking</span></li><li><a href="/projects/pi-setup/">Raspberry Pi Home Lab</a><span>57 self-hosted services on one Pi 5 — private, hardened, always-on.</span></li><li><a href="/projects/programming-quiz-system/">Programming Quiz System</a><span>Timed programming quizzes in plain PHP — modernized, hardened, still small.</span></li>
         </ul>
       </nav>
     </main>
