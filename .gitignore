@@ -33,3 +33,6 @@ public/sitemap.xml
 public/_redirects
 public/showcase-assets/
 showcase-report.md
+
+# Local tooling
+.deja/

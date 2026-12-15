@@ -8,12 +8,12 @@ import { fileURLToPath } from 'node:url';
 
 export const OWNER = 'xRahul';
 export const SHOW = [
-  'NotifyAvailability',
-  'GroupingMessages',
   'vision202020',
   'materialisheep',
   'Pi-setup',
   'Programming-Quiz-System',
+  'GroupingMessages',
+  'NotifyAvailability',
 ];
 export const RESERVE = ['Pi-optimize'];
 export const EXCLUDE = new Set([
