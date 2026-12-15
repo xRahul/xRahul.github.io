@@ -11,7 +11,7 @@ test('has opengraph and twitter meta tags', async ({ page }) => {
     ),
     expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
       'content',
-      'https://rahulja.in/assets/images/rahul-jain.jpg'
+      'https://rahulja.in/assets/images/og-home.jpg'
     ),
     expect(page.locator('meta[property="og:url"]')).toHaveAttribute(
       'content',
@@ -51,7 +51,7 @@ test('has opengraph and twitter meta tags', async ({ page }) => {
     ),
     expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute(
       'content',
-      'https://rahulja.in/assets/images/rahul-jain.jpg'
+      'https://rahulja.in/assets/images/og-home.jpg'
     ),
   ]);
 });

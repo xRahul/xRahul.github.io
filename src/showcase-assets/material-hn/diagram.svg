@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" role="img" aria-labelledby="diag-title diag-desc" class="arch-diagram">
+  <title id="diag-title">Material HN article flow</title>
+  <desc id="diag-desc">Tapping a story branches by type: HN text renders locally; web links load with JavaScript off and pass through a readability extractor. Either path reaches the article view and is cached for offline reading.</desc>
+  <style>
+    .t { font: 600 19px Georgia, 'Times New Roman', serif; fill: currentColor; }
+    .s { font: 14px Arial, Helvetica, sans-serif; fill: currentColor; opacity: 0.72; }
+    rect { fill: none; stroke: currentColor; stroke-opacity: 0.45; stroke-width: 1.5; }
+    .edge { fill: none; stroke: currentColor; stroke-opacity: 0.7; stroke-width: 1.6; marker-end: url(#arrow); }
+    .edge-both { fill: none; stroke: currentColor; stroke-opacity: 0.7; stroke-width: 1.6; marker-start: url(#arrow-start); marker-end: url(#arrow); }
+    .lbl { font: 13px Arial, Helvetica, sans-serif; fill: currentColor; opacity: 0.65; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="currentColor"/></marker>
+    <marker id="arrow-start" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0 0 5 10 10z" fill="currentColor"/></marker>
+  </defs>
+  <g>
+    <rect x="30" y="45" width="200" height="64" rx="14"/>
+    <text x="130.0" y="83" text-anchor="middle" class="t">Tap a story</text>
+  </g>
+  <g>
+    <rect x="300" y="45" width="200" height="64" rx="14"/>
+    <text x="400.0" y="83" text-anchor="middle" class="t">Story type?</text>
+  </g>
+  <g>
+    <rect x="570" y="45" width="200" height="64" rx="14"/>
+    <text x="670.0" y="75" text-anchor="middle" class="t">HN text</text>
+    <text x="670.0" y="97" text-anchor="middle" class="s">render locally</text>
+  </g>
+  <g>
+    <rect x="570" y="170" width="200" height="64" rx="14"/>
+    <text x="670.0" y="200" text-anchor="middle" class="t">Web page</text>
+    <text x="670.0" y="222" text-anchor="middle" class="s">JS off + readability</text>
+  </g>
+  <g>
+    <rect x="300" y="290" width="200" height="64" rx="14"/>
+    <text x="400.0" y="328" text-anchor="middle" class="t">Article view</text>
+  </g>
+  <g>
+    <rect x="570" y="290" width="200" height="64" rx="14"/>
+    <text x="670.0" y="320" text-anchor="middle" class="t">Room cache</text>
+    <text x="670.0" y="342" text-anchor="middle" class="s">available offline</text>
+  </g>
+  <path class="edge" d="M230 77 H295"/>
+  <path class="edge" d="M500 77 H565"/>
+  <text class="lbl" x="510" y="68">HN text</text>
+  <path class="edge" d="M400 109 V165 H565"/>
+  <text class="lbl" x="418" y="160">web link</text>
+  <path class="edge" d="M670 109 V165"/>
+  <path class="edge" d="M670 234 V285"/>
+  <path class="edge" d="M570 215 H400 V285"/>
+  <path class="edge" d="M500 322 H565"/>
+
+</svg>

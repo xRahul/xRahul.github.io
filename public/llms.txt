@@ -1,0 +1,17 @@
+# Rahul Jain
+
+> Software engineer building Android apps, backend systems, and a Raspberry Pi home lab.
+
+## Pages
+- [Home](https://rahulja.in/): About Rahul Jain.
+- [Projects](https://rahulja.in/projects/): Open-source projects showcase.
+- [NotifyAvailability](https://rahulja.in/projects/notify-availability/): Android app that watches webpages for text changes and sends local notifications.
+- [Grouping Messages](https://rahulja.in/projects/grouping-messages/): Offline Android SMS categorizer with an on-device classifier.
+- [Vision 20-20-20](https://rahulja.in/projects/vision202020/): Offline Android eye-rest timer implementing the 20-20-20 rule.
+- [Material HN](https://rahulja.in/projects/material-hn/): Material-style Hacker News reader for Android with offline sync and reader mode.
+- [Raspberry Pi Home Lab](https://rahulja.in/projects/pi-setup/): Docker Compose home lab with Tailscale, Caddy, Pi-hole and scale-to-zero.
+- [Programming Quiz System](https://rahulja.in/projects/programming-quiz-system/): Self-hosted timed programming quiz app in PHP and MariaDB.
+
+## Links
+- GitHub: https://github.com/xRahul
+- LinkedIn: https://www.linkedin.com/in/xrahuljain/

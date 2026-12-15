@@ -6,32 +6,32 @@
     <meta
       name="theme-color"
       media="(prefers-color-scheme: light)"
-      content="#ffffff"
+      content="#fbfaf7"
     />
     <meta
       name="theme-color"
       media="(prefers-color-scheme: dark)"
-      content="#111111"
+      content="#0f0f0e"
     />
-    <title>{{SHORT_TITLE}} — Rahul Jain</title>
+    <title>{{SEO_TITLE}}</title>
     <meta name="description" content="{{DESCRIPTION}}" />
+    <meta name="author" content="Rahul Jain" />
     <link rel="canonical" href="{{CANONICAL}}" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="{{SHORT_TITLE}} — Rahul Jain" />
+    <meta property="og:site_name" content="Rahul Jain" />
+    <meta property="og:title" content="{{SEO_TITLE}}" />
     <meta property="og:description" content="{{DESCRIPTION}}" />
     <meta property="og:url" content="{{CANONICAL}}" />
-    <meta
-      property="og:image"
-      content="https://rahulja.in/assets/images/rahul-jain.jpg"
-    />
-    <meta property="og:image:alt" content="Rahul Jain" />
+    <meta property="og:image" content="{{OG_IMAGE}}" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:alt" content="{{OG_IMAGE_ALT}}" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="{{SHORT_TITLE}} — Rahul Jain" />
+    <meta name="twitter:title" content="{{SEO_TITLE}}" />
     <meta name="twitter:description" content="{{DESCRIPTION}}" />
-    <meta
-      name="twitter:image"
-      content="https://rahulja.in/assets/images/rahul-jain.jpg"
-    />
+    <meta name="twitter:image" content="{{OG_IMAGE}}" />
+    <meta name="twitter:image:alt" content="{{OG_IMAGE_ALT}}" />
     <link rel="icon" type="image/svg+xml" href="/assets/favicons/favicon.svg" />
     <link rel="shortcut icon" href="/assets/favicons/favicon.ico" />
     <link rel="apple-touch-icon" href="/assets/favicons/apple-touch-icon.png" />
@@ -43,17 +43,23 @@
       type="font/woff2"
       crossorigin
     />
+    <link
+      rel="preload"
+      href="/assets/fonts/Inter-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link rel="stylesheet" href="/src/style.css" />
-    <script type="application/ld+json">
-      {{JSONLD}}
-    </script>
+    {{JSONLD}}
   </head>
-  <body>
+  <body class="detail">
     <header class="site-head">
       <a class="site-name" href="/">Rahul Jain</a>
       <a class="back-link" href="/projects/">← All projects</a>
     </header>
     <main class="project-page">
+      <p class="eyebrow">{{EYEBROW}}</p>
       <h1>{{TITLE_HTML}}</h1>
       <p class="lede">{{TAGLINE}}</p>
       <p class="project-meta">{{META_LINE}}</p>
@@ -61,6 +67,7 @@
       {{HERO}}
       <h2>What it does</h2>
       <p>{{SUMMARY}}</p>
+      {{PROBLEM_BLOCK}}
       <ul class="features">
         {{FEATURES}}
       </ul>
@@ -73,7 +80,7 @@
         <p class="stack-line"><strong>Stack:</strong> {{STACK_LINE}}</p>
         {{DECISIONS_BLOCK}}
       </details>
-      {{README_BLOCK}}
+      {{FAQ_BLOCK}} {{README_BLOCK}}
       <nav class="more-projects" aria-label="More projects">
         <h2>More projects</h2>
         <ul>
@@ -81,5 +88,12 @@
         </ul>
       </nav>
     </main>
+    <footer class="site-foot site-foot--text">
+      <span>
+        <a href="https://www.linkedin.com/in/xrahuljain/" rel="me">LinkedIn</a>
+        <a href="https://github.com/xRahul" rel="me">GitHub</a>
+      </span>
+      <small>© Rahul Jain</small>
+    </footer>
   </body>
 </html>
