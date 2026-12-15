@@ -447,8 +447,10 @@ function buildCardsHtml(shown) {
       const meta = (e.stack ?? []).join(' \u00b7 ');
       const eager =
         i === 0 ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"';
+      const heroRatio =
+        e.heroWidth && e.heroHeight ? e.heroWidth / e.heroHeight : 1;
       const media =
-        e.kind === 'android-app'
+        e.heroFile && heroRatio < 0.8
           ? `<div class="card-media card-media--portrait"><img src="/showcase-assets/${e.slug}/hero.webp" alt="" width="${e.heroWidth}" height="${e.heroHeight}" ${eager} decoding="async"></div>`
           : e.heroFile
             ? `<div class="card-media card-media--contain"><img src="/showcase-assets/${e.slug}/${e.heroFile}" alt="" width="${e.heroWidth ?? 720}" height="${e.heroHeight ?? 480}" ${eager} decoding="async"></div>`
