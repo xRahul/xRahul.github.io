@@ -1,6 +1,6 @@
-<h3>Programming Quiz System</h3>
+
 <p><a href="https://github.com/xRahul/Programming-Quiz-System/actions/workflows/ci.yml"><img src="https://github.com/xRahul/Programming-Quiz-System/actions/workflows/ci.yml/badge.svg" alt="CI" style="max-width: 100%;"></a><br>
-<a href="https://github.com/xRahul/Programming-Quiz-System/blob/4742bbd5c6af8d6ba6ee656c1dbd79a59fafe2b4/LICENSE"><img src="https://camo.githubusercontent.com/0da8e64382f51f8ef270d7b28321ef934ea8f642e18e0370920945d33368646e/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f4c6963656e73652d47504c76332d626c75652e737667" alt="License: GPL v3" data-canonical-src="https://img.shields.io/badge/License-GPLv3-blue.svg" style="max-width: 100%;"></a></p>
+<a href="https://github.com/xRahul/Programming-Quiz-System/blob/adc278b8fdfc5f588afc854dd65a7253611b5eee/LICENSE"><img src="https://camo.githubusercontent.com/0da8e64382f51f8ef270d7b28321ef934ea8f642e18e0370920945d33368646e/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f4c6963656e73652d47504c76332d626c75652e737667" alt="License: GPL v3" data-canonical-src="https://img.shields.io/badge/License-GPLv3-blue.svg" style="max-width: 100%;"></a></p>
 <p>A small timed programming-quiz app in plain PHP, originally written in 2014 and<br>
 now maintained on a modernized stack: PHPUnit test suite, prepared statements<br>
 everywhere, CSRF tokens, schema migrations, and a hardened session layer.<br>
@@ -8,7 +8,7 @@ The legacy XAMPP-era codebase is preserved under <code class="notranslate">docs/
 <pre class="notranslate"><code class="notranslate">Short Programming Quiz Framework
 Copyright (C) 2014  Rahul Jain
 </code></pre>
-<h4>Quickstart (2 minutes)</h4>
+<h5>Quickstart (2 minutes)</h5>
 <p>Prereqs: PHP 8.3 CLI (+ <code class="notranslate">pdo_mysql</code>, <code class="notranslate">mbstring</code>, <code class="notranslate">xml</code>, <code class="notranslate">curl</code>), MariaDB/MySQL,<br>
 Composer.</p>
 <div class="highlight highlight-source-shell"><pre class="notranslate">git clone https://github.com/xRahul/Programming-Quiz-System.git
@@ -28,7 +28,7 @@ php -S localhost:8080
 complete native-Ubuntu toolchain install (including creating the <code class="notranslate">quiz</code> MySQL<br>
 user). The default admin after <em>Reset All Tables</em> is <code class="notranslate">admin</code> / <code class="notranslate">12345</code> — change<br>
 it immediately outside throwaway environments.</p>
-<h4>Features</h4>
+<h5>Features</h5>
 <p>All legacy behavior is preserved (bug-for-bug repairs included); the v1 column<br>
 lists what this revitalization added.</p>
 <markdown-accessiblity-table><table role="table">
@@ -81,7 +81,7 @@ lists what this revitalization added.</p>
 <a href="https://prismjs.com/" rel="nofollow">Prism 1.29</a> for syntax-highlighted output<br>
 (pinned copies under <code class="notranslate">assets/vendor/</code>, replacing the original<br>
 SyntaxHighlighter setup).</p>
-<h4>Security model</h4>
+<h5>Security model</h5>
 <ul>
 <li><strong>Authentication</strong> — every privileged page calls <code class="notranslate">require_admin()</code>; every<br>
 state-changing POST verifies a CSRF token (<code class="notranslate">csrf_verify()</code>), with one<br>
@@ -100,8 +100,8 @@ schema evolution via ordered migrations in <code class="notranslate">database/mi
 <li><strong>Audit</strong> — destructive admin actions append actor/action/detail rows to<br>
 <code class="notranslate">audit_log</code>; a viewer panel renders them escaped.</li>
 </ul>
-<p>Vulnerability reports: see <a href="https://github.com/xRahul/Programming-Quiz-System/blob/4742bbd5c6af8d6ba6ee656c1dbd79a59fafe2b4/SECURITY.md">SECURITY.md</a>.</p>
-<h4>Configuration</h4>
+<p>Vulnerability reports: see <a href="https://github.com/xRahul/Programming-Quiz-System/blob/adc278b8fdfc5f588afc854dd65a7253611b5eee/SECURITY.md">SECURITY.md</a>.</p>
+<h5>Configuration</h5>
 <p>All runtime configuration is read from the environment (<code class="notranslate">getenv()</code>); there are<br>
 no credential defaults committed to this repository. Copy<br>
 <code class="notranslate">.env.example</code> and export the values before running the server or tests.</p>
@@ -146,12 +146,12 @@ fresh clone runs <code class="notranslate">vendor/bin/phpunit</code> green befor
 <p>Branding strings (<code class="notranslate">SITE_NAME</code>, <code class="notranslate">SITE_LOGO</code>, <code class="notranslate">FOOTER_HTML</code>) are PHP constants<br>
 in <code class="notranslate">quiz_system_git/lib/config.php</code> — edit the file to rebrand; they are not<br>
 environment-driven.</p>
-<h4>Running the tests</h4>
+<h5>Running the tests</h5>
 <div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c1">cd</span> quiz_system_git
 composer install
 <span class="pl-k">export</span> DB_USER=quiz DB_PASS=<span class="pl-s"><span class="pl-pds">'</span>your-password<span class="pl-pds">'</span></span>   <span class="pl-c"><span class="pl-c">#</span> or let live-DB tests skip</span>
 vendor/bin/phpunit                            <span class="pl-c"><span class="pl-c">#</span> ~1-2 min typical (longer on first run: scratch DBs are provisioned fresh); needs local MariaDB</span></pre></div>
-<h4>Upgrading from the legacy dataset</h4>
+<h5>Upgrading from the legacy dataset</h5>
 <p>If your installation still runs the original <code class="notranslate">database/debug.sql</code> dump:</p>
 <blockquote>
 <p><code class="notranslate">migrate.sh</code> reads the same <code class="notranslate">DB_HOST</code> / <code class="notranslate">DB_NAME</code> / <code class="notranslate">DB_USER</code> / <code class="notranslate">DB_PASS</code><br>
@@ -168,7 +168,7 @@ indexes/FKs, decodes stored entities, drops denormalized columns).</li>
 <li>Load the matching seed baseline if you want demo content:<br>
 <code class="notranslate">mysql debug &lt; database/debug-v2.sql</code>.</li>
 </ol>
-<h4>Question-bank JSON format</h4>
+<h5>Question-bank JSON format</h5>
 <p>Admin-only round-trip format used by <em>Export questions</em> (<code class="notranslate">export_questions.php</code>)<br>
 and <em>Import questions</em> (<code class="notranslate">import_questions.php</code>, multipart field <code class="notranslate">jsonfile</code>,<br>
 ≤2 MB):</p>
@@ -203,22 +203,22 @@ answer per question may be <code class="notranslate">correct: true</code>.</li>
 <li>Imports are transactional: any validation failure answers HTTP 422 with a<br>
 JSON error body and writes zero rows; successful imports are audit-logged.</li>
 </ul>
-<h4>Screenshots</h4>
+<h5>Screenshots</h5>
 <p>QA captures from the parity/security passes live in <code class="notranslate">docs/qa/</code>:</p>
-<p><a target="_blank" rel="noopener noreferrer" href="https://github.com/xRahul/Programming-Quiz-System/blob/4742bbd5c6af8d6ba6ee656c1dbd79a59fafe2b4/docs/qa/phase6a-admin-editor-after-swap.png"><img src="/showcase-assets/programming-quiz-system/readme-img0.webp" alt="Admin question list before/after Prism swap" style="max-width: 100%;"></a><br>
-<a target="_blank" rel="noopener noreferrer" href="https://github.com/xRahul/Programming-Quiz-System/blob/4742bbd5c6af8d6ba6ee656c1dbd79a59fafe2b4/docs/qa/phase6a-quiz-after-swap.png"><img src="/showcase-assets/programming-quiz-system/readme-img1.webp" alt="Quiz page after Prism swap" style="max-width: 100%;"></a></p>
-<h4>Project docs</h4>
+<p><a target="_blank" rel="noopener noreferrer" href="https://github.com/xRahul/Programming-Quiz-System/blob/adc278b8fdfc5f588afc854dd65a7253611b5eee/docs/qa/phase6a-admin-editor-after-swap.png"><img src="/showcase-assets/programming-quiz-system/readme-img0.webp" alt="Admin question list before/after Prism swap" style="max-width: 100%;"></a><br>
+<a target="_blank" rel="noopener noreferrer" href="https://github.com/xRahul/Programming-Quiz-System/blob/adc278b8fdfc5f588afc854dd65a7253611b5eee/docs/qa/phase6a-quiz-after-swap.png"><img src="/showcase-assets/programming-quiz-system/readme-img1.webp" alt="Quiz page after Prism swap" style="max-width: 100%;"></a></p>
+<h5>Project docs</h5>
 <ul>
-<li><a href="https://github.com/xRahul/Programming-Quiz-System/blob/4742bbd5c6af8d6ba6ee656c1dbd79a59fafe2b4/SECURITY.md">SECURITY.md</a> — supported versions, private reporting</li>
-<li><a href="https://github.com/xRahul/Programming-Quiz-System/blob/4742bbd5c6af8d6ba6ee656c1dbd79a59fafe2b4/CONTRIBUTING.md">CONTRIBUTING.md</a> — dev setup, branch flow, releases</li>
-<li><a href="https://github.com/xRahul/Programming-Quiz-System/blob/4742bbd5c6af8d6ba6ee656c1dbd79a59fafe2b4/CHANGELOG.md">CHANGELOG.md</a> — notable changes (Keep a Changelog)</li>
-<li><a href="https://github.com/xRahul/Programming-Quiz-System/blob/4742bbd5c6af8d6ba6ee656c1dbd79a59fafe2b4/setup-remove.md">setup-remove.md</a> — native Ubuntu toolchain setup/teardown</li>
-<li><a href="https://github.com/xRahul/Programming-Quiz-System/blob/4742bbd5c6af8d6ba6ee656c1dbd79a59fafe2b4/docs/history/v0-readme.md">docs/history/v0-readme.md</a> — the original 2014<br>
+<li><a href="https://github.com/xRahul/Programming-Quiz-System/blob/adc278b8fdfc5f588afc854dd65a7253611b5eee/SECURITY.md">SECURITY.md</a> — supported versions, private reporting</li>
+<li><a href="https://github.com/xRahul/Programming-Quiz-System/blob/adc278b8fdfc5f588afc854dd65a7253611b5eee/CONTRIBUTING.md">CONTRIBUTING.md</a> — dev setup, branch flow, releases</li>
+<li><a href="https://github.com/xRahul/Programming-Quiz-System/blob/adc278b8fdfc5f588afc854dd65a7253611b5eee/CHANGELOG.md">CHANGELOG.md</a> — notable changes (Keep a Changelog)</li>
+<li><a href="https://github.com/xRahul/Programming-Quiz-System/blob/adc278b8fdfc5f588afc854dd65a7253611b5eee/setup-remove.md">setup-remove.md</a> — native Ubuntu toolchain setup/teardown</li>
+<li><a href="https://github.com/xRahul/Programming-Quiz-System/blob/adc278b8fdfc5f588afc854dd65a7253611b5eee/docs/history/v0-readme.md">docs/history/v0-readme.md</a> — the original 2014<br>
 readme (historical reference)</li>
 </ul>
-<h4>License</h4>
+<h5>License</h5>
 <p>This program is free software: you can redistribute it and/or modify it under<br>
 the terms of the GNU General Public License as published by the Free Software<br>
 Foundation, either version 3 of the License, or (at your option) any later<br>
-version. See <a href="https://github.com/xRahul/Programming-Quiz-System/blob/4742bbd5c6af8d6ba6ee656c1dbd79a59fafe2b4/quiz_system_git/gnu_gpl.txt">gnu_gpl.txt</a>.</p>
+version. See <a href="https://github.com/xRahul/Programming-Quiz-System/blob/adc278b8fdfc5f588afc854dd65a7253611b5eee/quiz_system_git/gnu_gpl.txt">gnu_gpl.txt</a>.</p>
 <p>Coded &amp; tested since 2014 by Rahul Jain.</p>

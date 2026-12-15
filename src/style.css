@@ -19,12 +19,11 @@
     'Cormorant Garamond', 'Book Antiqua', 'Palatino Linotype', Palatino, serif;
   font-size: clamp(2rem, 13vw, 4rem);
   white-space: nowrap;
-  margin-top: auto;
-  margin-bottom: auto;
+  margin: 0;
 }
 
 .subnote {
-  margin-top: 2em;
+  margin-top: 1.75rem;
   font-family: 'Palatino Linotype', Palatino, serif;
   font-size: 75%;
 }
@@ -60,8 +59,8 @@ a:focus-visible {
 }
 
 svg {
-  height: 2em;
-  margin: 1em;
+  height: 1.25em;
+  margin: 0 0.35em;
   fill: currentColor;
 }
 
@@ -70,6 +69,7 @@ body {
   min-height: 100dvh;
   margin: 0;
   color: #111111;
+  font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, serif;
 }
 
 body,
@@ -115,8 +115,38 @@ body,
 }
 
 .byline {
-  margin: 0.5em 0 0;
-  opacity: 0.75;
+  margin: 1rem 0 0;
+  font-size: 1.125rem;
+  line-height: 1.55;
+  opacity: 0.85;
+  max-width: 36rem;
+  text-align: center;
+}
+
+.hero {
+  min-height: 92dvh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  box-sizing: border-box;
+}
+
+.site-foot {
+  border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  padding: 1.75rem 1rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.site-foot svg {
+  height: 1.25em;
 }
 
 /* Projects section (home) */
@@ -131,25 +161,28 @@ body,
 
 .projects {
   width: min(1100px, 100%);
-  padding: 3em 1em 4em;
+  padding: 4.5rem 1rem 5rem;
   box-sizing: border-box;
 }
 
 .projects h2 {
   font-family: 'Cormorant Garamond', 'Book Antiqua', Palatino, serif;
   font-size: clamp(1.75rem, 6vw, 2.5rem);
-  text-align: center;
-  margin: 0 0 1em;
+  text-align: left;
+  margin: 0 0 1.75rem;
 }
 
 .cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 340px));
+  justify-content: center;
   gap: 1.25em;
 }
 
 .card {
   position: relative;
+  display: flex;
+  flex-direction: column;
   border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
   border-radius: 12px;
   padding: 1em;
@@ -173,7 +206,9 @@ body,
 }
 
 .card-media {
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 10;
+  background: color-mix(in srgb, currentColor 7%, transparent);
+  border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
   overflow: hidden;
   border-radius: 8px;
   margin-bottom: 0.75em;
@@ -183,11 +218,13 @@ body,
 }
 
 .card-media--portrait {
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 4 / 5;
 }
 
 .card-media--contain img {
   object-fit: contain;
+  padding: 0.75rem;
+  box-sizing: border-box;
 }
 
 .card-media img {
@@ -204,10 +241,11 @@ body,
 
 .card-tagline {
   margin: 0.4em 0;
+  line-height: 1.5;
 }
 
 .card-meta {
-  margin: 0;
+  margin-top: auto;
   font-size: 0.85em;
   opacity: 0.75;
 }
@@ -348,4 +386,122 @@ body,
   display: flex;
   flex-wrap: wrap;
   gap: 0.5em 1.25em;
+}
+
+/* Detail page v2: orientation-aware media, Canvas surfaces */
+.project-page h1 {
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+}
+
+.project-page figure img {
+  border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+  border-radius: 16px;
+}
+
+.project-page figure.project-hero--portrait img {
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.project-hero--wide,
+.diagram--wide {
+  width: min(1120px, calc(100vw - 2em));
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.diagram-scroll {
+  overflow-x: auto;
+}
+
+.diagram-scroll img {
+  min-width: min(560px, 100%);
+  max-width: none;
+}
+
+.diagram {
+  background: Canvas;
+  color: CanvasText;
+}
+
+.readme {
+  background: Canvas;
+  color: CanvasText;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.readme th,
+.readme td {
+  border-color: color-mix(in srgb, currentColor 25%, transparent);
+}
+
+.readme-wrap summary,
+.tech-details summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.project-links {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+}
+
+.project-links a {
+  white-space: nowrap;
+  font-size: 0.95rem;
+  padding: 0.3em 0.7em;
+}
+
+.project-links a.chip-text {
+  border: none;
+  padding: 0.3em 0.2em;
+}
+
+.more-projects li {
+  border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+  padding: 0.6em 0;
+}
+
+.more-projects li a {
+  justify-content: flex-start;
+  font-weight: 600;
+}
+
+.more-projects li span {
+  display: block;
+  opacity: 0.75;
+  font-size: 0.9em;
+}
+
+.stack-line {
+  margin-top: 1em;
+}
+
+@media screen and (max-width: 540px) {
+  .readme pre {
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+}
+
+.projects h1 {
+  font-family: 'Cormorant Garamond', 'Book Antiqua', Palatino, serif;
+  font-size: clamp(2rem, 8vw, 3rem);
+  margin: 0 0 0.5rem;
+  text-align: left;
+}
+
+.projects-lede {
+  margin: 0 0 1.75rem;
+  opacity: 0.85;
+}
+
+.card-media--contain img {
+  object-fit: contain;
 }

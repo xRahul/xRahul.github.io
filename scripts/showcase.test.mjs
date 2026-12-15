@@ -134,7 +134,8 @@ test('readme rewrite: demote, blob links, raw imgs, anchors/mailto untouched', (
     locals.push(clean);
     return `/showcase-assets/x/${clean}`;
   }).replaceAll('/REPO/', '/MyRepo/');
-  assert.ok(out.includes('<h3>Title</h3>'));
+  assert.ok(!out.includes('<h3>Title</h3>')); // first heading stripped (dup of page h1)
+  assert.ok(!out.includes('>Title<'));
   assert.ok(
     out.includes('https://github.com/xRahul/MyRepo/blob/abc123/docs/x.md')
   );

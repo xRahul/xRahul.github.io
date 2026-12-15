@@ -17,8 +17,8 @@ test('has main heading', async ({ page }) => {
 test('has social links', async ({ page }) => {
   // Check for social links
   await Promise.all([
-    expect(page.getByLabel('Linkedin')).toBeVisible(),
-    expect(page.getByLabel('Github')).toBeVisible(),
+    expect(page.getByLabel('Linkedin').first()).toBeVisible(),
+    expect(page.getByLabel('Github').first()).toBeVisible(),
   ]);
 });
 
@@ -40,8 +40,8 @@ test('heading and links fit every viewport width', async ({ page }) => {
     await page.setViewportSize(viewport);
     await page.reload();
     await expect(page.locator('h1.title')).toBeVisible();
-    await expect(page.getByLabel('Linkedin')).toBeVisible();
-    await expect(page.getByLabel('Github')).toBeVisible();
+    await expect(page.getByLabel('Linkedin').first()).toBeVisible();
+    await expect(page.getByLabel('Github').first()).toBeVisible();
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth > window.innerWidth + 1
     );
@@ -49,9 +49,15 @@ test('heading and links fit every viewport width', async ({ page }) => {
   }
 });
 
-test('projects section lists cards linking to detail pages', async ({
-  page,
-}) => {
+test('home links to projects page', async ({ page }) => {
+  await expect(page.locator('.projects-cta a')).toHaveAttribute(
+    'href',
+    '/projects/'
+  );
+});
+
+test('projects page lists cards linking to detail pages', async ({ page }) => {
+  await page.goto('/projects/');
   await expect(page.locator('#projects-heading')).toBeVisible();
   const cards = page.locator('.card');
   expect(await cards.count()).toBeGreaterThanOrEqual(1);
@@ -60,6 +66,7 @@ test('projects section lists cards linking to detail pages', async ({
 });
 
 test('project detail page renders with hero image', async ({ page }) => {
+  await page.goto('/projects/');
   const href = await page.locator('.card-link').first().getAttribute('href');
   expect(href).toBeTruthy();
   await page.goto(href as string);
@@ -69,7 +76,7 @@ test('project detail page renders with hero image', async ({ page }) => {
     new RegExp(`${href.replace('/', '\\/')}$`)
   );
   await expect(page.locator('.back-link')).toBeVisible();
-  const hero = page.locator('.hero img');
+  const hero = page.locator('.project-hero img');
   await hero.scrollIntoViewIfNeeded();
   const naturalWidth = await hero.evaluate(
     (img: HTMLImageElement) => img.naturalWidth
@@ -82,6 +89,7 @@ test('project detail page renders with hero image', async ({ page }) => {
 });
 
 test('project detail fits every viewport width', async ({ page }) => {
+  await page.goto('/projects/');
   const href = await page.locator('.card-link').first().getAttribute('href');
   expect(href).toBeTruthy();
   for (const viewport of VIEWPORTS) {

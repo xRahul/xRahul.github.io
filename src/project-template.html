@@ -51,32 +51,29 @@
   <body>
     <header class="site-head">
       <a class="site-name" href="/">Rahul Jain</a>
-      <a class="back-link" href="/#projects">← All projects</a>
+      <a class="back-link" href="/projects/">← All projects</a>
     </header>
     <main class="project-page">
-      <h1>{{TITLE}}</h1>
-      <p class="project-links">{{LINKS_ROW}}</p>
+      <h1>{{TITLE_HTML}}</h1>
       <p class="lede">{{TAGLINE}}</p>
       <p class="project-meta">{{META_LINE}}</p>
+      <p class="project-links">{{LINKS_ROW}}</p>
+      {{HERO}}
       <h2>What it does</h2>
       <p>{{SUMMARY}}</p>
       <ul class="features">
         {{FEATURES}}
       </ul>
-      {{HERO}}
-      <h2 id="architecture">Architecture</h2>
-      <p>{{ARCHITECTURE}}</p>
+      <h2 id="architecture">How it works</h2>
+      <p>{{ARCH_LAY}}</p>
       {{DIAGRAM_BLOCK}}
-      <h3>Stack</h3>
-      <table class="stack-table">
-        <caption>
-          {{TITLE}} stack
-        </caption>
-        <tbody>
-          {{STACK_ROWS}}
-        </tbody>
-      </table>
-      {{DECISIONS_BLOCK}} {{README_BLOCK}}
+      <details class="tech-details">
+        <summary>Technical details</summary>
+        <p>{{ARCHITECTURE}}</p>
+        <p class="stack-line"><strong>Stack:</strong> {{STACK_LINE}}</p>
+        {{DECISIONS_BLOCK}}
+      </details>
+      {{README_BLOCK}}
       <nav class="more-projects" aria-label="More projects">
         <h2>More projects</h2>
         <ul>
