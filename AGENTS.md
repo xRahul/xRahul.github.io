@@ -68,6 +68,9 @@ npx playwright test --project=chromium
 - Keep runtime dependency-free; devDeps are build/test only.
 - `docs/` is local-only documentation (in `.gitignore`): keep it in sync
   locally when code/assets change, but never commit or push it.
+- Deploys: Cloudflare Pages (git `master`, build `npm run build`, output
+  `dist`) is canonical for rahulja.in. `.github/workflows/deploy.yml`
+  (peaceiris → `gh-pages`) is only the xrahul.github.io mirror.
 - Work on a branch, commit per phase, do not push or merge without the
   owner's explicit word.
 - Node version is pinned by `.nvmrc` (20).

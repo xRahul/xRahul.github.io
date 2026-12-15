@@ -22,8 +22,15 @@ jobs:
       - name: Check formatting
         run: npm run lint
 
+      - name: Unit tests (showcase script)
+        run: npm run test:unit
+
       - name: Build
         run: npm run build
+
+      - name: Assert dist size budget (≤800kB)
+        run: |
+          node -e "const fs=require('fs'),path=require('path');let t=0;(function w(d){for(const e of fs.readdirSync(d,{withFileTypes:true})){const p=path.join(d,e.name);if(e.isDirectory())w(p);else t+=fs.statSync(p).size}})('dist');console.log('dist bytes',t);process.exit(t<=800000?0:1)"
 
       - name: Install Playwright Browsers
         run: npx playwright install --with-deps
@@ -31,12 +38,15 @@ jobs:
       - name: Run Playwright tests
         run: npm run test
 
-      - name: Lighthouse (preview build)
+      - name: Lighthouse (preview build, home + project pages)
         run: |
           npm run preview -- --port 4173 &
           for i in $(seq 1 30); do curl -sf http://localhost:4173/ > /dev/null && break; sleep 1; done
-          CHROME_PATH=$(find $HOME/.cache/ms-playwright -name chrome -path '*chrome-linux64*' | head -1) npx -y lighthouse http://localhost:4173/ --output=json --output-path=lighthouse-report.json --only-categories=performance,accessibility,best-practices,seo --chrome-flags='--headless=new --no-sandbox' --quiet
-          python3 -c "import json,sys; d=json.load(open('lighthouse-report.json')); s={k:round((v['score'] or 0),2) for k,v in d['categories'].items()}; print('Lighthouse:', s); sys.exit(0 if all(v>=0.9 for v in s.values()) else 1)"
+          export CHROME_PATH=$(find $HOME/.cache/ms-playwright -name chrome -path '*chrome-linux64*' | head -1)
+          URLS='http://localhost:4173/'
+          for loc in $(grep -o '<loc>[^<]*' public/sitemap.xml | sed 's/<loc>//;s|https://rahulja.in||'); do [ "$loc" = '/' ] && continue; URLS="$URLS http://localhost:4173$loc"; done
+          i=0; for u in $URLS; do i=$((i+1)); npx -y lighthouse "$u" --output=json --output-path=lh-$i.json --only-categories=performance,accessibility,best-practices,seo --chrome-flags='--headless=new --no-sandbox' --quiet; python3 -c "import json,sys; d=json.load(open('lh-$i.json')); s={k:round((v['score'] or 0),2) for k,v in d['categories'].items()}; print('Lighthouse $u:', s); sys.exit(0 if all(v>=0.9 for v in s.values()) else 1)" || exit 1; done
+          cp lh-1.json lighthouse-report.json
           kill %1 || true
 
       - uses: actions/upload-artifact@v4
@@ -46,4 +56,5 @@ jobs:
           path: |
             playwright-report/
             lighthouse-report.json
+            lh-*.json
           retention-days: 30

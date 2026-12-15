@@ -3,29 +3,56 @@ import { test, expect } from '@playwright/test';
 test('has valid structured data', async ({ page }) => {
   await page.goto('/');
 
-  const scriptTag = page.locator('script[type="application/ld+json"]');
-  await expect(scriptTag).toBeAttached();
+  const scripts = page.locator('script[type="application/ld+json"]');
+  await expect(scripts.first()).toBeAttached();
 
-  const scriptContent = await scriptTag.textContent();
-  expect(scriptContent).not.toBeNull();
+  const blocks: Array<Record<string, unknown>> = [];
+  for (let i = 0; i < (await scripts.count()); i++) {
+    const text = await scripts.nth(i).textContent();
+    expect(text).not.toBeNull();
+    blocks.push(JSON.parse(text as string));
+  }
 
-  const data = JSON.parse(scriptContent as string);
+  const graphBlock = blocks.find((b) => Array.isArray(b['@graph']));
+  expect(graphBlock).toBeTruthy();
+  expect(graphBlock?.['@context']).toBe('https://schema.org');
 
-  expect(data['@context']).toBe('http://schema.org');
-  expect(data['@type']).toBe('Person');
-  expect(data.name).toBe('Rahul Jain');
-  expect(data.jobTitle).toBe('Senior Software Engineer');
-  expect(data.url).toBe('https://rahulja.in');
+  const graph = graphBlock?.['@graph'] as Array<Record<string, unknown>>;
+  const profilePage = graph.find((n) => n['@type'] === 'ProfilePage');
+  const person = graph.find((n) => n['@type'] === 'Person');
+  expect(profilePage).toBeTruthy();
+  expect(person).toBeTruthy();
+  expect(person?.['@id']).toBe('https://rahulja.in/#person');
+  expect(person?.name).toBe('Rahul Jain');
+  expect(person?.url).toBe('https://rahulja.in/');
+  // Contested/stale fields intentionally dropped (owner-confirm fast-follow).
+  expect(person?.jobTitle).toBeUndefined();
+  expect(person?.worksFor).toBeUndefined();
+  expect(person?.address).toBeUndefined();
+  expect(person?.gender).toBeUndefined();
+  expect(person?.email).toBeUndefined();
 
-  const expectedSameAs = [
+  expect(Array.isArray(person?.sameAs)).toBe(true);
+  expect(person?.sameAs).toEqual([
     'https://www.linkedin.com/in/xrahuljain',
     'https://github.com/xRahul',
-    'https://www.facebook.com/xRahulJain',
-  ];
+  ]);
+});
 
-  expect(Array.isArray(data.sameAs)).toBe(true);
+test('project detail has SoftwareSourceCode structured data', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const firstCard = page.locator('.card-link').first();
+  await expect(firstCard).toBeAttached();
+  const href = await firstCard.getAttribute('href');
+  expect(href).toMatch(/^\/projects\/[a-z0-9-]+\/$/);
 
-  for (const url of expectedSameAs) {
-    expect(data.sameAs).toContain(url);
-  }
+  await page.goto(href as string);
+  const scriptTag = page.locator('script[type="application/ld+json"]').first();
+  const data = JSON.parse((await scriptTag.textContent()) as string);
+  expect(data['@context']).toBe('https://schema.org');
+  expect(data['@type']).toBe('SoftwareSourceCode');
+  expect(data.codeRepository).toMatch(/^https:\/\/github\.com\/xRahul\//);
+  expect(data.author?.['@id']).toBe('https://rahulja.in/#person');
 });

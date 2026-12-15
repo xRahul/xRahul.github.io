@@ -20,6 +20,7 @@
       type="font/woff2"
       crossorigin
     />
+    <link rel="canonical" href="https://rahulja.in/" />
     <meta name="msvalidate.01" content="C02D47D34B2CA730AA994096C315F5FE" />
 
     <link rel="manifest" href="/manifest.json" />
@@ -39,70 +40,28 @@
 
     <script type="application/ld+json">
       {
-        "@context": "http://schema.org",
-        "@type": "Person",
-        "address": {
-          "@type": "PostalAddress",
-          "addressRegion": "Singapore",
-          "addressCountry": "Singapore",
-          "sameAs": ["https://en.wikipedia.org/wiki/Singapore"]
-        },
-        "homeLocation": {
-          "@type": "Place",
-          "address": {
-            "@type": "PostalAddress",
-            "addressRegion": "Singapore",
-            "addressCountry": "Singapore",
-            "sameAs": ["https://en.wikipedia.org/wiki/Singapore"]
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "ProfilePage",
+            "@id": "https://rahulja.in/#profilepage",
+            "url": "https://rahulja.in/",
+            "mainEntity": { "@id": "https://rahulja.in/#person" }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://rahulja.in/#person",
+            "name": "Rahul Jain",
+            "alternateName": "xRahul",
+            "url": "https://rahulja.in/",
+            "image": "https://rahulja.in/assets/images/rahul-jain.jpg",
+            "identifier": "rahulja.in-person",
+            "description": "Software engineer building Android apps, backend systems, and a Raspberry Pi home lab.",
+            "sameAs": [
+              "https://www.linkedin.com/in/xrahuljain",
+              "https://github.com/xRahul"
+            ]
           }
-        },
-        "alumniOf": {
-          "@type": "EducationalOrganization",
-          "name": "Chandigarh Engineering College",
-          "sameAs": [
-            "https://en.wikipedia.org/wiki/Chandigarh_Engineering_College",
-            "https://www.cecmohali.org"
-          ],
-          "logo": "https://www.cecmohali.org/public/images/cec-logo%20naac.jpg",
-          "email": "contact@cecmohali.org",
-          "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "Mohali",
-            "addressRegion": "Punjab",
-            "addressCountry": "India",
-            "postalCode": "140307",
-            "streetAddress": "Landran"
-          }
-        },
-        "email": "me@rahulja.in",
-        "name": "Rahul Jain",
-        "familyName": "Jain",
-        "givenName": "Rahul",
-        "gender": "Male",
-        "jobTitle": "Senior Software Engineer",
-        "worksFor": {
-          "@type": "Organization",
-          "name": "Shopee",
-          "sameAs": [
-            "https://en.wikipedia.org/wiki/Shopee",
-            "https://en.wikipedia.org/wiki/Garena",
-            "https://shopee.sg/"
-          ],
-          "areaServed": "Singapore",
-          "logo": "https://upload.wikimedia.org/wikipedia/en/thumb/0/0e/Shopee_logo.svg/721px-Shopee_logo.svg.png",
-          "legalName": "Sea Limited"
-        },
-        "nationality": {
-          "@type": "Country",
-          "name": "India",
-          "sameAs": "https://en.wikipedia.org/wiki/India"
-        },
-        "image": "https://rahulja.in/assets/images/rahul-jain.jpg",
-        "url": "https://rahulja.in",
-        "sameAs": [
-          "https://www.linkedin.com/in/xrahuljain",
-          "https://github.com/xRahul",
-          "https://www.facebook.com/xRahulJain"
         ]
       }
     </script>
@@ -114,7 +73,7 @@
     <meta property="og:url" content="https://rahulja.in" />
     <meta
       property="og:description"
-      content="Rahul Jain is a senior software engineer and tech enthusiast living in Singapore"
+      content="Rahul Jain — software engineer. Android apps, backend systems, and a Raspberry Pi home lab."
     />
     <meta property="profile:first_name" content="Rahul" />
     <meta property="profile:last_name" content="Jain" />
@@ -122,11 +81,10 @@
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:url" content="https://rahulja.in" />
-    <meta name="twitter:creator" content="@xRahulJain" />
     <meta name="twitter:title" content="Rahul Jain" />
     <meta
       name="twitter:description"
-      content="Rahul Jain is a senior software engineer and tech enthusiast living in Singapore"
+      content="Rahul Jain — software engineer. Android apps, backend systems, and a Raspberry Pi home lab."
     />
     <meta
       name="twitter:image"
@@ -136,7 +94,7 @@
     <title>Rahul Jain</title>
     <meta
       name="description"
-      content="Rahul Jain is a senior software engineer and tech enthusiast living in Singapore"
+      content="Rahul Jain — software engineer. Android apps, backend systems, and a Raspberry Pi home lab."
     />
 
     <link rel="stylesheet" href="/src/style.css" />
@@ -173,6 +131,11 @@
           </svg>
         </a>
       </span>
+      <p class="byline">
+        Software engineer building Android apps, backend systems, and a
+        Raspberry Pi home lab.
+      </p>
+      <!--projects-->
     </main>
   </body>
 </html>
