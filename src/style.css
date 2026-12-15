@@ -339,15 +339,7 @@ img {
   font-size: clamp(2.5rem, 7vw, 3.75rem);
   line-height: 1.05;
   letter-spacing: 0.01em;
-  margin: 0 0 0.75rem;
-}
-
-.projects-lede {
   margin: 0 0 2.5rem;
-  max-width: 42rem;
-  text-wrap: balance;
-  color: var(--muted);
-  font-size: 1.0625rem;
 }
 
 .cards {

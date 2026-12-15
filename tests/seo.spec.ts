@@ -19,7 +19,7 @@ test('has opengraph and twitter meta tags', async ({ page }) => {
     ),
     expect(page.locator('meta[property="og:description"]')).toHaveAttribute(
       'content',
-      'Rahul Jain — software engineer. Android apps, backend systems, and a Raspberry Pi home lab.'
+      'Rahul Jain — Senior Software Engineer. Android apps, backend systems, and a Raspberry Pi home lab.'
     ),
     expect(page.locator('meta[property="og:site_name"]')).toHaveAttribute(
       'content',
@@ -47,7 +47,7 @@ test('has opengraph and twitter meta tags', async ({ page }) => {
     ),
     expect(page.locator('meta[name="twitter:description"]')).toHaveAttribute(
       'content',
-      'Rahul Jain — software engineer. Android apps, backend systems, and a Raspberry Pi home lab.'
+      'Rahul Jain — Senior Software Engineer. Android apps, backend systems, and a Raspberry Pi home lab.'
     ),
     expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute(
       'content',

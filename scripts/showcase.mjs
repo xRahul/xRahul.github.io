@@ -1197,7 +1197,10 @@ async function refresh() {
           entry.diagramHeight = dm.height;
         }
       }
-      if (sc.image?.src && sc.diagram?.src && sc.image.src === sc.diagram.src) {
+      if (
+        sc.hero === 'diagram' ||
+        (sc.image?.src && sc.diagram?.src && sc.image.src === sc.diagram.src)
+      ) {
         // Diagram-as-hero: suppress a duplicate hero figure; inline SVG serves the detail page.
         entry.heroIsDiagram = true;
       }
