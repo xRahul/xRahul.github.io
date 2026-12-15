@@ -498,6 +498,7 @@ body,
 }
 
 .projects-lede {
+  text-align: left;
   margin: 0 0 1.75rem;
   opacity: 0.85;
 }
