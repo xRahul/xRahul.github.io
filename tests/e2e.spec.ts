@@ -49,6 +49,53 @@ test('heading and links fit every viewport width', async ({ page }) => {
   }
 });
 
+test('projects section lists cards linking to detail pages', async ({
+  page,
+}) => {
+  await expect(page.locator('#projects-heading')).toBeVisible();
+  const cards = page.locator('.card');
+  expect(await cards.count()).toBeGreaterThanOrEqual(1);
+  const href = await page.locator('.card-link').first().getAttribute('href');
+  expect(href).toMatch(/^\/projects\/[a-z0-9-]+\/$/);
+});
+
+test('project detail page renders with hero image', async ({ page }) => {
+  const href = await page.locator('.card-link').first().getAttribute('href');
+  expect(href).toBeTruthy();
+  await page.goto(href as string);
+  await expect(page.locator('h1')).toBeVisible();
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    'href',
+    new RegExp(`${href.replace('/', '\\/')}$`)
+  );
+  await expect(page.locator('.back-link')).toBeVisible();
+  const hero = page.locator('.hero img');
+  await hero.scrollIntoViewIfNeeded();
+  const naturalWidth = await hero.evaluate(
+    (img: HTMLImageElement) => img.naturalWidth
+  );
+  expect(naturalWidth).toBeGreaterThan(0);
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth > window.innerWidth + 1
+  );
+  expect(overflow).toBe(false);
+});
+
+test('project detail fits every viewport width', async ({ page }) => {
+  const href = await page.locator('.card-link').first().getAttribute('href');
+  expect(href).toBeTruthy();
+  for (const viewport of VIEWPORTS) {
+    await page.setViewportSize(viewport);
+    await page.goto(href as string);
+    await expect(page.locator('h1')).toBeVisible();
+    await expect(page.locator('.back-link')).toBeVisible();
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth + 1
+    );
+    expect(overflow, `detail overflow at ${viewport.width}px`).toBe(false);
+  }
+});
+
 test('dark mode color scheme applies', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'dark' });
   await page.reload();

@@ -1,0 +1,122 @@
+<h3>Grouping Messages</h3>
+<p><a href="https://github.com/xRahul/GroupingMessages/actions/workflows/ci.yml"><img src="https://github.com/xRahul/GroupingMessages/actions/workflows/ci.yml/badge.svg" alt="CI" style="max-width: 100%;"></a><br>
+<a href="https://github.com/xRahul/GroupingMessages/actions/workflows/instrumented.yml"><img src="https://github.com/xRahul/GroupingMessages/actions/workflows/instrumented.yml/badge.svg" alt="Instrumented Tests" style="max-width: 100%;"></a><br>
+<a href="https://github.com/xRahul/GroupingMessages/blob/master/LICENSE"><img src="https://camo.githubusercontent.com/dd984e8e7403748835fd423d55a65ac586278f354b5b19b9086b88718e475bb1/68747470733a2f2f696d672e736869656c64732e696f2f6769746875622f6c6963656e73652f78526168756c2f47726f7570696e674d657373616765732e737667" alt="GitHub license" data-canonical-src="https://img.shields.io/github/license/xRahul/GroupingMessages.svg" style="max-width: 100%;"></a><br>
+<a href="https://github.com/xRahul/GroupingMessages/issues"><img src="https://camo.githubusercontent.com/711dc11e20bf0ef920b1132652db0946db61c2a85bb0e8823d0d8cf2f97041e5/68747470733a2f2f696d672e736869656c64732e696f2f6769746875622f6973737565732f78526168756c2f47726f7570696e674d657373616765732e737667" alt="GitHub issues" data-canonical-src="https://img.shields.io/github/issues/xRahul/GroupingMessages.svg" style="max-width: 100%;"></a><br>
+<a href="https://github.com/xRahul/GroupingMessages/releases/latest"><img src="https://camo.githubusercontent.com/c546be21e7c1edf4c2ebfc9b4e879fa87ab5d465993ac78f1fa6e01cf98854a1/68747470733a2f2f696d672e736869656c64732e696f2f6769746875622f72656c656173652f78526168756c2f47726f7570696e674d657373616765732e737667" alt="Releases" data-canonical-src="https://img.shields.io/github/release/xRahul/GroupingMessages.svg" style="max-width: 100%;"></a><br>
+<a href="https://scorecard.dev/viewer/?uri=github.com/xRahul/GroupingMessages" rel="nofollow"><img src="https://camo.githubusercontent.com/94bf1e24ca0b373aebcb32ba917075ce14f8f72ccc89258dc7cf22cea4d0dbdf/68747470733a2f2f6170692e73636f7265636172642e6465762f70726f6a656374732f6769746875622e636f6d2f78526168756c2f47726f7570696e674d657373616765732f6261646765" alt="OpenSSF Scorecard" data-canonical-src="https://api.scorecard.dev/projects/github.com/xRahul/GroupingMessages/badge" style="max-width: 100%;"></a></p>
+<p>An Android app that automatically categorizes your SMS into categories of your choice.</p>
+<ul>
+<li><strong>Minimum supported Android:</strong> 7.0 Nougat (API 24) (build.gradle:minSdkVersion)</li>
+<li><strong>Target/compile SDK:</strong> Android 16 (API 36) (build.gradle:targetSdkVersion)</li>
+<li><strong>Build JDK:</strong> 21</li>
+</ul>
+<p>Every trained model is user specific: the app learns from the messages you move into<br>
+categories, so each user's categorization fits their own inbox. It needs some training at<br>
+the beginning, and it keeps learning every time you correct a message's category.</p>
+<p>All SMS processing happens <strong>on-device</strong> — there are no external APIs involved in reading,<br>
+training, or categorizing messages (see <a href="#privacy">Privacy</a>).</p>
+<h4>Features</h4>
+<ul>
+<li>Categorizes SMS from your inbox when you open the app, using a hybrid on-device<br>
+classifier (word TF-IDF cosine + character-trigram similarity, see<br>
+<a href="https://github.com/xRahul/GroupingMessages/blob/81204f8639c9414d068644fd5a97c91c193cfc32/docs/ARCHITECTURE.md">docs/ARCHITECTURE.md</a>)</li>
+<li>User-defined categories with colors; Unknown fallback for unclassified messages</li>
+<li>Training: move a message to the right category and similar future messages follow;<br>
+re-training can propagate a correction to already-stored similar messages</li>
+<li>Per-category read/unread counts and mark-all-read</li>
+<li>Search within a category or across all categories by message text, sender or<br>
+contact name</li>
+<li>Review unclassified messages with a suggested category and one-tap training</li>
+<li>Batch move, mark-read and delete from a long-press selection</li>
+<li>Dark mode via the system DayNight theme</li>
+<li>Configurable similarity mode (balanced / words only / characters only / legacy<br>
+Levenshtein) and threshold in Settings</li>
+<li>Database backup and restore through the system file picker, with optional<br>
+passphrase encryption</li>
+<li>Opt-in update check against GitHub releases (the app's only network call)</li>
+</ul>
+<h4>Screenshots</h4>
+<p><a target="_blank" rel="noopener noreferrer" href="https://github.com/xRahul/GroupingMessages/blob/81204f8639c9414d068644fd5a97c91c193cfc32/fastlane/metadata/android/en-US/phoneScreenshots/1.png"><img src="/showcase-assets/grouping-messages/readme-img0.webp" alt="Categories" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://github.com/xRahul/GroupingMessages/blob/81204f8639c9414d068644fd5a97c91c193cfc32/fastlane/metadata/android/en-US/phoneScreenshots/2.png"><img src="https://raw.githubusercontent.com/xRahul/GroupingMessages/81204f8639c9414d068644fd5a97c91c193cfc32/fastlane/metadata/android/en-US/phoneScreenshots/2.png" alt="Messages" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://github.com/xRahul/GroupingMessages/blob/81204f8639c9414d068644fd5a97c91c193cfc32/fastlane/metadata/android/en-US/phoneScreenshots/3.png"><img src="https://raw.githubusercontent.com/xRahul/GroupingMessages/81204f8639c9414d068644fd5a97c91c193cfc32/fastlane/metadata/android/en-US/phoneScreenshots/3.png" alt="Settings" style="max-width: 100%;"></a></p>
+<h4>Building</h4>
+<p>This section is the sole build-command owner; other docs link here.</p>
+<p>Requirements:</p>
+<ul>
+<li>JDK 21 (Temurin recommended)</li>
+<li>Android SDK with platform 36 (Gradle downloads the rest via the wrapper)</li>
+</ul>
+<div class="highlight highlight-source-shell"><pre class="notranslate">./gradlew assembleDebug        <span class="pl-c"><span class="pl-c">#</span> debug APK</span>
+./gradlew lintDebug            <span class="pl-c"><span class="pl-c">#</span> Android lint</span>
+./gradlew testDebugUnitTest    <span class="pl-c"><span class="pl-c">#</span> JVM unit tests (Robolectric)</span>
+./gradlew connectedDebugAndroidTest  <span class="pl-c"><span class="pl-c">#</span> instrumented tests (device/emulator required)</span></pre></div>
+<h4>Releasing</h4>
+<p>A release is built from an existing annotated tag <code class="notranslate">vX.Y.Z</code>. The tag is the only source<br>
+of truth; the version formula is owned by <a href="https://github.com/xRahul/GroupingMessages/blob/81204f8639c9414d068644fd5a97c91c193cfc32/docs/TD.md#td7-versioning">TD7</a><br>
+and is not restated here.</p>
+<div class="highlight highlight-source-shell"><pre class="notranslate">git tag -a v1.7.0 -m <span class="pl-s"><span class="pl-pds">"</span>Grouping Messages 1.7.0<span class="pl-pds">"</span></span>
+git push origin v1.7.0</pre></div>
+<p>You can also run <strong>Release -&gt; Run workflow</strong> and pick <code class="notranslate">patch</code>, <code class="notranslate">minor</code>, or <code class="notranslate">major</code>.<br>
+That bumps the version, updates the F-Droid recipe, commits, tags, and builds.</p>
+<p>The release workflow runs unit tests and lint, builds the unsigned APK twice to confirm<br>
+the output is reproducible, signs it from the repository secrets, verifies the<br>
+signature and manifest, and uploads the signed release APK and its checksum to the<br>
+GitHub release. No debug APK is attached to a release. See<br>
+<a href="https://github.com/xRahul/GroupingMessages/blob/81204f8639c9414d068644fd5a97c91c193cfc32/docs/RELEASING.md">docs/RELEASING.md</a> and <a href="https://github.com/xRahul/GroupingMessages/blob/81204f8639c9414d068644fd5a97c91c193cfc32/docs/TD.md#td6-cicd-and-workflows">TD6</a>.</p>
+<h4>Store distribution</h4>
+<ul>
+<li><strong>F-Droid:</strong> metadata is in <a href="https://github.com/xRahul/GroupingMessages/blob/81204f8639c9414d068644fd5a97c91c193cfc32/metadata/in.rahulja.groupingmessages.yml"><code class="notranslate">metadata/in.rahulja.groupingmessages.yml</code></a>.<br>
+F-Droid builds from the same tagged source.</li>
+<li><strong>IzzyOnDroid:</strong> uses the signed APK attached to the GitHub release.</li>
+<li><strong>Google Play:</strong> not targeted. Play restricts SMS permissions to default handlers or<br>
+approved exceptions; this app is read-only and is not a default SMS handler.</li>
+</ul>
+<p>Fastlane metadata lives in <code class="notranslate">fastlane/metadata/android/en-US/</code> and is validated by the<br>
+store workflow.</p>
+<h4>Permissions rationale</h4>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>Permission</th>
+<th>Why it is needed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="notranslate">READ_SMS</code></td>
+<td>Read inbox messages to import them into the local database and categorize them. Nothing is ever sent anywhere. <strong>Required.</strong></td>
+</tr>
+<tr>
+<td><code class="notranslate">READ_CONTACTS</code></td>
+<td>Show a contact's display name instead of a bare number. <strong>Optional</strong>; the app works without it.</td>
+</tr>
+<tr>
+<td><code class="notranslate">INTERNET</code></td>
+<td>One purpose only: the opt-in update check against <code class="notranslate">github.com/xRahul/GroupingMessages/releases/latest</code>. Off by default.</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<h4>Privacy</h4>
+<ul>
+<li>All SMS reading, cleaning, training, and categorization runs entirely on-device.</li>
+<li>Message content never leaves your phone. There is no analytics, no crash reporting,<br>
+and no sync service.</li>
+<li>The <strong>only</strong> outbound network request is the update check. It is disabled by default;<br>
+when enabled, it fetches the GitHub release redirect and sends no message data.</li>
+<li>OS-level auto-backup of app data is disabled (<code class="notranslate">allowBackup="false"</code>, extraction rules<br>
+exclude cloud backup and device transfer).</li>
+<li>SMS content is never written to logcat.</li>
+</ul>
+<h4>Backup &amp; export</h4>
+<p>Settings exports a consistent copy of the SQLite database to a destination you choose in<br>
+the system file picker. A plaintext backup contains every stored SMS, sender address and<br>
+category; set a passphrase on the export screen to write the encrypted container<br>
+instead, and expect an explicit confirmation before importing a plaintext backup.<br>
+Contact names are resolved at runtime and are not stored in the<br>
+database. Import validates the candidate on a scratch copy before replacing the live<br>
+database; an encrypted backup prompts for its passphrase. See<br>
+<a href="https://github.com/xRahul/GroupingMessages/blob/81204f8639c9414d068644fd5a97c91c193cfc32/docs/ARCHITECTURE.md#backup-format">docs/ARCHITECTURE.md</a> for the format and<br>
+<a href="https://github.com/xRahul/GroupingMessages/blob/81204f8639c9414d068644fd5a97c91c193cfc32/docs/TD.md#td5-backup-and-restore">TD5</a> for the import sequence.</p>
+<h4>License</h4>
+<p><a href="https://github.com/xRahul/GroupingMessages/blob/81204f8639c9414d068644fd5a97c91c193cfc32/LICENSE">Apache License 2.0</a></p>

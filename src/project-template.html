@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="theme-color"
+      media="(prefers-color-scheme: light)"
+      content="#ffffff"
+    />
+    <meta
+      name="theme-color"
+      media="(prefers-color-scheme: dark)"
+      content="#111111"
+    />
+    <title>{{SHORT_TITLE}} — Rahul Jain</title>
+    <meta name="description" content="{{DESCRIPTION}}" />
+    <link rel="canonical" href="{{CANONICAL}}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="{{SHORT_TITLE}} — Rahul Jain" />
+    <meta property="og:description" content="{{DESCRIPTION}}" />
+    <meta property="og:url" content="{{CANONICAL}}" />
+    <meta
+      property="og:image"
+      content="https://rahulja.in/assets/images/rahul-jain.jpg"
+    />
+    <meta property="og:image:alt" content="Rahul Jain" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="{{SHORT_TITLE}} — Rahul Jain" />
+    <meta name="twitter:description" content="{{DESCRIPTION}}" />
+    <meta
+      name="twitter:image"
+      content="https://rahulja.in/assets/images/rahul-jain.jpg"
+    />
+    <link rel="icon" type="image/svg+xml" href="/assets/favicons/favicon.svg" />
+    <link rel="shortcut icon" href="/assets/favicons/favicon.ico" />
+    <link rel="apple-touch-icon" href="/assets/favicons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <link
+      rel="preload"
+      href="/assets/cormorant-garamond/CormorantGaramond-SemiBold.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+    <script type="application/ld+json">
+      {{JSONLD}}
+    </script>
+  </head>
+  <body>
+    <header class="site-head">
+      <a class="site-name" href="/">Rahul Jain</a>
+      <a class="back-link" href="/#projects">← All projects</a>
+    </header>
+    <main class="project-page">
+      <h1>{{TITLE}}</h1>
+      <p class="project-links">{{LINKS_ROW}}</p>
+      <p class="lede">{{TAGLINE}}</p>
+      <p class="project-meta">{{META_LINE}}</p>
+      <h2>What it does</h2>
+      <p>{{SUMMARY}}</p>
+      <ul class="features">
+        {{FEATURES}}
+      </ul>
+      {{HERO}}
+      <h2 id="architecture">Architecture</h2>
+      <p>{{ARCHITECTURE}}</p>
+      {{DIAGRAM_BLOCK}}
+      <h3>Stack</h3>
+      <table class="stack-table">
+        <caption>
+          {{TITLE}} stack
+        </caption>
+        <tbody>
+          {{STACK_ROWS}}
+        </tbody>
+      </table>
+      {{DECISIONS_BLOCK}} {{README_BLOCK}}
+      <nav class="more-projects" aria-label="More projects">
+        <h2>More projects</h2>
+        <ul>
+          {{MORE_PROJECTS}}
+        </ul>
+      </nav>
+    </main>
+  </body>
+</html>

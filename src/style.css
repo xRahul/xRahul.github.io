@@ -113,3 +113,239 @@ body,
     text-shadow: none;
   }
 }
+
+.byline {
+  margin: 0.5em 0 0;
+  opacity: 0.75;
+}
+
+/* Projects section (home) */
+.projects-cta {
+  margin-top: 2em;
+  font-size: 1.25rem;
+}
+
+.innie {
+  width: 100%;
+}
+
+.projects {
+  width: min(1100px, 100%);
+  padding: 3em 1em 4em;
+  box-sizing: border-box;
+}
+
+.projects h2 {
+  font-family: 'Cormorant Garamond', 'Book Antiqua', Palatino, serif;
+  font-size: clamp(1.75rem, 6vw, 2.5rem);
+  text-align: center;
+  margin: 0 0 1em;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25em;
+}
+
+.card {
+  position: relative;
+  border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  border-radius: 12px;
+  padding: 1em;
+  text-align: left;
+}
+
+.card:has(.card-link:focus-visible) {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.card-link {
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.card-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.card-media {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 8px;
+  margin-bottom: 0.75em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-media--portrait {
+  aspect-ratio: 4 / 3;
+}
+
+.card-media--contain img {
+  object-fit: contain;
+}
+
+.card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.card-media--tile {
+  border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  font-size: 3rem;
+}
+
+.card-tagline {
+  margin: 0.4em 0;
+}
+
+.card-meta {
+  margin: 0;
+  font-size: 0.85em;
+  opacity: 0.75;
+}
+
+/* Project detail pages */
+.site-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1em;
+  box-sizing: border-box;
+}
+
+.site-name {
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.back-link {
+  font-size: 0.95rem;
+}
+
+.project-page {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 1em 1em 4em;
+  line-height: 1.55;
+  box-sizing: border-box;
+}
+
+.project-page h1 {
+  font-family: 'Cormorant Garamond', 'Book Antiqua', Palatino, serif;
+  font-size: clamp(2rem, 8vw, 3rem);
+  margin: 0.2em 0;
+}
+
+.project-page h2 {
+  margin-top: 1.6em;
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+}
+
+.project-links a {
+  border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+  border-radius: 999px;
+  padding: 0.35em 0.9em;
+}
+
+.lede {
+  font-size: 1.3rem;
+}
+
+.project-meta {
+  opacity: 0.75;
+  font-size: 0.9em;
+}
+
+.project-page figure {
+  margin: 1.5em 0;
+}
+
+.project-page figure img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+.project-page figcaption {
+  text-align: center;
+  font-size: 0.9em;
+  opacity: 0.8;
+  margin-top: 0.5em;
+}
+
+.diagram {
+  background: #ffffff;
+  color: #111111;
+  border-radius: 12px;
+  padding: 1em;
+}
+
+.stack-table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.stack-table th,
+.stack-table td {
+  border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  padding: 0.4em 0.7em;
+  text-align: left;
+}
+
+.readme-wrap {
+  margin-top: 2em;
+}
+
+.readme {
+  background: #ffffff;
+  color: #111111;
+  border-radius: 12px;
+  padding: 1em 1.25em;
+  overflow-x: auto;
+  line-height: 1.5;
+}
+
+.readme pre {
+  overflow-x: auto;
+}
+
+.readme table {
+  border-collapse: collapse;
+}
+
+.readme th,
+.readme td {
+  border: 1px solid #d0d7de;
+  padding: 0.3em 0.6em;
+}
+
+.readme img {
+  max-width: 100%;
+  height: auto;
+}
+
+.more-projects ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em 1.25em;
+}

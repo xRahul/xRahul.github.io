@@ -1,0 +1,210 @@
+{
+  "generatedAt": "2026-12-15T06:04:30Z",
+  "entries": [
+    {
+      "repo": "GroupingMessages",
+      "slug": "grouping-messages",
+      "ready": true,
+      "hide": false,
+      "title": "Grouping Messages",
+      "shortTitle": "Grouping Messages",
+      "tagline": "Categorize SMS on-device. No analytics, no cloud, no account.",
+      "summary": "Your inbox piles up with banks, deliveries, OTPs and spam. Grouping Messages sorts every SMS into categories you choose, entirely on your phone — move a message once, and similar ones follow automatically.",
+      "features": [
+        "Sorts SMS into your own categories the moment you open the app",
+        "Teach it once: move a message and similar ones follow",
+        "Search across categories by text, sender or contact",
+        "Backup and restore your categories, optionally encrypted"
+      ],
+      "stack": [
+        "Kotlin",
+        "Android",
+        "SQLite"
+      ],
+      "kind": "android-app",
+      "kindLabel": "android app",
+      "imageAlt": "Grouping Messages category list with sorted SMS conversations",
+      "diagramAlt": "Flow from SMS inbox through on-device classifier to categories and correction training",
+      "architecture": "SMS from the inbox are scored on-device by a hybrid classifier (word TF-IDF cosine plus character-trigram similarity). Messages above the threshold land in the user category, the rest in Unknown. Corrections retrain and can propagate to similar stored messages, all in a local SQLite database.",
+      "decisions": [],
+      "links": {},
+      "stars": 20,
+      "pushedAt": "2026-12-15T06:04:35Z",
+      "commitDate": "2026-12-15T06:04:30Z",
+      "sha": "81204f8639c9414d068644fd5a97c91c193cfc32",
+      "programmingLanguage": "Java",
+      "heroFile": "hero.webp",
+      "heroBytes": 17626,
+      "diagramFile": "diagram.webp",
+      "diagramBytes": 8216,
+      "readmeFile": "readme.html",
+      "readmeBytes": 11228,
+      "readmeImgBytes": [
+        11150
+      ],
+      "heroWidth": 720,
+      "heroHeight": 1600,
+      "diagramWidth": 720,
+      "diagramHeight": 173
+    },
+    {
+      "repo": "materialisheep",
+      "slug": "materialisheep",
+      "ready": false,
+      "hide": false
+    },
+    {
+      "repo": "NotifyAvailability",
+      "slug": "notify-availability",
+      "ready": false,
+      "hide": false
+    },
+    {
+      "repo": "Pi-optimize",
+      "slug": "pi-optimize",
+      "ready": false,
+      "hide": false
+    },
+    {
+      "repo": "Pi-setup",
+      "slug": "pi-setup",
+      "ready": true,
+      "hide": false,
+      "title": "Raspberry Pi Home Lab",
+      "shortTitle": "Pi Home Lab",
+      "tagline": "57 self-hosted services on one Pi 5 — private, hardened, always-on.",
+      "summary": "A production-grade home lab on a Raspberry Pi 5: dozens of self-hosted services behind a single secure gateway, with idle services sleeping to save power and waking on request. Built for privacy — your data stays on your own hardware.",
+      "features": [
+        "One secure gateway for all self-hosted services",
+        "Ad and tracker blocking at the DNS level",
+        "Idle services sleep and wake on demand",
+        "Hard memory limits keep the little host stable"
+      ],
+      "stack": [
+        "Docker Compose",
+        "Tailscale",
+        "Caddy",
+        "Pi-hole"
+      ],
+      "kind": "server",
+      "kindLabel": "server",
+      "imageAlt": "Pi home lab network diagram",
+      "diagramAlt": "Network diagram from internet through secure gateway to services",
+      "architecture": "All traffic enters through one gateway container sharing a network namespace: the reverse proxy terminates TLS, DNS filtering blocks ads and trackers, and non-essential services sleep via a wake-on-request proxy. Every service runs with explicit memory ceilings and health checks on local storage.",
+      "decisions": [],
+      "links": {},
+      "stars": 2,
+      "pushedAt": "2026-12-15T06:04:00Z",
+      "commitDate": "2026-12-15T06:03:21Z",
+      "sha": "9085536906f83e64d5712f3035ca557d6de25651",
+      "programmingLanguage": "HTML",
+      "heroFile": "hero.webp",
+      "heroBytes": 7490,
+      "diagramFile": null,
+      "diagramBytes": 0,
+      "readmeFile": "readme.html",
+      "readmeBytes": 38002,
+      "readmeImgBytes": [],
+      "heroWidth": 720,
+      "heroHeight": 224,
+      "diagramWidth": 720,
+      "diagramHeight": 224
+    },
+    {
+      "repo": "Programming-Quiz-System",
+      "slug": "programming-quiz-system",
+      "ready": true,
+      "hide": false,
+      "title": "Programming Quiz System",
+      "shortTitle": "Programming Quiz System",
+      "tagline": "Timed programming quizzes in plain PHP — modernized, hardened, still small.",
+      "summary": "A small timed quiz app for programming questions, originally written in 2014 and now maintained on a modern PHP stack. Students race the clock with code questions inline; teachers manage question banks and export ranked results.",
+      "features": [
+        "Timed quizzes that auto-submit at zero, no negative marking",
+        "Programming questions with an inline code editor",
+        "Ranked results with Top-20 and CSV export",
+        "Admin panel for questions, quizzes and accounts"
+      ],
+      "stack": [
+        "PHP 8.3",
+        "MariaDB",
+        "PDO",
+        "CodeMirror"
+      ],
+      "kind": "web-app",
+      "kindLabel": "web app",
+      "imageAlt": "Programming Quiz System quiz page with a code question",
+      "diagramAlt": "Browser request flow through PHP pages and PDO into MariaDB",
+      "architecture": "Plain PHP pages render server-side. CodeMirror collects code answers in the browser, Prism highlights code in questions, and PDO prepared statements handle all database access against MariaDB, with CSRF tokens and hardened sessions on every form.",
+      "decisions": [],
+      "links": {},
+      "stars": 26,
+      "pushedAt": "2026-12-15T06:04:05Z",
+      "commitDate": "2026-12-15T06:03:18Z",
+      "sha": "4742bbd5c6af8d6ba6ee656c1dbd79a59fafe2b4",
+      "programmingLanguage": "PHP",
+      "heroFile": "hero.webp",
+      "heroBytes": 10192,
+      "diagramFile": "diagram.webp",
+      "diagramBytes": 5564,
+      "readmeFile": "readme.html",
+      "readmeBytes": 15519,
+      "readmeImgBytes": [
+        7752,
+        8894
+      ],
+      "heroWidth": 720,
+      "heroHeight": 506,
+      "diagramWidth": 720,
+      "diagramHeight": 80
+    },
+    {
+      "repo": "vision202020",
+      "slug": "vision202020",
+      "ready": true,
+      "hide": false,
+      "title": "Vision 20-20-20",
+      "shortTitle": "Vision 20-20-20",
+      "tagline": "Prevent digital eye strain with the science-backed 20-20-20 rule. 100% offline.",
+      "summary": "Staring at screens all day strains your eyes. Vision 20-20-20 counts 20 minutes of work, then prompts a 20-second break looking 20 feet away — with no floating clutter over your apps and no network permission at all.",
+      "features": [
+        "Nothing floats over your apps while you work",
+        "20-second guided break overlay with breathing cue",
+        "Timer pauses when the screen turns off",
+        "100% offline: no internet permission, no tracking, no ads"
+      ],
+      "stack": [
+        "Kotlin",
+        "Jetpack Compose",
+        "Glance",
+        "WorkManager"
+      ],
+      "kind": "android-app",
+      "kindLabel": "android app",
+      "imageAlt": "Vision 20-20-20 working session screen showing the 20-minute timer",
+      "diagramAlt": "State flow from idle through working session and break overlay and back",
+      "architecture": "A monotonic-clock timer ticks only while the screen is on. On completion a full-screen-intent notification (or overlay if unlocked) starts the break state; snooze and strict-mode hold-to-skip are handled by the timer engine, settings persist in DataStore, and a Glance widget plus Quick Settings tile mirror the same state.",
+      "decisions": [],
+      "links": {},
+      "stars": 1,
+      "pushedAt": "2026-12-15T06:03:47Z",
+      "commitDate": "2026-12-15T06:02:44Z",
+      "sha": "21f5b8e324642ce979410ec1f54e7993e562b61d",
+      "programmingLanguage": "Kotlin",
+      "heroFile": "hero.webp",
+      "heroBytes": 21804,
+      "diagramFile": "diagram.webp",
+      "diagramBytes": 16034,
+      "readmeFile": "readme.html",
+      "readmeBytes": 14922,
+      "readmeImgBytes": [
+        10982,
+        11018
+      ],
+      "heroWidth": 720,
+      "heroHeight": 1600,
+      "diagramWidth": 720,
+      "diagramHeight": 700
+    }
+  ]
+}

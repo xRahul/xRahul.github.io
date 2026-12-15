@@ -19,7 +19,7 @@ test('has opengraph and twitter meta tags', async ({ page }) => {
     ),
     expect(page.locator('meta[property="og:description"]')).toHaveAttribute(
       'content',
-      'Rahul Jain is a senior software engineer and tech enthusiast living in Singapore'
+      'Rahul Jain — software engineer. Android apps, backend systems, and a Raspberry Pi home lab.'
     ),
     expect(page.locator('meta[property="og:site_name"]')).toHaveAttribute(
       'content',
@@ -41,17 +41,13 @@ test('has opengraph and twitter meta tags', async ({ page }) => {
       'content',
       'https://rahulja.in'
     ),
-    expect(page.locator('meta[name="twitter:creator"]')).toHaveAttribute(
-      'content',
-      '@xRahulJain'
-    ),
     expect(page.locator('meta[name="twitter:title"]')).toHaveAttribute(
       'content',
       'Rahul Jain'
     ),
     expect(page.locator('meta[name="twitter:description"]')).toHaveAttribute(
       'content',
-      'Rahul Jain is a senior software engineer and tech enthusiast living in Singapore'
+      'Rahul Jain — software engineer. Android apps, backend systems, and a Raspberry Pi home lab.'
     ),
     expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute(
       'content',

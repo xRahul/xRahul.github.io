@@ -4,12 +4,14 @@
   "description": "Rahul Jain's Personal Website",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
+    "dev": "node scripts/showcase.mjs --from-snapshot && vite",
+    "build": "node scripts/showcase.mjs --from-snapshot && vite build",
     "preview": "vite preview",
     "lint": "prettier --check .",
     "format": "prettier --write .",
-    "test": "playwright test"
+    "test": "playwright test",
+    "test:unit": "node --test scripts/showcase.test.mjs",
+    "update:projects": "node scripts/showcase.mjs --refresh"
   },
   "repository": {
     "type": "git",
@@ -25,6 +27,7 @@
   "devDependencies": {
     "@playwright/test": "^1.58.0",
     "prettier": "^3.8.1",
+    "sharp": "^0.35.6",
     "vite": "^7.3.1"
   }
 }
