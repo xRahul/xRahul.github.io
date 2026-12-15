@@ -637,25 +637,68 @@ img {
 }
 
 .diagram {
+  max-width: 440px;
+  margin: 0 auto 1.75rem;
+  padding: 1.25rem 1rem;
   background: var(--surface);
   color: var(--fg);
   border: 1px solid var(--line);
   border-radius: 20px;
-  padding: 1.25rem;
-  margin: 0 0 1.75rem;
 }
 
 .diagram svg {
   display: block;
   width: 100%;
+  max-width: 400px;
   height: auto;
-  color: var(--fg);
+  margin: 0 auto;
+}
+
+.diagram .dbox {
+  fill: color-mix(in srgb, currentColor 4%, var(--surface));
+  stroke: color-mix(in srgb, currentColor 22%, transparent);
+  stroke-width: 1.5;
+}
+
+.diagram .dbox-accent {
+  fill: color-mix(in srgb, var(--accent) 10%, var(--surface));
+  stroke: color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.diagram .dedge {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.diagram .darrow-head {
+  fill: var(--muted);
+}
+
+.diagram .dtitle {
+  fill: var(--fg);
+  font-family: var(--body);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.diagram .dsub {
+  fill: var(--muted);
+  font-family: var(--body);
+  font-size: 20px;
 }
 
 .diagram img {
   border: none;
   border-radius: 10px;
   background: #ffffff;
+}
+
+.diagram figcaption {
+  margin-top: 0.85rem;
 }
 
 .diagram-scroll {

@@ -133,3 +133,64 @@ test('dark mode color scheme applies', async ({ page }) => {
   );
   expect(bg).toBe('rgb(15, 15, 14)');
 });
+
+test('every project diagram fits its nodes at 360px', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.goto('/projects/');
+  const hrefs = await page
+    .locator('.card-link')
+    .evaluateAll((els) => els.map((el) => el.getAttribute('href')));
+  expect(hrefs.length).toBeGreaterThanOrEqual(1);
+  for (const href of hrefs) {
+    await page.goto(href as string);
+    const svg = page.locator('.diagram svg').first();
+    await expect(svg).toBeAttached();
+    const info = await svg.evaluate((el) => {
+      const sr = el.getBoundingClientRect();
+      const vb = (el as SVGSVGElement).viewBox.baseVal;
+      const scale = sr.width / vb.width;
+      const texts = [...el.querySelectorAll('text')];
+      const nodeOverflow = [...el.querySelectorAll('g')].flatMap((g) => {
+        const rect = g.querySelector('rect');
+        if (!rect) return [];
+        const rr = rect.getBoundingClientRect();
+        return [...g.querySelectorAll('text')]
+          .filter((t) => {
+            const r = t.getBoundingClientRect();
+            return (
+              r.left < rr.left + 1 ||
+              r.right > rr.right - 1 ||
+              r.top < rr.top ||
+              r.bottom > rr.bottom
+            );
+          })
+          .map((t) => t.textContent);
+      });
+      return {
+        minFont: Math.min(
+          ...texts.map((t) => parseFloat(getComputedStyle(t).fontSize) * scale)
+        ),
+        outside: texts
+          .filter((t) => {
+            const r = t.getBoundingClientRect();
+            return (
+              r.left < sr.left - 1 ||
+              r.right > sr.right + 1 ||
+              r.top < sr.top - 1 ||
+              r.bottom > sr.bottom + 1
+            );
+          })
+          .map((t) => t.textContent),
+        nodeOverflow,
+        overflow: document.documentElement.scrollWidth > window.innerWidth + 1,
+      };
+    });
+    expect(
+      info.minFont,
+      `${href} diagram font too small`
+    ).toBeGreaterThanOrEqual(12);
+    expect(info.outside, `${href} text outside svg`).toEqual([]);
+    expect(info.nodeOverflow, `${href} text overflows node`).toEqual([]);
+    expect(info.overflow, `${href} horizontal overflow`).toBe(false);
+  }
+});
