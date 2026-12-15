@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url><loc>https://rahulja.in/</loc></url>
   <url><loc>https://rahulja.in/projects/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://rahulja.in/projects/notify-availability/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://rahulja.in/projects/grouping-messages/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://rahulja.in/projects/vision202020/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://rahulja.in/projects/material-hn/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://rahulja.in/projects/pi-setup/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://rahulja.in/projects/programming-quiz-system/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://rahulja.in/projects/notify-availability/</loc><lastmod>2026-12-15</lastmod><image:image><image:loc>https://rahulja.in/showcase-assets/notify-availability/og.jpg</image:loc></image:image></url>
+  <url><loc>https://rahulja.in/projects/grouping-messages/</loc><lastmod>2026-12-15</lastmod><image:image><image:loc>https://rahulja.in/showcase-assets/grouping-messages/og.jpg</image:loc></image:image></url>
+  <url><loc>https://rahulja.in/projects/vision202020/</loc><lastmod>2026-12-15</lastmod><image:image><image:loc>https://rahulja.in/showcase-assets/vision202020/og.jpg</image:loc></image:image></url>
+  <url><loc>https://rahulja.in/projects/material-hn/</loc><lastmod>2026-12-15</lastmod><image:image><image:loc>https://rahulja.in/showcase-assets/material-hn/og.jpg</image:loc></image:image></url>
+  <url><loc>https://rahulja.in/projects/pi-setup/</loc><lastmod>2026-12-15</lastmod><image:image><image:loc>https://rahulja.in/showcase-assets/pi-setup/og.jpg</image:loc></image:image></url>
+  <url><loc>https://rahulja.in/projects/programming-quiz-system/</loc><lastmod>2026-12-15</lastmod><image:image><image:loc>https://rahulja.in/showcase-assets/programming-quiz-system/og.jpg</image:loc></image:image></url>
 </urlset>
