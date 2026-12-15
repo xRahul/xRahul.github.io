@@ -42,7 +42,7 @@ test('has valid structured data', async ({ page }) => {
 test('project detail has SoftwareSourceCode structured data', async ({
   page,
 }) => {
-  await page.goto('/');
+  await page.goto('/projects/');
   const firstCard = page.locator('.card-link').first();
   await expect(firstCard).toBeAttached();
   const href = await firstCard.getAttribute('href');
@@ -55,4 +55,19 @@ test('project detail has SoftwareSourceCode structured data', async ({
   expect(data['@type']).toBe('SoftwareSourceCode');
   expect(data.codeRepository).toMatch(/^https:\/\/github\.com\/xRahul\//);
   expect(data.author?.['@id']).toBe('https://rahulja.in/#person');
+});
+
+test('projects page has ItemList structured data', async ({ page }) => {
+  await page.goto('/projects/');
+  const scriptTag = page.locator('script[type="application/ld+json"]').first();
+  const data = JSON.parse((await scriptTag.textContent()) as string);
+  expect(data['@context']).toBe('https://schema.org');
+  expect(data['@type']).toBe('ItemList');
+  expect(data['@id']).toBe('https://rahulja.in/projects/#projects');
+  expect(Array.isArray(data.itemListElement)).toBe(true);
+  expect(data.itemListElement.length).toBeGreaterThanOrEqual(1);
+  for (const item of data.itemListElement) {
+    expect(item['@type']).toBe('ListItem');
+    expect(item.url).toMatch(/^https:\/\/rahulja\.in\/projects\/[a-z0-9-]+\/$/);
+  }
 });

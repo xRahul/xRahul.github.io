@@ -1,0 +1,136 @@
+
+<p><a href="https://github.com/xRahul/materialisheep/actions/workflows/ci.yml"><img src="https://github.com/xRahul/materialisheep/actions/workflows/ci.yml/badge.svg" alt="CI" style="max-width: 100%;"></a><br>
+<a href="https://scorecard.dev/viewer/?uri=github.com/xRahul/materialisheep" rel="nofollow"><img src="https://camo.githubusercontent.com/2592d8b0e8b68a63e1e99a2bc7809859acdf128081ef714cc07c0820f040a7f5/68747470733a2f2f6170692e73636f7265636172642e6465762f70726f6a656374732f6769746875622e636f6d2f78526168756c2f6d6174657269616c6973686565702f6261646765" alt="OpenSSF Scorecard" data-canonical-src="https://api.scorecard.dev/projects/github.com/xRahul/materialisheep/badge" style="max-width: 100%;"></a><br>
+<a href="https://github.com/xRahul/materialisheep/releases/latest"><img src="https://camo.githubusercontent.com/6a916440d03a348a5df2795a5a81ad937952f6e998d18bb9d3904fa2aeff8b0b/68747470733a2f2f696d672e736869656c64732e696f2f6769746875622f762f72656c656173652f78526168756c2f6d6174657269616c697368656570" alt="Latest Release" data-canonical-src="https://img.shields.io/github/v/release/xRahul/materialisheep" style="max-width: 100%;"></a><br>
+<a href="https://github.com/xRahul/materialisheep/blob/793006ea9682c44f2cc01d0f2da9389a1f765384/LICENSE"><img src="https://camo.githubusercontent.com/8a2f0ad3221d3f26f580784f4b8ea9b5acde6dcadbab30d94b9bc42aceb1e550/68747470733a2f2f696d672e736869656c64732e696f2f6769746875622f6c6963656e73652f78526168756c2f6d6174657269616c697368656570" alt="License" data-canonical-src="https://img.shields.io/github/license/xRahul/materialisheep" style="max-width: 100%;"></a></p>
+<p>Material HN is a Hacker News client for Android, forked from <a href="https://github.com/sheepdestroyer/materialisheep">Materialisheep</a> by sheepdestroyer, which in turn forked hidroh's Materialistic. It uses the official <a href="https://github.com/HackerNews/API">HackerNews/API</a> and <a href="https://github.com/algolia/hn-search">Algolia Hacker News Search API</a> to provide a fast, reliable, and feature-rich experience.</p>
+<p>Package id: <code class="notranslate">in.rahulja.materialhn</code>. No analytics, no ads, no trackers.</p>
+<p>For a detailed breakdown of features and product requirements, see the <a href="https://github.com/xRahul/materialisheep/blob/793006ea9682c44f2cc01d0f2da9389a1f765384/docs/PRD.md">Product Requirements Document</a>.</p>
+<h5>Project Overview</h5>
+<p>Material HN follows a modular architecture that separates concerns and promotes maintainability. The core components of the application are:</p>
+<ul>
+<li><strong>Data Layer:</strong> The data layer is responsible for fetching and caching data from the Hacker News API and other sources. It uses <a href="https://github.com/square/retrofit">Retrofit</a> for making network requests and <a href="https://developer.android.com/topic/libraries/architecture/room" rel="nofollow">Room</a> for local data persistence.</li>
+<li><strong>Domain Layer:</strong> The domain layer contains the business logic of the application. It is responsible for transforming data from the data layer into a format that is easy for the presentation layer to consume.</li>
+<li><strong>Presentation Layer:</strong> The presentation layer is responsible for displaying data to the user and handling user interactions. It uses the Model-View-ViewModel (MVVM) design pattern to separate the UI from the business logic.</li>
+</ul>
+<h5>Core Components</h5>
+<p>The codebase is organized into the following packages:</p>
+<ul>
+<li><code class="notranslate">data</code>: Contains the data models, network clients (<code class="notranslate">HackerNewsClient</code>, <code class="notranslate">AlgoliaClient</code>), cache hierarchy interceptors, and local Room data sources.</li>
+<li><code class="notranslate">accounts</code>: Contains user authentication, <code class="notranslate">AccountSecurity</code> (Keystore AES-256 GCM encryption), and session management.</li>
+<li><code class="notranslate">appwidget</code>: Contains classes for implementing home screen widgets.</li>
+<li><code class="notranslate">ktx</code>: Contains Kotlin extension functions that are used throughout the application.</li>
+<li><code class="notranslate">widget</code>: Contains custom Views, WebViews, and Adapters.</li>
+<li><code class="notranslate">preference</code>: Contains preference-related classes and the dynamic theming engine (including Pure Black OLED <code class="notranslate">#000000<span class="ml-1 d-inline-block border circle color-border-subtle" style="background-color: #000000; height: 8px; width: 8px;"></span></code>).</li>
+</ul>
+<h5>Setup</h5>
+<h6>Requirements</h6>
+<ul>
+<li>JDK 21</li>
+<li>Latest Android SDK tools</li>
+<li>Latest Android platform tools</li>
+<li>AndroidX</li>
+</ul>
+<h6>Dependencies</h6>
+<ul>
+<li>
+<p><a href="https://github.com/HackerNews/API">Official Hacker News API</a></p>
+</li>
+<li>
+<p><a href="https://github.com/algolia/hn-search">Algolia Hacker News Search API</a></p>
+</li>
+<li>
+<p><a href="https://github.com/mozilla/readability">Mozilla Readability.js</a></p>
+</li>
+<li>
+<p><a href="https://developer.android.com/jetpack/" rel="nofollow">Android Jetpack</a></p>
+</li>
+<li>
+<p><a href="https://github.com/square/retrofit">Retrofit</a></p>
+</li>
+<li>
+<p><a href="https://github.com/square/okhttp">OkHttp</a></p>
+</li>
+<li>
+<p><a href="https://github.com/square/dagger">Dagger</a></p>
+</li>
+<li>
+<p><a href="https://github.com/ReactiveX/RxJava">RxJava</a> &amp; <a href="https://github.com/ReactiveX/RxAndroid">RxAndroid</a></p>
+</li>
+<li>
+<p><a href="https://mozilla.github.io/pdf.js/" rel="nofollow">PDF.js</a></p>
+</li>
+</ul>
+<h6>Build</h6>
+<ol>
+<li>Clone the repository:
+<pre class="notranslate"><code class="notranslate">git clone https://github.com/xRahul/materialisheep.git
+</code></pre>
+</li>
+<li>Build the project:
+<pre class="notranslate"><code class="notranslate">./gradlew assembleDebug
+</code></pre>
+</li>
+</ol>
+<h6>Release Signing</h6>
+<p>To sign the release APK via GitHub Actions, you need to set up the following secrets in your repository settings:</p>
+<ol>
+<li>
+<p><strong>Generate a Keystore</strong> (if you don't have one):</p>
+<div class="highlight highlight-source-shell"><pre class="notranslate">keytool -genkey -v -keystore app-release.jks -alias my-alias -keyalg RSA -keysize 2048 -validity 10000</pre></div>
+</li>
+<li>
+<p><strong>Base64 Encode the Keystore</strong>:</p>
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> Linux/macOS</span>
+base64 -w 0 app-release.jks <span class="pl-k">&gt;</span> app-release.jks.base64
+
+<span class="pl-c"><span class="pl-c">#</span> Windows (PowerShell)</span>
+[Convert]::ToBase64String([IO.File]::ReadAllBytes(<span class="pl-s"><span class="pl-pds">'</span>app-release.jks<span class="pl-pds">'</span></span>)) <span class="pl-k">|</span> Out-File -Encoding ascii app-release.jks.base64</pre></div>
+</li>
+<li>
+<p><strong>Add Secrets to GitHub</strong>:<br>
+Go to <strong>Settings</strong> &gt; <strong>Secrets and variables</strong> &gt; <strong>Actions</strong> &gt; <strong>New repository secret</strong> and add:</p>
+<ul>
+<li><code class="notranslate">KEY_STORE_BASE64</code>: The content of <code class="notranslate">app-release.jks.base64</code>.</li>
+<li><code class="notranslate">KEY_STORE_PASSWORD</code>: The password for the keystore.</li>
+<li><code class="notranslate">KEY_ALIAS</code>: The alias used when generating the key (e.g., <code class="notranslate">my-alias</code>).</li>
+<li><code class="notranslate">KEY_PASSWORD</code>: The password for the key (often same as keystore password).</li>
+</ul>
+</li>
+</ol>
+<h5>Code Style</h5>
+<p>This project follows the official <a href="https://developer.android.com/kotlin/style-guide" rel="nofollow">Kotlin style guide</a>. Please make sure your contributions adhere to these guidelines.</p>
+<h5>Articles</h5>
+<ul>
+<li><a href="http://www.hidroh.com/2015/02/16/support-multiple-themes-android-app/" rel="nofollow">Supporting multiple themes in your Android app (Part 1)</a></li>
+<li><a href="http://www.hidroh.com/2015/02/25/support-multiple-themes-android-app-part-2/" rel="nofollow">Supporting multiple themes in your Android app (Part 2)</a> <a href="http://androidweekly.net/issues/issue-144" rel="nofollow"><img src="https://camo.githubusercontent.com/7bc21fed1fae30b2bb770678f4a01be4bd2ecaa6033f3def93738119978faac4/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f616e64726f69642d2d7765656b6c792d3134342d626c75652e737667" alt="" data-canonical-src="https://img.shields.io/badge/android--weekly-144-blue.svg" style="max-width: 100%;"></a></li>
+<li><a href="http://www.hidroh.com/2015/11/30/building-custom-preferences-v7/" rel="nofollow">Building custom preferences with preference-v7</a></li>
+<li><a href="http://www.hidroh.com/2016/05/19/hacking-up-ad-blocker-android/" rel="nofollow">Hacking up an ad blocker for Android</a></li>
+<li><a href="http://www.hidroh.com/2016/06/17/bottom-sheet-everything/" rel="nofollow">Bottom sheet everything</a> <a href="https://www.androiddevdigest.com/digest-99/" rel="nofollow"><img src="https://camo.githubusercontent.com/1322f4e52ede9287f60cc253bf74555633201b076b9b614671cdaa110ddc8937/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f616e64726f69646465762d2d6469676573742d39392d626c75652e737667" alt="" data-canonical-src="https://img.shields.io/badge/androiddev--digest-99-blue.svg" style="max-width: 100%;"></a> <a href="http://androidweekly.net/issues/issue-227" rel="nofollow"><img src="https://camo.githubusercontent.com/cab7d036f22ea3d8cd1012f69d1f2091d03d25194aef75afd4cf8596153f2150/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f616e64726f69642d2d7765656b6c792d3232372d626c75652e737667" alt="" data-canonical-src="https://img.shields.io/badge/android--weekly-227-blue.svg" style="max-width: 100%;"></a></li>
+</ul>
+<h5>Screenshots</h5>
+<p><a target="_blank" rel="noopener noreferrer" href="https://github.com/xRahul/materialisheep/blob/793006ea9682c44f2cc01d0f2da9389a1f765384/assets/screenshot-1.png"><img src="https://raw.githubusercontent.com/xRahul/materialisheep/793006ea9682c44f2cc01d0f2da9389a1f765384/assets/screenshot-1.png" width="200px" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://github.com/xRahul/materialisheep/blob/793006ea9682c44f2cc01d0f2da9389a1f765384/assets/screenshot-2.png"><img src="https://raw.githubusercontent.com/xRahul/materialisheep/793006ea9682c44f2cc01d0f2da9389a1f765384/assets/screenshot-2.png" width="200px" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://github.com/xRahul/materialisheep/blob/793006ea9682c44f2cc01d0f2da9389a1f765384/assets/screenshot-3.png"><img src="https://raw.githubusercontent.com/xRahul/materialisheep/793006ea9682c44f2cc01d0f2da9389a1f765384/assets/screenshot-3.png" width="200px" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://github.com/xRahul/materialisheep/blob/793006ea9682c44f2cc01d0f2da9389a1f765384/assets/screenshot-4.png"><img src="https://raw.githubusercontent.com/xRahul/materialisheep/793006ea9682c44f2cc01d0f2da9389a1f765384/assets/screenshot-4.png" width="600px" style="max-width: 100%;"></a></p>
+<h5>Contributing</h5>
+<p>Contributions are always welcome. Please make sure you read <a href="https://github.com/xRahul/materialisheep/blob/793006ea9682c44f2cc01d0f2da9389a1f765384/CONTRIBUTING.md">Contributing notes</a> first.</p>
+<h5>License</h5>
+<pre class="notranslate"><code class="notranslate">Copyright 2015 Ha Duy Trung
+Copyright 2020 sheepdestroyer
+Copyright 2026 Rahul Jain
+
+This program is free software: you can redistribute it and/or modify it
+under the terms of the GNU General Public License as published by the Free
+Software Foundation, version 3 of the License only.
+
+This program is distributed in the hope that it will be useful, but
+WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General
+Public License for more details.
+</code></pre>
+<p>See <a href="https://github.com/xRahul/materialisheep/blob/793006ea9682c44f2cc01d0f2da9389a1f765384/LICENSE">LICENSE</a> for the full text and <a href="https://github.com/xRahul/materialisheep/blob/793006ea9682c44f2cc01d0f2da9389a1f765384/NOTICE">NOTICE</a> for the<br>
+upstream attribution. Portions derived from Materialistic and Materialisheep<br>
+remain available under Apache-2.0.</p>
+<p>Upstream-derived and vendored files retain their original license headers and<br>
+attributions; this project's own code is licensed under GPL-3.0.</p>

@@ -1,0 +1,111 @@
+
+<p><a href="https://github.com/xRahul/NotifyAvailability/actions/workflows/ci.yml"><img src="https://github.com/xRahul/NotifyAvailability/actions/workflows/ci.yml/badge.svg" alt="CI" style="max-width: 100%;"></a><br>
+<a href="https://github.com/xRahul/NotifyAvailability/blob/master/LICENSE"><img src="https://camo.githubusercontent.com/441c0604a1973ef7882559aa08b20ca9d7ef60c97a181f1bb6e08864cae6d3ce/68747470733a2f2f696d672e736869656c64732e696f2f6769746875622f6c6963656e73652f78526168756c2f4e6f74696679417661696c6162696c6974792e737667" alt="GitHub license" data-canonical-src="https://img.shields.io/github/license/xRahul/NotifyAvailability.svg" style="max-width: 100%;"></a><br>
+<a href="https://github.com/xRahul/NotifyAvailability/releases/latest"><img src="https://camo.githubusercontent.com/5f4a234c532c47d5d7dd48179100b24c84b9f96cea2a1b63204c3335f18a976f/68747470733a2f2f696d672e736869656c64732e696f2f6769746875622f72656c656173652f78526168756c2f4e6f74696679417661696c6162696c6974792e737667" alt="Releases" data-canonical-src="https://img.shields.io/github/release/xRahul/NotifyAvailability.svg" style="max-width: 100%;"></a><br>
+<a href="https://scorecard.dev/viewer/?uri=github.com/xRahul/NotifyAvailability" rel="nofollow"><img src="https://camo.githubusercontent.com/4238fd986d38549e1880d848217592c4b010417287369daf5c269ce5e7362b03/68747470733a2f2f6170692e73636f7265636172642e6465762f70726f6a656374732f6769746875622e636f6d2f78526168756c2f4e6f74696679417661696c6162696c6974792f6261646765" alt="OpenSSF Scorecard" data-canonical-src="https://api.scorecard.dev/projects/github.com/xRahul/NotifyAvailability/badge" style="max-width: 100%;"></a></p>
+<p>NotifyAvailability watches a webpage for you and posts a local notification when a piece of text appears on it. You pick a URL, the search text, and whether you care about presence or absence; the app re-checks about every 15 minutes in the background until you press Stop. The classic use case: get pinged when a movie booking site finally opens sales for your date.</p>
+<h5>Features</h5>
+<ul>
+<li><strong>Background watch</strong> — press Start Checking to schedule a periodic background job (~15-minute cadence) and Stop Checking to cancel it</li>
+<li><strong>Found or absent</strong> — notifies when the search text shows up by default; the "Search Absence of Text" switch flips that so you hear about disappearance instead (useful for outage or delisting watches)</li>
+<li><strong>Case-sensitive search</strong> — on by default; the switch turns it off</li>
+<li><strong>Webpage type</strong> — Mobile, Desktop, or Tablet rendering. Desktop sends a desktop User-Agent on both the background fetch and the in-app preview</li>
+<li><strong>Last Checked</strong> — timestamp shown as relative time ("5 minutes ago"), or "Never" before any check has run</li>
+<li><strong>Live preview</strong> — while a watch is active, the page loads in an embedded WebView so you can eyeball what the checker sees</li>
+<li><strong>Loading indicator</strong> — spins during the first check after Start</li>
+<li><strong>URL validation</strong> — Start refuses URLs that lack the <code class="notranslate">http://</code> / <code class="notranslate">https://</code> prefix</li>
+<li><strong>Auto-resume</strong> — if the app closes while a watch is running, the watch resumes on next launch</li>
+</ul>
+<h5>Tech Stack</h5>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>Layer</th>
+<th>Library</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Framework</td>
+<td>React Native 0.89 (React 19.3.0), TypeScript strict</td>
+</tr>
+<tr>
+<td>Notifications</td>
+<td><a href="https://www.npmjs.com/package/react-native-notify-kit" rel="nofollow">react-native-notify-kit</a> 10.5</td>
+</tr>
+<tr>
+<td>Background scheduling</td>
+<td><a href="https://www.npmjs.com/package/react-native-background-fetch" rel="nofollow">react-native-background-fetch</a> 4.4 (JobScheduler-backed periodic fetch on Android)</td>
+</tr>
+<tr>
+<td>Persistence</td>
+<td>@react-native-async-storage/async-storage 3.1</td>
+</tr>
+<tr>
+<td>In-app browser</td>
+<td>react-native-webview 14</td>
+</tr>
+<tr>
+<td>Picker</td>
+<td>@react-native-picker/picker 2.11</td>
+</tr>
+<tr>
+<td>Tooling</td>
+<td>Jest 29 + Testing Library, ESLint, Prettier</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p>The 2019 version used <code class="notranslate">react-native-push-notification</code> and a JS timer (<code class="notranslate">react-native-background-timer</code>). Both are gone: notifications moved to notify-kit and scheduling moved to native background fetch.</p>
+<h5>Requirements</h5>
+<ul>
+<li>Node.js &gt;=22.13.0 (enforced via <code class="notranslate">engines</code> in package.json)</li>
+<li>Yarn 1.x</li>
+<li>JDK 17 (Android builds; RN-required — RNGP JdkConfiguratorUtils forces Java 17 toolchain for RN 0.89, JDK 21 breaks plugin — do not bump)</li>
+<li>Android SDK set up for React Native 0.89</li>
+</ul>
+<p>Toolchain waiver: RN 0.89 native toolchain deliberately retained at Gradle 8.14.5 (android/gradle/wrapper/gradle-wrapper.properties) / AGP 8.12.3 / Kotlin 2.2.20 (scripts/patch-rn-gradle.js): KSP/AsyncStorage compatibility; SDK 36/NDK 27.1; revisit at targetSdk 37 deadline.</p>
+<h5>Getting Started</h5>
+<div class="highlight highlight-source-shell"><pre class="notranslate">yarn install        <span class="pl-c"><span class="pl-c">#</span> dependencies</span>
+yarn start          <span class="pl-c"><span class="pl-c">#</span> Metro bundler</span>
+yarn android        <span class="pl-c"><span class="pl-c">#</span> build and install on a connected device/emulator</span></pre></div>
+<h6>Lint, types, tests</h6>
+<div class="highlight highlight-source-shell"><pre class="notranslate">yarn lint
+yarn typecheck
+yarn <span class="pl-c1">test</span></pre></div>
+<p>CI runs all three on Node 24 for every push and pull request (<code class="notranslate">.github/workflows/ci.yml</code>).</p>
+<h6>Building an APK</h6>
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c1">cd</span> android <span class="pl-k">&amp;&amp;</span> ./gradlew assembleRelease</pre></div>
+<p>Release builds produce one APK per ABI (<code class="notranslate">armeabi-v7a</code>, <code class="notranslate">x86</code>, <code class="notranslate">arm64-v8a</code>, <code class="notranslate">x86_64</code>) instead of a single universal APK — roughly 20 MB each, and <code class="notranslate">arm64-v8a</code> covers most modern phones. Builds are signed in CI with a dedicated keystore supplied through four repository secrets (<code class="notranslate">ANDROID_KEYSTORE_BASE64</code>, <code class="notranslate">ANDROID_KEYSTORE_PASSWORD</code>, <code class="notranslate">ANDROID_KEY_ALIAS</code>, <code class="notranslate">ANDROID_KEY_PASSWORD</code>). When the secrets are absent, <code class="notranslate">android-release.yml</code> falls back to an unsigned debug-keystore artifact. The workflow cuts version releases on <code class="notranslate">v*</code> tags and republishes the rolling <a href="https://github.com/xRahul/NotifyAvailability/releases/tag/latest"><code class="notranslate">latest</code> pre-release</a> with fresh per-ABI APKs on every merge to <code class="notranslate">master</code>. To rotate the signing key: generate a new keystore and update the four secrets.</p>
+<h5>Architecture</h5>
+<pre class="notranslate"><code class="notranslate">src/
+├── App.tsx                     Composition root: config state, URL validation,
+│                               Start/Stop handlers, WebView preview
+├── Styles.ts                   Shared StyleSheet
+├── constants.ts                Desktop User-Agent string, web platform values
+├── types.ts                    WatchConfig shape and defaults
+├── utils.ts                    formatRelativeTime and escapeRegExp helpers
+├── components/
+│   ├── UrlInput.tsx            URL field (memoized)
+│   ├── SearchInput.tsx         Search text field (memoized, forwards ref)
+│   ├── SettingsSwitch.tsx      Labeled switch: case sensitivity, absence mode
+│   └── PlatformPicker.tsx      Mobile/Desktop/Tablet picker
+├── services/
+│   ├── notificationService.ts  Channel setup and local notifications (notify-kit)
+│   ├── checkService.ts         Fetches the page and searches for the text
+│   └── watchScheduler.ts       startWatch / stopWatch / resumeWatchIfNeeded
+│                               over react-native-background-fetch
+└── storage/
+    └── configStorage.ts        loadWatchConfig / saveWatchConfig over AsyncStorage
+</code></pre>
+<p>App.tsx loads the persisted config on launch, resumes a running watch if there was one, and wires the memoized components to <code class="notranslate">saveWatchConfig</code>. Services own everything native: notifications, page checks, and the periodic schedule.</p>
+<p>Storage keys have not changed since the 2019 app (<code class="notranslate">url</code>, <code class="notranslate">searchText</code>, <code class="notranslate">taskSet</code>, <code class="notranslate">webPlatformType</code>, <code class="notranslate">lastChecked</code>, <code class="notranslate">caseSensitiveSearch</code>, <code class="notranslate">searchAbsence</code>, with <code class="notranslate">yes</code>/<code class="notranslate">no</code> values), so existing installs upgrade with zero migration.</p>
+<h5>Known Quirks</h5>
+<ul>
+<li><strong>Tablet behaves like Mobile</strong> — Tablet uses the same default User-Agent as Mobile; there is no tablet-specific one. Kept as-is to match the original app.</li>
+<li><strong>Background cadence belongs to the OS</strong> — Android's job scheduler enforces a 15-minute minimum interval and batches jobs under Doze, so checks can land later than the nominal ~15 minutes.</li>
+<li><strong>Notification permission prompt</strong> — the first Start triggers it. Notifications post to the channel id <code class="notranslate">availability</code>.</li>
+<li><strong>iOS is a scaffold stub</strong> — never built (<code class="notranslate">pod install</code> has not been run); <code class="notranslate">yarn ios</code> exists in package.json but expect nothing from it.</li>
+</ul>
+<h5>Use Case</h5>
+<p>One use case: enter the URL of a movie booking website and get notified when it opens booking for a Cinema on the day you want.</p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://github.com/xRahul/NotifyAvailability/blob/362654a5aa9cfba021eb943fa07597eebbdb0023/screenshots/movie-use-case-notify-availability.jpg"><img src="https://raw.githubusercontent.com/xRahul/NotifyAvailability/362654a5aa9cfba021eb943fa07597eebbdb0023/screenshots/movie-use-case-notify-availability.jpg" alt="Movie Booking Use Case" style="max-width: 100%;"></a></p>

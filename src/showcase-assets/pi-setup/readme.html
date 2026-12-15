@@ -1,7 +1,7 @@
-<h3>Raspberry Pi Home Lab (Docker)</h3>
+
 <p>Production-grade containerized home lab running on a Raspberry Pi 5 (8GB) with Debian Trixie. Manages 57 self-hosted services via Docker Compose with strict security hardening, zero-trust container permissions, scale-to-zero resource management, and unified Tailscale VPN access.</p>
 <hr>
-<h4>🚀 Overview</h4>
+<h5>🚀 Overview</h5>
 <p>The stack is designed for high reliability, minimal idle power/memory consumption, and complete isolation:</p>
 <ul>
 <li><strong>Unified Network Gateway (<code class="notranslate">10.8.1.48</code>):</strong> Tailscale, Caddy reverse proxy, Pi-hole DNS sinkhole, DNSCrypt-Proxy, and the RustDesk rendezvous/relay server share a single network namespace.</li>
@@ -11,8 +11,8 @@
 <li><strong>100% Resource Hardening:</strong> Explicit memory ceilings (<code class="notranslate">mem_limit</code>) and Docker healthchecks across all 57 services protect the 8GB host against kernel OOM lockups.</li>
 </ul>
 <hr>
-<h4>📐 Network &amp; Hairpin Architecture</h4>
-<h5>Unified Network Core &amp; Hairpin Route</h5>
+<h5>📐 Network &amp; Hairpin Architecture</h5>
+<h6>Unified Network Core &amp; Hairpin Route</h6>
 <p>All subdomains (<code class="notranslate">*.pi.rahulja.in</code>) map to the Pi's Tailscale IP (<code class="notranslate">100.109.192.17</code>) in Pi-hole. Because Tailscale runs <strong>inside a Docker container</strong> rather than directly on the host OS, outbound container traffic to <code class="notranslate">100.x</code> would default to the host's physical ISP gateway (<code class="notranslate">192.168.1.1</code>) and drop.</p>
 <p>To solve this, the persistent host systemd unit <code class="notranslate">/etc/systemd/system/rpi-tailscale-hairpin.service</code> sets:</p>
 <div class="highlight highlight-source-shell"><pre class="notranslate">/sbin/ip route replace 100.64.0.0/10 via 10.8.1.48</pre></div>
@@ -73,10 +73,10 @@
     <span class="pl-ent">Apps</span> <span class="pl-k">---</span> <span class="pl-ent">NVMe</span>
     <span class="pl-ent">Apps</span> <span class="pl-k">---</span> <span class="pl-ent">USB</span></pre></div>
 <hr>
-<h4>🔒 Reverse Proxy &amp; Security Hardening</h4>
-<h5>Wildcard SSL &amp; ACME DNS-01</h5>
+<h5>🔒 Reverse Proxy &amp; Security Hardening</h5>
+<h6>Wildcard SSL &amp; ACME DNS-01</h6>
 <p>Caddy issues a single wildcard certificate (<code class="notranslate">CN=*.pi.rahulja.in</code>) via Cloudflare DNS challenge, shared by all subdomains. This eliminates Let's Encrypt rate limits and certificate sprawl.</p>
-<h5>Security Headers Snippet</h5>
+<h6>Security Headers Snippet</h6>
 <p>Every active service route imports the <code class="notranslate">(security_headers)</code> snippet:</p>
 <div class="highlight highlight-source-Caddyfile"><pre class="notranslate">(security_headers) {
 <span class="pl-en">	header</span> {
@@ -94,13 +94,13 @@
 <li><strong>Referrer-Policy:</strong> Suppresses private application query paths in outbound referrers.</li>
 <li><strong>-Server:</strong> Removes the <code class="notranslate">Server: Caddy</code> response banner to deter automated scanner fingerprinting.</li>
 </ul>
-<h5>Decommissioned Route Sink (HTTP 410)</h5>
+<h6>Decommissioned Route Sink (HTTP 410)</h6>
 <p>Historical services not currently running return instant <code class="notranslate">HTTP/2 410 Gone</code> rather than hanging on dead proxy sockets:</p>
 <div class="highlight highlight-source-Caddyfile"><pre class="notranslate"><span class="pl-k">wg.pi.rahulja.in</span> {
 <span class="pl-en">	respond</span> <span class="pl-s">"Service decommissioned"</span><span class="pl-c1"> 410</span>
 }</pre></div>
 <hr>
-<h5>Security Model &amp; Accepted Risks</h5>
+<h6>Security Model &amp; Accepted Risks</h6>
 <ul>
 <li>Access is tailnet-only. No host ports are published; Caddy, Pi-hole, dnscrypt-proxy and the RustDesk server (<code class="notranslate">hbbs</code>/<code class="notranslate">hbbr</code>) share the <code class="notranslate">tailscale</code> network namespace. Funnel and Serve are off.</li>
 <li>Secrets live in <code class="notranslate">.env</code> (mode 600, git-ignored). Pass each container only the variables it needs. <code class="notranslate">scripts/audit-config.sh</code> fails if a service uses <code class="notranslate">env_file: .env</code>.</li>
@@ -114,7 +114,7 @@
 </li>
 <li>Host: <code class="notranslate">unattended-upgrades</code> installs Debian security updates only, without rebooting (<code class="notranslate">host/apt/</code>). The 06:00 <code class="notranslate">rpi-daily-reboot.timer</code> picks up kernels.</li>
 </ul>
-<h5>Deploying Image Updates</h5>
+<h6>Deploying Image Updates</h6>
 <p>Renovate (GitHub App) opens PRs on Monday mornings IST, configured in <code class="notranslate">renovate.json</code>. Majors wait for approval on the Dependency Dashboard issue; Postgres majors and the Immich Postgres image are disabled. Nothing automerges. After merging:</p>
 <div class="highlight highlight-source-shell"><pre class="notranslate">git pull
 docker compose --profile lazy pull <span class="pl-k">&lt;</span>service<span class="pl-k">&gt;</span>
@@ -122,14 +122,14 @@ docker compose --profile lazy up --no-start <span class="pl-k">&lt;</span>servic
 docker compose up -d <span class="pl-k">&lt;</span>service<span class="pl-k">&gt;</span>                          <span class="pl-c"><span class="pl-c">#</span> core service</span></pre></div>
 <p>Prune by hand when needed: <code class="notranslate">docker image prune -af --filter until=168h &amp;&amp; docker builder prune -f --filter until=168h</code>. Images of created (Sablier-stopped) containers are kept.</p>
 <hr>
-<h4>💾 Memory Budget &amp; Resource Hardening (8GB RAM)</h4>
-<h5>Overcommit &amp; Sizing Strategy</h5>
+<h5>💾 Memory Budget &amp; Resource Hardening (8GB RAM)</h5>
+<h6>Overcommit &amp; Sizing Strategy</h6>
 <p>Running 57 containers simultaneously on an 8GB board would exhaust physical RAM. The homelab uses a dual-layer strategy:</p>
 <ol>
 <li><strong>Scale-to-Zero:</strong> 46 application stacks sleep via Sablier when idle.</li>
 <li><strong>Strict Cgroup Ceilings:</strong> 100% of services define an explicit <code class="notranslate">mem_limit</code>. If a rogue container leaks or spikes (e.g. Immich ML or Paperless OCR), only that container is throttled or restarted by its cgroup—preventing host kernel OOM panics.</li>
 </ol>
-<h5>Memory Allocation Matrix</h5>
+<h6>Memory Allocation Matrix</h6>
 <markdown-accessiblity-table><table role="table">
 <thead>
 <tr>
@@ -228,7 +228,7 @@ docker compose up -d <span class="pl-k">&lt;</span>service<span class="pl-k">&gt
 </table></markdown-accessiblity-table>
 <p><strong>Baseline Footprint:</strong> Core stack (<code class="notranslate">tailscale</code>, <code class="notranslate">pihole</code>, <code class="notranslate">caddy</code>, <code class="notranslate">homepage</code>, <code class="notranslate">dnscrypt-proxy</code>, <code class="notranslate">sablier</code>, <code class="notranslate">socket-proxy-read</code>) + Debian host OS consumes <strong>~2.7 GB RAM</strong>, leaving <strong>~5.3 GB dynamic headroom</strong> for Sablier-managed services.</p>
 <hr>
-<h4>🛠️ Services &amp; IP Allocations</h4>
+<h5>🛠️ Services &amp; IP Allocations</h5>
 <p>All containers communicate over the <code class="notranslate">wg-easy</code> bridge (<code class="notranslate">10.8.1.0/24</code>) using Pi-hole (<code class="notranslate">10.8.1.48</code>) as their primary resolver.</p>
 <markdown-accessiblity-table><table role="table">
 <thead>
@@ -479,9 +479,9 @@ docker compose up -d <span class="pl-k">&lt;</span>service<span class="pl-k">&gt
 <p><code class="notranslate">-k _</code> on both daemons means the key is enforced; clients without it are rejected. The keypair and SQLite peer database live in <code class="notranslate">${RUSTDESK_DATA_PATH}</code>, which must be owned by uid 1000 (the containers run as <code class="notranslate">1000:1000</code> with <code class="notranslate">cap_drop: ALL</code>).</p>
 <p><em>Full IP allocations and auxiliary backend IPs (Postgres, Valkey, Celery, Tika, Gotenberg) are tracked in <code class="notranslate">docker-compose.yml</code>.</em></p>
 <hr>
-<h4>⚙️ Host Requirements &amp; Turnkey Replication</h4>
+<h5>⚙️ Host Requirements &amp; Turnkey Replication</h5>
 <p>For a complete from-scratch guide deploying this homelab on a new board, see the Replication Guide.</p>
-<h5>1. Automated Host Setup</h5>
+<h6>1. Automated Host Setup</h6>
 <p>The repository includes tracked systemd units in <code class="notranslate">systemd/</code> for Tailscale hairpin routing and UDP GRO offload. Install and enable them with one command:</p>
 <div class="highlight highlight-source-shell"><pre class="notranslate">sudo bash scripts/setup-host.sh</pre></div>
 <p>This automatically verifies dependencies (<code class="notranslate">ethtool</code>, <code class="notranslate">iproute2</code>), copies the unit files into <code class="notranslate">/etc/systemd/system/</code>, reloads systemd, and enables:</p>
@@ -489,18 +489,18 @@ docker compose up -d <span class="pl-k">&lt;</span>service<span class="pl-k">&gt
 <li><code class="notranslate">rpi-tailscale-hairpin.service</code>: Ensures <code class="notranslate">100.64.0.0/10</code> routes to <code class="notranslate">10.8.1.48</code>.</li>
 <li><code class="notranslate">rpi5-udp-gro.service</code>: Enables hardware UDP GRO offload on <code class="notranslate">eth0</code> and <code class="notranslate">wlan0</code>.</li>
 </ul>
-<h5>2. Environment Setup</h5>
+<h6>2. Environment Setup</h6>
 <div class="highlight highlight-source-shell"><pre class="notranslate">cp example.env .env
 cp example_pihole.env pihole.env
 <span class="pl-c"><span class="pl-c">#</span> Configure CLOUDFLARE_API_TOKEN, TAILSCALE_AUTH_KEY, and data paths in .env</span></pre></div>
-<h5>3. Build &amp; Deploy Stack</h5>
+<h6>3. Build &amp; Deploy Stack</h6>
 <div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> Build custom Caddy reverse proxy image</span>
 docker compose build caddy
 
 <span class="pl-c"><span class="pl-c">#</span> Launch stack with pre-warmed lazy service configs</span>
 bash restart.sh</pre></div>
 <hr>
-<h4>✅ Stack Validation &amp; Auditing</h4>
+<h5>✅ Stack Validation &amp; Auditing</h5>
 <p>Run automated hygiene checks before committing changes:</p>
 <div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 1. Validate Compose syntax</span>
 docker compose config --quiet
