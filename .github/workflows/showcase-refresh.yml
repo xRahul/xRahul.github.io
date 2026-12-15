@@ -1,0 +1,65 @@
+name: Refresh showcase snapshot
+
+on:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'npm'
+      - run: npm ci
+      - name: Refresh snapshot from GitHub
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm run update:projects
+      - name: Unit tests
+        run: npm run test:unit
+      - name: Lint
+        run: npm run lint
+      - name: Build
+        run: npm run build
+      - name: Install Playwright Browsers
+        run: npx playwright install --with-deps
+      - name: Playwright tests (chromium)
+        run: npx playwright test --project=chromium
+      - name: Lighthouse every page (displayed 100 required, best of 2)
+        run: |
+          npm run preview -- --port 4173 &
+          for i in $(seq 1 30); do curl -sf http://localhost:4173/ > /dev/null && break; sleep 1; done
+          export CHROME_PATH=$(find $HOME/.cache/ms-playwright -name chrome -path '*chrome-linux64*' | head -1)
+          URLS='http://localhost:4173/'
+          for loc in $(grep -o '<loc>[^<]*' public/sitemap.xml | sed 's/<loc>//;s|https://rahulja.in||'); do [ "$loc" = '/' ] && continue; URLS="$URLS http://localhost:4173$loc"; done
+          i=0; for u in $URLS; do i=$((i+1)); ok=0; for attempt in 1 2; do npx -y lighthouse "$u" --output=json --output-path=lh-$i.json --only-categories=performance,accessibility,best-practices,seo --chrome-flags='--headless=new --no-sandbox' --quiet; if python3 -c "import json,sys; d=json.load(open('lh-$i.json')); sys.exit(0 if all(round((v['score'] or 0)*100)==100 for v in d['categories'].values()) else 1)"; then ok=1; break; fi; done; [ $ok = 1 ] || exit 1; echo "100 OK $u"; done
+          kill %1 || true
+      - name: Commit snapshot and open/update PR
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add src/projects.snapshot.json src/showcase-assets
+          if git diff --cached --quiet; then echo 'No snapshot changes'; exit 0; fi
+          git commit -m 'chore: refresh showcase snapshot'
+          git push -f origin HEAD:refresh/showcase-snapshot
+          if [ -f showcase-report.md ]; then BF=(--body-file showcase-report.md); else BF=(--body 'Automated weekly snapshot refresh.'); fi
+          if gh pr view refresh/showcase-snapshot --json number >/dev/null 2>&1; then gh pr edit refresh/showcase-snapshot "${BF[@]}"; else gh pr create --base master --head refresh/showcase-snapshot --title 'Refresh showcase snapshot' "${BF[@]}"; fi
+      - name: Report failure as issue
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ -f showcase-report.md ]; then gh issue create --title 'Showcase refresh failed' --body-file showcase-report.md; else gh issue create --title 'Showcase refresh failed' --body 'See the failed workflow run; site keeps serving the last good snapshot.'; fi
